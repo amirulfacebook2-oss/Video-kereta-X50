@@ -1,0 +1,242 @@
+{
+  "_unit": "Video servis: jual kereta sambung bayar (Company / Direct Buyer)",
+  "src": "servis",
+  "style": "v2",
+  "voice": "elevenlabs",
+  "voice_dir": "servis_el",
+  "music": "cinema",
+  "red_kw": true,
+  "intro_sfx": false,
+  "zoom": null,
+  "photos": [
+    [
+      "sv_p1_lelaki_bil.jpg"
+    ],
+    [
+      "sv_p3_surat.jpg",
+      "sv_p4_tunda.jpg"
+    ],
+    [
+      "xs_03_depan34_kiri.jpg",
+      "xw_12_grey_depan.jpg",
+      "sv_02_merah_depan34.jpg"
+    ],
+    [
+      "xs_04_belakang.jpg"
+    ],
+    [
+      "ve_03_belakang34.jpg"
+    ],
+    [
+      "xw_14_grey_belakang.jpg"
+    ],
+    [
+      "xs_09_depan34_kanan_lebar.jpg"
+    ]
+  ],
+  "fit_width": [
+    "sv_p1_lelaki_bil.jpg"
+  ],
+  "soft_bg": [],
+  "cues": [
+    null,
+    "tunggakan"
+  ],
+  "cta": {
+    "q": "NAK LEPASKAN KERETA ANDA?",
+    "sub": "NAK LEPASKAN KERETA ANDA?",
+    "title": "WHATSAPP SEKARANG",
+    "meta": "KL AUTO SB",
+    "phone": "017-203 6099"
+  },
+  "script": [
+    {
+      "vo": "*Komitmen kereta dah makin *membebankan? Rasa nak *lepaskan kereta, tapi tak tahu macam mana?",
+      "head": "bill",
+      "title": "KOMITMEN KERETA [MEMBEBANKAN?]",
+      "rows": [
+        [
+          "Ansuran kereta",
+          "RM1,350"
+        ],
+        [
+          "Insurans & roadtax",
+          "RM180"
+        ],
+        [
+          "Servis & lain-lain",
+          "RM120"
+        ]
+      ],
+      "total": "RM1,650",
+      "alert": "TERTUNGGAK",
+      "alert_cue": "membebankan",
+      "move": "drift",
+      "trans": null,
+      "min_beats": 8,
+      "anim_car": null,
+      "photo_bg": true,
+      "photo_top": 150
+    },
+    {
+      "vo": "Nak *kurangkan komitmen bulanan? Kereta *tersimpan dalam *stor, tak digunakan? Atau dah ada *tunggakan, sampai hampir kena *tarik bank?",
+      "head": "problems",
+      "title": "SITUASI [ANDA?]",
+      "rows": [
+        [
+          "📉",
+          "Nak kurangkan komitmen",
+          "kurangkan"
+        ],
+        [
+          "🅿️",
+          "Kereta tersimpan dalam stor",
+          "stor"
+        ],
+        [
+          "⏳",
+          "Tunggakan bulanan",
+          "tunggakan"
+        ],
+        [
+          "⚠️",
+          "Hampir kena tarik bank",
+          "tarik"
+        ]
+      ],
+      "move": "montage",
+      "trans": "whip-left",
+      "photo_bg": true,
+      "rows_swap": true
+    },
+    {
+      "vo": "Kami di KL AUTO SB menyediakan servis membantu pemilik *menjual kereta secara *sambung *bayar, dengan dua *pilihan. Melalui *company, atau *direct *buyer.",
+      "head": "service",
+      "title": "SERVIS JUAL KERETA [SAMBUNG BAYAR]",
+      "options": [
+        [
+          "COMPANY",
+          "company"
+        ],
+        [
+          "DIRECT BUYER",
+          "direct"
+        ]
+      ],
+      "move": "drift",
+      "trans": "flash",
+      "anim_car": {
+        "top": 1150,
+        "delay": 0.3
+      }
+    },
+    {
+      "vo": "Untuk pilihan *company, pihak kami akan *menguruskan bayaran bulanan kereta anda. *Agreement di bawah company. Sekiranya *pembeli gagal membuat bayaran, pihak company akan menguruskan *pengambilan semula kereta, dan *mencari pembeli baharu mengikut terma perjanjian.",
+      "head": "option",
+      "title": "PILIHAN [01]",
+      "badge": "01 · COMPANY",
+      "accent": "red",
+      "rows": [
+        [
+          "Pengurusan bayaran bulanan",
+          "menguruskan"
+        ],
+        [
+          "Agreement under company",
+          "Agreement"
+        ],
+        [
+          "Pengurusan pembeli",
+          "pembeli"
+        ],
+        [
+          "Pengambilan semula jika pembeli gagal bayar",
+          "pengambilan"
+        ],
+        [
+          "Mencari pembeli baharu",
+          "mencari"
+        ]
+      ],
+      "move": "track",
+      "trans": "whip-up"
+    },
+    {
+      "vo": "Untuk *direct *buyer pula, kami bantu *iklankan kereta anda, *cari pembeli, buat *semakan latar belakang pembeli, dan *sediakan agreement. Kami hanya mengambil *komisyen daripada jualan yang berjaya. Selepas itu, pemilik akan *berurusan sendiri dengan pembeli.",
+      "head": "option",
+      "title": "PILIHAN [02]",
+      "badge": "02 · DIRECT BUYER",
+      "accent": "white",
+      "rows": [
+        [
+          "Iklankan kereta anda",
+          "iklankan"
+        ],
+        [
+          "Carikan pembeli",
+          "cari"
+        ],
+        [
+          "Semakan latar belakang pembeli",
+          "semakan"
+        ],
+        [
+          "Sediakan agreement",
+          "sediakan"
+        ],
+        [
+          "Komisyen daripada jualan",
+          "komisyen"
+        ],
+        [
+          "Pemilik berurusan terus dengan pembeli",
+          "berurusan"
+        ]
+      ],
+      "move": "track",
+      "trans": "zoom"
+    },
+    {
+      "vo": "Dengan pengalaman hampir *lima tahun dalam industri kereta sambung bayar, kami membantu *memudahkan urusan anda secara *profesional dan *telus.",
+      "head": "trust",
+      "title": "HAMPIR [5 TAHUN] PENGALAMAN",
+      "years": 5,
+      "years_cue": "lima",
+      "tags": [
+        [
+          "MUDAH",
+          "memudahkan"
+        ],
+        [
+          "PROFESIONAL",
+          "profesional"
+        ],
+        [
+          "DIPERCAYAI",
+          "telus"
+        ]
+      ],
+      "move": "drift",
+      "trans": "leak",
+      "min_beats": 14,
+      "anim_car": {
+        "top": 1060,
+        "delay": 0.5
+      }
+    },
+    {
+      "vo": "Jangan tunggu sampai *tunggakan makin banyak. Kalau anda nak *lepaskan kereta atau *kurangkan komitmen, *WhatsApp kami sekarang di *017-203|kosong-satu-tujuh,-dua-kosong-tiga, *6099,|enam-kosong-sembilan-sembilan, untuk bincangkan pilihan yang sesuai.",
+      "head": "cta",
+      "disclaimer": "*Tertakluk kepada terma perjanjian dan kebenaran pihak pembiaya.",
+      "move": "cta",
+      "trans": "zoom",
+      "min_beats": 20,
+      "anim_car": {
+        "top": 1080,
+        "delay": 0.5
+      }
+    }
+  ],
+  "css": "      .ctaq2 { left: 30px !important; width: 1020px !important; }\n      #ct_q { font-size: 58px; white-space: nowrap; }\n      #s0cam .bcard { top: 900px; left: 190px; width: 700px; padding: 22px 30px 20px; }\n      #s0cam .brow, #s0cam .btot { font-size: 30px; padding: 8px 0; }\n      #s1cam .plist { top: 1290px; }\n      #s1cam .prow { position: absolute; left: 0; right: 0; padding: 18px 28px; font-size: 40px; }\n      #s1cam .vdim, #s0cam .vdim { background: rgba(11,13,18,.25); }",
+  "anim_bg": true
+}

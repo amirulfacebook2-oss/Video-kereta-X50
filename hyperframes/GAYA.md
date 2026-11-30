@@ -173,6 +173,14 @@ Skrip guna "." (bukan "!") kecuali ayat hook; elakkan "je".
 - **Tanpa bunyi pembukaan:** `"intro_sfx": false` dalam fail video.
 - **Deposit:** tag ringkas **BAWAH MARKET**, suara *"Ini bawah market."* (tanpa sebut kereta second hand).
 
+## Video servis (bukan iklan unit)
+
+`videos/servis.json`: *Servis jual kereta sambung bayar (Company / Direct Buyer)*. Latar animasi (`"anim_bg": true`) dengan ilustrasi kereta garis (`anim_car`);
+babak hook dan masalah guna gambar orang realistik yang dijana (watak rekaan) dengan `"photo_bg": true`. Babak khas: `bill` (bil komitmen + cop TERTUNGGAK),
+`problems` (satu situasi pada satu masa, `rows_swap`), `service` (kad 01 COMPANY merah / 02 DIRECT BUYER putih), `option` (senarai ✓ berwarna aksen),
+`trust` (kiraan TAHUN + tag), CTA dengan `disclaimer`. Muzik `"music": "cinema"`, kata kunci sarikata merah (`"red_kw": true`), tajuk [perkataan] merah,
+CSS tambahan `"css"`. Suara dipercepat 1.12x (asal dalam `assets/audio/servis_el_asal`).
+
 ## Video yang sudah dibuat
 
 | Video | Fail |

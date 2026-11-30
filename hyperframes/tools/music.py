@@ -260,3 +260,78 @@ def night(total, scenes, beat):
     L = drums + body + ll + hl
     R = drums + body + lr + hr
     return np.stack([L, R])[:, : int(total * SR)]
+
+
+# ---------------------------------------------------------------- "cinema" style
+# Modern corporate cinematic: soft felt-piano arpeggios, warm string pad, pulsing 8th-note bass ostinato,
+# light kick/clap that enters after the problem scenes, booms on the big moments, gentle swell to the end.
+CIN_CHORDS = [
+    ([57, 60, 64, 69], 33),   # Am
+    ([53, 57, 60, 65], 29),   # F
+    ([48, 55, 60, 64], 36),   # C
+    ([55, 59, 62, 67], 31),   # G
+]
+
+
+def piano(f, ln=1.2):
+    n = int(ln * SR)
+    t = np.arange(n) / SR
+    s = (np.sin(2 * np.pi * f * t) + 0.35 * np.sin(4 * np.pi * f * t) + 0.12 * np.sin(6 * np.pi * f * t))
+    return s * np.exp(-t / 0.45) * (1 - np.exp(-t / 0.004)) * 0.35
+
+
+def boom(ln=2.5):
+    n = int(ln * SR)
+    t = np.arange(n) / SR
+    f = 55 * (1 + 1.5 * np.exp(-t / 0.08))
+    return np.tanh(2 * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.6)) * 0.9
+
+
+def cinema(total, scenes, beat):
+    n = int(total * SR) + 4 * SR
+    drums, bass, padbuf, keys = (np.zeros(n) for _ in range(4))
+    lift = scenes[2]["start"] if len(scenes) > 2 else scenes[-1]["start"]
+    final_t = scenes[-1]["words"][-1]["t1"] + 0.35
+    final_beat = int(np.ceil(final_t / beat))
+    K, C = A.kick(), A.clap()
+    for b in range(final_beat):
+        t = b * beat
+        bar, pos = b // 4, b % 4
+        chord, root = CIN_CHORDS[bar % 4]
+        full = t >= lift
+        # pad (strings) every bar
+        if pos == 0:
+            ln = 4 * beat + 0.5
+            m = int(ln * SR)
+            env = np.minimum(1, np.arange(m) / SR / 0.6) * np.minimum(1, (ln - np.arange(m) / SR) / 0.5)
+            pad = sum(A.saw(A.mtof(x) * d, m, 6) for x in chord for d in (0.997, 1.003)) / 8 * env
+            A.place(padbuf, A.lp(pad, 1800), t, 0.9 if full else 0.6)
+        # piano arpeggio in eighths
+        for k in range(2):
+            note = chord[(b * 2 + k) % len(chord)] + 12
+            A.place(keys, piano(A.mtof(note)), t + k * beat / 2, 0.55 if full else 0.45)
+        # pulsing bass ostinato
+        if t >= lift * 0.5:
+            for k in range(2):
+                m = int(beat / 2 * SR * 0.9)
+                tt = np.arange(m) / SR
+                s = np.sin(2 * np.pi * A.mtof(root) * tt) * np.exp(-tt / 0.18)
+                A.place(bass, s, t + k * beat / 2, 0.55 if full else 0.3)
+        # light drums after the lift
+        if full:
+            A.place(drums, K, t, 0.7 if pos in (0, 2) else 0.0)
+            if pos in (1, 3):
+                A.place(drums, C, t, 0.35)
+            A.place(drums, A.hat(False), t + beat / 2, 0.18)
+    body = A.reverb(padbuf + keys, 2.8, 0.35) + bass
+    A.place(body, boom(), lift, 0.8)
+    A.place(body, A.riser(2 * beat) * 0.6, lift - 2 * beat)
+    if len(scenes) > 1:
+        A.place(body, A.riser(2 * beat) * 0.5, scenes[-1]["start"] - 2 * beat)
+        A.place(body, boom(), scenes[-1]["start"], 0.6)
+    end = A.shimmer_chord([57, 60, 64, 69, 72, 76], 4.0)
+    end[: int(2.0 * SR)] += A.impact(True) * 0.6
+    A.place(body, end, final_beat * beat)
+    L = drums + body
+    R = drums + body
+    return np.stack([L, R])[:, : int(total * SR)]

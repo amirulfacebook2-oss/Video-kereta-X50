@@ -256,7 +256,7 @@ def timeline(vo):
     for i, (cfg, v) in enumerate(zip(SCRIPT, vo)):
         last = i == len(SCRIPT) - 1
         need = VO_LEAD + v["duration"] + (CTA_HOLD if last else TAIL_PAD)
-        beats = max(cfg["min_beats"] if (i in (0, len(SCRIPT) - 1) or cfg["head"] in ("recap", "specs", "process", "journey", "agreement", "versus", "stats")) else 0, math.ceil(need / (BEAT / 2)) / 2)  # half-beat grid
+        beats = max(cfg["min_beats"] if (i in (0, len(SCRIPT) - 1) or cfg["head"] in ("recap", "specs", "process", "journey", "agreement", "versus", "stats", "bill", "problems", "service", "option", "trust")) else 0, math.ceil(need / (BEAT / 2)) / 2)  # half-beat grid
         words = [dict(w, t0=round(w["t0"] + t + VO_LEAD, 3), t1=round(w["t1"] + t + VO_LEAD, 3)) for w in v["tokens"]]
         scenes.append(dict(i=i, start=round(t, 3), end=round(t + beats * BEAT, 3), beats=beats,
                            vo_start=t + VO_LEAD, words=words, cfg=cfg))
@@ -278,7 +278,10 @@ def make_audio(scenes, total):
         A.place(vo, np.fromfile(raw, dtype=np.float32).astype(np.float64), s["vo_start"])
         raw.unlink()
     # audio.py expects cfg["head"] on scenes; give it our scenes as-is
-    if MUSIC == "night":
+    if MUSIC == "cinema":
+        import music as M
+        mus = M.cinema(total, scenes, BEAT)
+    elif MUSIC == "night":
         import music as M
         mus = M.night(total, scenes, BEAT)
     elif STYLE["music"] == "groove":
@@ -466,6 +469,16 @@ def extra_sfx(total, scenes):
                 A.place(out, A.impact(True), ts + 0.03, 0.85)
             else:
                 A.place(out, A.impact(False), ts + 0.2, 0.9)
+        if cfg["head"] == "bill":
+            A.place(out, A.impact(False), word_time(s, cfg.get("alert_cue", "membebankan"), b + 1.6) + 0.2, 0.8)
+        if cfg["head"] == "problems":
+            for k, t in enumerate(svc_cues(s, cfg, "rows", 2)):
+                A.place(out, A.whoosh(0.3, up=True), t - 0.2, 0.35)
+        if cfg["head"] in ("service", "option"):
+            for k, t in enumerate(svc_cues(s, cfg, "options" if cfg["head"] == "service" else "rows", 1)):
+                A.place(out, sfx_pop(1.0 + 0.08 * k), t, 0.6)
+        if cfg["head"] == "trust":
+            A.place(out, sfx_ching(), word_time(s, cfg.get("years_cue", "lima"), b + 1.2) + 0.9, 0.6)
         if cfg["head"] == "stats":
             for k, t in enumerate(stats_times(s, cfg)):
                 A.place(out, A.whoosh(0.3, up=True), t - 0.2, 0.35)
@@ -519,7 +532,7 @@ def soften_background(im):
 
 def make_photos():
     PH.mkdir(parents=True, exist_ok=True)
-    for name in sorted({p for s in SCRIPT for p in s["photos"]} | {p for s in SCRIPT for p in s.get("hook_reel", [])}):
+    for name in sorted({p for s in SCRIPT for p in s["photos"]} | {p for s in SCRIPT for p in s.get("hook_reel", []) + s.get("grid", [])}):
         im = ImageOps.exif_transpose(Image.open(PHOTO_SRC / name)).convert("RGB")
         im = ImageEnhance.Contrast(im).enhance(1.05)
         if STYLE["photo_bright"] != 1.0:
@@ -639,6 +652,39 @@ def showroom_plate(i, cfg, name, inner):
                  f'<div id="s{i}ssw" class="ssweep"></div>')
 
 
+CAR_SVG = ('<svg viewBox="0 0 620 220" width="100%" height="100%" aria-hidden="true">'
+           '<defs><linearGradient id="cbody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f4a"/><stop offset="1" stop-color="#14161c"/></linearGradient></defs>'
+           '<ellipse cx="310" cy="188" rx="290" ry="14" fill="rgba(0,0,0,.6)"/>'
+           '<path d="M38 150 L38 124 Q44 106 74 100 L176 92 Q222 58 278 50 L392 48 Q444 50 486 84 L552 96 Q580 102 584 122 L584 150 Q560 156 536 156 L118 156 Q70 156 38 150 Z" fill="url(#cbody)" stroke="#f6f5f1" stroke-width="3"/>'
+           '<path d="M196 92 Q232 64 280 58 L314 58 L314 92 Z" fill="#0b0d12" stroke="#9aa0a9" stroke-width="2"/>'
+           '<path d="M326 58 L388 56 Q426 58 456 88 L326 92 Z" fill="#0b0d12" stroke="#9aa0a9" stroke-width="2"/>'
+           '<path d="M60 118 L560 118" stroke="#e2232d" stroke-width="4" stroke-linecap="round"/>'
+           '<path d="M552 104 L582 110" stroke="#fff" stroke-width="6" stroke-linecap="round"/>'
+           '<path d="M40 112 L62 108" stroke="#e2232d" stroke-width="6" stroke-linecap="round"/>'
+           '<g class="whl" style="transform-origin:150px 156px"><circle cx="150" cy="156" r="36" fill="#0b0d12" stroke="#f6f5f1" stroke-width="3"/><circle cx="150" cy="156" r="18" fill="none" stroke="#9aa0a9" stroke-width="3"/><path d="M150 138 L150 174 M132 156 L168 156" stroke="#9aa0a9" stroke-width="3"/></g>'
+           '<g class="whl" style="transform-origin:476px 156px"><circle cx="476" cy="156" r="36" fill="#0b0d12" stroke="#f6f5f1" stroke-width="3"/><circle cx="476" cy="156" r="18" fill="none" stroke="#9aa0a9" stroke-width="3"/><path d="M476 138 L476 174 M458 156 L494 156" stroke="#9aa0a9" stroke-width="3"/></g>'
+           '</svg>')
+
+
+def anim_plate(i, s, cfg, inner, J):
+    """Photo-free animated backdrop: dark gradient, drifting red light streaks, faint grid, optional line-art car."""
+    inner.append(f'<div class="abg"></div><div id="s{i}ag" class="agrid"></div>'
+                 f'<div id="s{i}as0" class="astreak"></div><div id="s{i}as1" class="astreak as2"></div><div class="aglow"></div>')
+    b, e = s["start"], s["end"]
+    J(f'tl.fromTo("#s{i}as0",{{x:-700}},{{x:700,duration:{max(2.0, e - b + 1):.2f},ease:"none"}},{max(0, b - 0.5):.3f});')
+    J(f'tl.fromTo("#s{i}as1",{{x:600}},{{x:-600,duration:{max(2.0, e - b + 1):.2f},ease:"none"}},{max(0, b - 0.5):.3f});')
+    J(f'tl.fromTo("#s{i}ag",{{y:0}},{{y:-60,duration:{max(2.0, e - b + 1):.2f},ease:"none"}},{max(0, b - 0.5):.3f});')
+    ac = cfg.get("anim_car")
+    if ac:
+        top = ac.get("top", 1120)
+        inner.append(f'<div class="aroad" style="top:{top + 200}px"><div id="s{i}rd" class="adash"></div></div>'
+                     f'<div id="s{i}car" class="acar" style="top:{top}px">{CAR_SVG}</div>')
+        J(f'tl.fromTo("#s{i}car",{{x:900}},{{x:0,duration:1.2,ease:"power3.out"}},{b + ac.get("delay", 0.4):.3f});')
+        J(f'tl.fromTo("#s{i}car .whl",{{rotation:0}},{{rotation:720,duration:1.2,ease:"power3.out"}},{b + ac.get("delay", 0.4):.3f});')
+        J(f'tl.fromTo("#s{i}rd",{{x:0}},{{x:-480,duration:{max(2.0, e - b):.2f},ease:"none"}},{b:.3f});')
+        J(f'tl.fromTo("#s{i}car",{{y:0}},{{y:-5,duration:0.5,ease:"sine.inOut",yoyo:true,repeat:{int(max(2, (e - b - 1.6) / 0.5))}}},{b + ac.get("delay", 0.4) + 1.2:.3f});')
+
+
 def make_html(scenes, total):
     body, js = [], []
     J = js.append
@@ -650,7 +696,9 @@ def make_html(scenes, total):
         dur = round(c1 - c0, 3)
         s["clip"] = (round(c0, 3), dur)
         inner = []
-        if cfg.get("hook_curtain"):  # hook: dark curtains part to reveal the real (uncropped) photo, then a stamp slams on
+        if VIDEOS[VIDEO].get("anim_bg") and not cfg.get("photo_bg"):
+            anim_plate(i, s, cfg, inner, J)
+        elif cfg.get("hook_curtain"):  # hook: dark curtains part to reveal the real (uncropped) photo, then a stamp slams on
             ph = cfg["hook_curtain"]
             if SHOWROOM:
                 showroom_plate(i, cfg, ph, inner)
@@ -874,6 +922,9 @@ def make_html(scenes, total):
                 sw = s["start"] + (0.4 if cfg["move"] == "rise" else 1.4)
                 J(f'tl.fromTo("#s{i}sw",{{x:-1300}},{{x:1300,duration:1.3,ease:"power1.inOut"}},{sw:.3f});')
         inner.append('<div class="shade"></div>')
+        if cfg.get("disclaimer"):
+            inner.append(f'<div id="s{i}disc" class="disc" data-layout-allow-safe-zone>{esc(cfg["disclaimer"])}</div>')
+            J(f'tl.fromTo("#s{i}disc",{{opacity:0}},{{opacity:1,duration:0.5}},{s["start"] + 1.0:.3f});')
         if cfg.get("color_cars"):  # small real-car cutouts pop in as each colour is spoken
             wtc = {w["display"].strip(".,!?").lower(): w["t0"] for w in s["words"]}
             n = len(cfg["color_cars"])
@@ -890,6 +941,9 @@ def make_html(scenes, total):
         elif cfg["head"] == "journey":
             inner.append(journey_html(i, cfg))
             journey_js(J, s, cfg)
+        elif cfg["head"] in ("bill", "problems", "service", "option", "trust"):
+            inner.append(svc_html(i, cfg))
+            svc_js(J, s, cfg)
         elif cfg["head"] == "stats":
             inner.append(stats_html(i, cfg))
             stats_js(J, s, cfg)
@@ -996,6 +1050,11 @@ def make_html(scenes, total):
     if STYLE.get("wa_green"):
         page = page.replace("</style>", """      .cicon { background: #25D366; box-shadow: 0 0 30px rgba(37,211,102,.55); }
       .ring { border-color: rgba(37,211,102,.9); }
+    </style>""", 1)
+    if VIDEOS[VIDEO].get("css"):
+        page = page.replace("</style>", VIDEOS[VIDEO]["css"] + "\n    </style>", 1)
+    if VIDEOS[VIDEO].get("red_kw"):
+        page = page.replace("</style>", """      .grp .red { color: #ff3b45; }
     </style>""", 1)
     if STYLE["captions"] == "bottom":  # bottom-centre: last line ends at y 1520, below the car
         page = page.replace("</style>", """      .grp, .grp.cta-pos { top: auto; bottom: 380px; }
@@ -1347,6 +1406,97 @@ def stats_js(J, s, cfg):
             J(f'(()=>{{const el=document.getElementById("t{i}v{k}"),o={{v:{start}}};tl.fromTo(o,{{v:{start}}},{{v:{num},duration:0.8,ease:"power2.out",onUpdate:()=>{{el.textContent={pre!r}+Math.round(o.v){fmt}+{suf!r};}}}},{t:.3f});}})();')
 
 
+def title_words(i, pfx, title):
+    """Title split into animated words; words inside [brackets] are highlighted red."""
+    out, red = [], False
+    for k, w in enumerate(title.split()):
+        if w.startswith("["):
+            red, w = True, w[1:]
+        end = w.endswith("]")
+        w = w.rstrip("]")
+        out.append(f'<span id="{pfx}{i}q{k}" class="qw{" hl" if red else ""}">{esc(w)}</span>')
+        if end:
+            red = False
+    return " ".join(out), len(out)
+
+
+def title_js(J, i, pfx, n, b):
+    for k in range(n):
+        J(f'tl.fromTo("#{pfx}{i}q{k}",{{opacity:0,y:40,scale:1.1}},{{opacity:1,y:0,scale:1,duration:0.45,ease:"power3.out"}},{b + 0.1 + 0.1 * k:.3f});')
+
+
+def svc_html(i, cfg):
+    """Service-video scenes: bill, problems, service, option, trust."""
+    h = cfg["head"]
+    q, n = title_words(i, "z", cfg.get("title", ""))
+    body = ""
+    if h == "bill":
+        rows = "".join(f'<div id="z{i}r{k}" class="brow"><span>{esc(a)}</span><b>{esc(v)}</b></div>' for k, (a, v) in enumerate(cfg["rows"]))
+        body = (f'<div id="z{i}card" class="bcard"><div class="bhead">{esc(cfg.get("card_title", "BIL KOMITMEN BULANAN"))}</div>{rows}'
+                f'<div class="btot"><span>JUMLAH SEBULAN</span><b id="z{i}tot">{esc(cfg["total"])}</b></div>'
+                f'<div id="z{i}alert" class="balert">{esc(cfg.get("alert", "TERTUNGGAK"))}</div></div>')
+    elif h == "problems":
+        body = '<div class="plist">' + "".join(
+            f'<div id="z{i}r{k}" class="prow{" pred" if k == len(cfg["rows"]) - 1 else ""}"><span class="pic">{ic}</span><span>{esc(tx)}</span></div>'
+            for k, (ic, tx, _) in enumerate(cfg["rows"])) + '</div>'
+    elif h == "service":
+        body = ('<div class="svw">' + "".join(
+            f'<div id="z{i}o{k}" class="svo svo{k}"><div class="svn">0{k + 1}</div><div class="svt">{esc(tx)}</div></div>'
+            for k, (tx, _) in enumerate(cfg["options"])) + '</div>')
+    elif h == "option":
+        acc = cfg.get("accent", "red")
+        rows = "".join(f'<div id="z{i}r{k}" class="orow"><span class="ock ock-{acc}">✓</span><span>{esc(tx)}</span></div>' for k, (tx, _) in enumerate(cfg["rows"]))
+        body = (f'<div id="z{i}card" class="ocard ocard-{acc}"><div class="obadge obadge-{acc}">{esc(cfg["badge"])}</div>{rows}</div>')
+    elif h == "trust":
+        tiles = "".join(f'<div id="z{i}g{k}" class="gt"><img src="assets/photos/{ph}" alt="" /></div>' for k, ph in enumerate(cfg.get("grid", [])))
+        tags = '<span class="tdot">•</span>'.join(f'<span id="z{i}t{k}" class="tword">{esc(w)}</span>' for k, (w, _) in enumerate(cfg["tags"]))
+        body = (f'<div class="tbig"><span id="z{i}num" class="tnum">0</span><span class="tunit">TAHUN</span></div>'
+                f'<div class="ttag">{tags}</div>' + (f'<div class="tgrid">{tiles}</div>' if tiles else ""))
+    return f'<div class="vdim"></div><div class="cta"><div class="ctaq zq">{q}</div>{body}</div>'
+
+
+def svc_cues(s, cfg, key, idx):
+    return [word_time(s, row[idx], s["start"] + 1.0 + 0.7 * k) for k, row in enumerate(cfg[key])]
+
+
+def svc_js(J, s, cfg):
+    b, i, h = s["start"], s["i"], cfg["head"]
+    _, n = title_words(i, "z", cfg.get("title", ""))
+    if i == 0:  # hook: title already on screen at frame 0
+        J(f'tl.set(".zq .qw",{{opacity:1}},0);')
+    else:
+        title_js(J, i, "z", n, b)
+    if h == "bill":
+        J(f'tl.fromTo("#z{i}card",{{opacity:0,y:60,rotation:-3}},{{opacity:1,y:0,rotation:0,duration:0.6,ease:"back.out(1.6)"}},{b + 0.15:.3f});')
+        for k in range(len(cfg["rows"])):
+            J(f'tl.fromTo("#z{i}r{k}",{{opacity:0,x:-30}},{{opacity:1,x:0,duration:0.35,ease:"power3.out"}},{b + 0.45 + 0.2 * k:.3f});')
+        tv = int("".join(c for c in cfg["total"] if c.isdigit()))
+        J(f'(()=>{{const el=document.getElementById("z{i}tot"),o={{v:0}};tl.fromTo(o,{{v:0}},{{v:{tv},duration:1.0,ease:"power2.out",onUpdate:()=>{{el.textContent="RM"+Math.round(o.v).toLocaleString("en-US");}}}},{b + 0.8:.3f});}})();')
+        ta = word_time(s, cfg.get("alert_cue", "membebankan"), b + 1.6)
+        J(f'tl.set("#z{i}alert",{{opacity:0}},{b:.3f});')
+        J(f'tl.fromTo("#z{i}alert",{{opacity:0,scale:2.4,rotation:-14}},{{opacity:1,scale:1,rotation:-8,duration:0.25,ease:"power4.in"}},{ta:.3f});')
+        J(f'tl.fromTo("#z{i}card",{{x:0}},{{x:8,duration:0.05,ease:"none",yoyo:true,repeat:5}},{ta + 0.25:.3f});')
+    elif h == "problems":
+        ts = svc_cues(s, cfg, "rows", 2)
+        for k, t in enumerate(ts):
+            J(f'tl.fromTo("#z{i}r{k}",{{opacity:0,x:140,scale:0.9}},{{opacity:1,x:0,scale:1,duration:0.4,ease:"power3.out"}},{t - 0.1:.3f});')
+            if cfg.get("rows_swap") and k + 1 < len(ts):  # one row at a time: the previous row slides out
+                J(f'tl.to("#z{i}r{k}",{{opacity:0,x:-140,duration:0.3,ease:"power2.in"}},{ts[k + 1] - 0.3:.3f});')
+    elif h == "service":
+        for k, t in enumerate(svc_cues(s, cfg, "options", 1)):
+            J(f'tl.fromTo("#z{i}o{k}",{{opacity:0,y:80,rotationX:60}},{{opacity:1,y:0,rotationX:0,duration:0.6,ease:"back.out(1.6)"}},{t - 0.15:.3f});')
+    elif h == "option":
+        J(f'tl.fromTo("#z{i}card",{{opacity:0,y:50,scale:0.95}},{{opacity:1,y:0,scale:1,duration:0.5,ease:"power3.out"}},{b + 0.3:.3f});')
+        for k, t in enumerate(svc_cues(s, cfg, "rows", 1)):
+            J(f'tl.fromTo("#z{i}r{k}",{{opacity:0.15,x:-30}},{{opacity:1,x:0,duration:0.35,ease:"power3.out"}},{t - 0.05:.3f});')
+    elif h == "trust":
+        J(f'(()=>{{const el=document.getElementById("z{i}num"),o={{v:0}};tl.fromTo(o,{{v:0}},{{v:{cfg["years"]},duration:1.2,ease:"power2.out",onUpdate:()=>{{el.textContent=Math.round(o.v);}}}},{word_time(s, cfg.get("years_cue", "lima"), b + 1.2) - 0.3:.3f});}})();')
+        for k, t in enumerate(svc_cues(s, cfg, "tags", 1)):
+            J(f'tl.fromTo("#z{i}t{k}",{{opacity:0,y:20}},{{opacity:1,y:0,duration:0.35,ease:"power3.out"}},{t - 0.05:.3f});')
+        for k in range(len(cfg.get("grid", []))):
+            J(f'tl.fromTo("#z{i}g{k}",{{opacity:0,scale:0.8}},{{opacity:1,scale:1,duration:0.45,ease:"back.out(1.6)"}},{b + 0.4 + 0.12 * k:.3f});')
+
+
 def process_html(i, cfg):
     """Ending variant A: numbered process steps, joined by a line that fills as each step is spoken."""
     title = cfg.get("title", "PROSES MUDAH")
@@ -1560,6 +1710,54 @@ TEMPLATE = r"""<!doctype html>
       .sbar2 { position: absolute; left: 0; top: 0; width: 100%; height: 8px; background: #e2232d; }
       .slab { font-weight: 700; font-size: 28px; letter-spacing: .14em; color: #b8bdc6; }
       .sval { margin-top: 8px; font-weight: 800; font-size: 56px; line-height: 1.05; color: #fff; }
+      .hl { color: #ff3b45; text-shadow: 0 2px 4px rgba(0,0,0,.8), 0 0 18px rgba(0,0,0,.7); }
+      .zq { white-space: normal; line-height: 1.12; font-size: 76px; }
+      .bcard { position: absolute; top: 560px; left: 140px; width: 800px; padding: 30px 36px 26px; border-radius: 26px; background: #f6f5f1; color: #0b0d12;
+               box-shadow: 0 24px 60px rgba(0,0,0,.6); }
+      .bhead { font-weight: 800; font-size: 30px; letter-spacing: .12em; color: #6b7280; border-bottom: 2px dashed #c9ced5; padding-bottom: 14px; margin-bottom: 8px; }
+      .brow, .btot { display: flex; justify-content: space-between; font-weight: 700; font-size: 34px; padding: 12px 0; }
+      .btot { border-top: 3px solid #0b0d12; margin-top: 10px; font-weight: 800; }
+      .btot b { color: #e2232d; font-size: 46px; }
+      .balert { position: absolute; right: -10px; bottom: -78px; padding: 10px 26px; border: 7px solid #e2232d; border-radius: 14px; color: #e2232d;
+                background: #fff; font-weight: 800; font-size: 40px; transform: rotate(-8deg); box-shadow: 0 10px 26px rgba(0,0,0,.35); }
+      .plist { position: absolute; top: 560px; left: 60px; width: 960px; display: flex; flex-direction: column; gap: 22px; }
+      .prow { display: flex; align-items: center; gap: 22px; padding: 22px 30px; border-radius: 24px; background: rgba(11,13,18,.9);
+              border: 2px solid rgba(255,255,255,.16); font-weight: 800; font-size: 42px; color: #fff; box-shadow: 0 12px 30px rgba(0,0,0,.45); }
+      .prow.pred { border-color: #e2232d; background: rgba(120,12,18,.9); }
+      .pic { font-size: 46px; width: 64px; text-align: center; }
+      .svw { position: absolute; top: 700px; left: 60px; width: 960px; display: flex; flex-direction: column; gap: 30px; perspective: 900px; }
+      .svo { display: flex; align-items: center; gap: 30px; padding: 30px 40px; border-radius: 28px; box-shadow: 0 18px 44px rgba(0,0,0,.55); }
+      .svo0 { background: #e2232d; color: #fff; } .svo1 { background: #f6f5f1; color: #0b0d12; }
+      .svn { font-weight: 800; font-size: 80px; line-height: 1; opacity: .55; } .svt { font-weight: 800; font-size: 64px; letter-spacing: .02em; }
+      .ocard { position: absolute; top: 480px; left: 50px; width: 980px; padding: 34px 36px 22px; border-radius: 30px; background: rgba(11,13,18,.92);
+               box-shadow: 0 20px 50px rgba(0,0,0,.6); }
+      .ocard-red { border: 3px solid #e2232d; } .ocard-white { border: 3px solid #f6f5f1; }
+      .obadge { display: inline-block; padding: 10px 28px; border-radius: 40px; font-weight: 800; font-size: 36px; letter-spacing: .08em; margin-bottom: 14px; }
+      .obadge-red { background: #e2232d; color: #fff; } .obadge-white { background: #f6f5f1; color: #0b0d12; }
+      .orow { display: flex; align-items: center; gap: 18px; padding: 15px 0; font-weight: 700; font-size: 38px; line-height: 1.15; color: #fff; border-top: 1px solid rgba(255,255,255,.1); }
+      .ock { flex-shrink: 0; display: inline-flex; width: 52px; height: 52px; border-radius: 26px; align-items: center; justify-content: center; font-size: 28px; }
+      .ock-red { background: #e2232d; color: #fff; } .ock-white { background: #f6f5f1; color: #0b0d12; }
+      .tbig { position: absolute; top: 470px; left: 0; width: 1080px; text-align: center; color: #fff; }
+      .tnum { display: block; font-weight: 800; font-size: 300px; line-height: 1; color: #e2232d; text-shadow: 0 12px 40px rgba(0,0,0,.6); }
+      .tunit { display: block; font-weight: 800; font-size: 64px; letter-spacing: .3em; }
+      .ttag { position: absolute; top: 900px; left: 0; width: 1080px; text-align: center; font-weight: 800; font-size: 42px; color: #fff; letter-spacing: .06em; }
+      .tdot { color: #e2232d; margin: 0 18px; }
+      .tgrid { position: absolute; top: 1010px; left: 60px; width: 960px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .gt { height: 200px; border-radius: 18px; overflow: hidden; box-shadow: 0 10px 24px rgba(0,0,0,.5); border: 2px solid rgba(255,255,255,.15); }
+      .gt img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .disc { position: absolute; left: 0; width: 1080px; top: 1580px; text-align: center; font-weight: 600; font-size: 26px; color: rgba(255,255,255,.75); z-index: 9; }
+      .abg { position: absolute; inset: 0; background: radial-gradient(ellipse 90% 60% at 50% 35%, #2a1214 0%, #13151b 55%, #07080b 100%); }
+      .agrid { position: absolute; left: -60px; top: -60px; width: 1200px; height: 2100px; opacity: .07;
+               background-image: linear-gradient(rgba(255,255,255,.9) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.9) 1px, transparent 1px);
+               background-size: 90px 90px; }
+      .astreak { position: absolute; left: 0; top: 380px; width: 1400px; height: 140px; margin-left: -160px; transform-origin: 50% 50%;
+                 background: linear-gradient(90deg, transparent, rgba(226,35,45,.35), transparent); filter: blur(30px); rotate: -12deg; }
+      .astreak.as2 { top: 1250px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.12), transparent); rotate: 10deg; }
+      .aglow { position: absolute; left: 0; right: 0; bottom: -200px; height: 600px; background: radial-gradient(ellipse 60% 50% at 50% 100%, rgba(226,35,45,.28), transparent 70%); }
+      .acar { position: absolute; left: 140px; width: 800px; height: 284px; filter: drop-shadow(0 0 18px rgba(226,35,45,.35)); }
+      .aroad { position: absolute; left: 0; width: 1080px; height: 8px; overflow: hidden; background: rgba(255,255,255,.08); }
+      .adash { position: absolute; left: 0; top: 2px; width: 2400px; height: 4px;
+               background: repeating-linear-gradient(90deg, rgba(255,255,255,.6) 0 60px, transparent 60px 120px); }
       .reel { position: absolute; inset: 0; z-index: 1; overflow: hidden; }
       .vwrap { position: absolute; top: 440px; left: 24px; width: 1032px; display: flex; gap: 22px; align-items: stretch; }
       .vcard { position: relative; flex: 1; padding: 30px 24px 20px; border-radius: 28px; background: rgba(11,13,18,.92);
