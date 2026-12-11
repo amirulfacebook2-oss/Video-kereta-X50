@@ -755,6 +755,7 @@ def make_html(scenes, total):
             for q, sub in enumerate(cfg.get("stamp_sub", [])):  # small lines under the stamp, one per cue word
                 txt, cue = sub
                 sy2 = cfg.get("stamp_top", 700) + int(cfg.get("stamp_size", 76) * cfg.get("stamp_sub_gap", 1.6)) + (70 if cfg.get("stamp_rot", 1) else 10) + q * 92
+                sy2 = cfg.get("stamp_sub_top", sy2)
                 inner.append(f'<div id="s{i}ss{q}" class="ssub" data-layout-allow-occlusion style="top:{sy2}px">{esc(txt)}</div>')
                 tq = max(ts + 0.6, wt.get(cue.lower(), ts + 0.8 + 0.5 * q))
                 J(f'tl.fromTo("#s{i}ss{q}",{{opacity:0,y:30,scale:0.9}},{{opacity:1,y:0,scale:1,duration:0.4,ease:"back.out(1.8)"}},{tq:.3f});')
