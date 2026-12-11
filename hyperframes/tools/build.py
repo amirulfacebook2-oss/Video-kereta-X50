@@ -475,6 +475,13 @@ def extra_sfx(total, scenes):
                 A.place(out, A.impact(True), ts + 0.03, 0.85)
             else:
                 A.place(out, A.impact(False), ts + 0.2, 0.9)
+        if HUD and cfg.get("hud_drop") is not None:  # centre value slam + fly down into its card
+            t = b + cfg.get("hud_drop_at", 0.15)
+            A.place(out, A.whoosh(0.3, up=False), t - 0.15, 0.4)
+            A.place(out, A.impact(False), t + 0.3, 0.75)
+            A.place(out, sfx_ching(), t + 0.9, 0.55)
+            A.place(out, A.whoosh(0.4, up=False), t + cfg.get("hud_drop_hold", 1.7) - 0.05, 0.35)
+            A.place(out, sfx_pop(1.1), t + cfg.get("hud_drop_hold", 1.7) + 0.35, 0.7)
         if cfg["head"] == "bill":
             A.place(out, A.impact(False), word_time(s, cfg.get("alert_cue", "membebankan"), b + 1.6) + 0.2, 0.8)
         if cfg["head"] == "problems":
@@ -745,6 +752,12 @@ def make_html(scenes, total):
             wt = {w["display"].strip(".,!?").lower(): w["t0"] for w in s["words"]}
             ts = max(1.0, wt.get(st_cue.lower(), 1.0))
             J(f'tl.set("#s{i}stamp",{{opacity:0}},0);')
+            for q, sub in enumerate(cfg.get("stamp_sub", [])):  # small lines under the stamp, one per cue word
+                txt, cue = sub
+                sy2 = cfg.get("stamp_top", 700) + int(cfg.get("stamp_size", 76) * 1.6) + 70 + q * 92
+                inner.append(f'<div id="s{i}ss{q}" class="ssub" data-layout-allow-occlusion style="top:{sy2}px">{esc(txt)}</div>')
+                tq = max(ts + 0.6, wt.get(cue.lower(), ts + 0.8 + 0.5 * q))
+                J(f'tl.fromTo("#s{i}ss{q}",{{opacity:0,y:30,scale:0.9}},{{opacity:1,y:0,scale:1,duration:0.4,ease:"back.out(1.8)"}},{tq:.3f});')
             if cfg.get("badge"):
                 bvn = int("".join(c for c in cfg["badge"][1] if c.isdigit()) or 0)
                 J(f'tl.set(["#s{i}bdg","#s{i}blab","#s{i}bval","#s{i}bsub"],{{opacity:0}},0);')
@@ -1029,6 +1042,8 @@ def make_html(scenes, total):
         J(f'tl.to("#c{g_i}",{{opacity:0,duration:0.1,ease:"power2.in"}},{end - 0.1:.3f});')
         J(f'tl.set("#c{g_i}",{{opacity:0,visibility:"hidden"}},{end:.3f});')
     if HUD:  # fixed title on top + deposit/bulanan cards at the bottom, on screen the whole video, with motion
+        global SCENES_HUD
+        SCENES_HUD = scenes
         body.append(hud_html(total))
         hud_js(J, scenes)
     if POSTER:  # one static poster layer (banners, model, price boxes, WhatsApp) over every scene: no animation
@@ -1664,8 +1679,20 @@ HUD_CSS = """
       #hud .slam .sl3 { display: inline-block; margin-top: 14px; padding: 8px 34px 12px; border-radius: 40px; background: #fff; color: #b3121b; font-weight: 800; font-size: 46px; letter-spacing: 6px; }
       #hud .slam .slsh { position: absolute; top: -40px; left: 0; width: 160px; height: 640px; transform: skewX(-20deg);
                          background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.35), rgba(255,255,255,0)); }
+      #hud .dsk { position: absolute; inset: 0; opacity: 0; background: radial-gradient(ellipse 75% 32% at 50% 50%, rgba(11,13,18,.78), rgba(11,13,18,0) 100%); }
+      #hud .drop { position: absolute; left: 0; right: 0; top: 760px; text-align: center; opacity: 0; }
+      #hud .drop .dl { display: inline-block; padding: 8px 40px 12px; border-radius: 40px; background: #e2232d; font-weight: 800; font-size: 50px; letter-spacing: 10px;
+                       box-shadow: 0 8px 24px rgba(226,35,45,.5); }
+      #hud .drop .dv { margin-top: 4px; font-weight: 800; font-size: 210px; line-height: 1.1; letter-spacing: -4px; white-space: nowrap; color: #fff;
+                       -webkit-text-stroke: 4px #e2232d; paint-order: stroke fill; text-shadow: 0 6px 0 rgba(0,0,0,.35), 0 14px 40px rgba(0,0,0,.75); }
+      #hud .drop .dv small { font-size: 100px; margin-right: 10px; letter-spacing: 0; color: #ff4b55; -webkit-text-stroke: 3px #fff; }
+      #hud .drop .dring { position: absolute; left: 50%; top: 55%; width: 700px; height: 700px; margin: -350px 0 0 -350px; border-radius: 50%;
+                          border: 10px solid rgba(255,255,255,.9); opacity: 0; }
       #hud .glow { position: absolute; inset: 0; border-radius: 26px; border: 3px solid #e2232d; box-shadow: inset 0 0 30px rgba(226,35,45,.5), 0 0 30px rgba(226,35,45,.6); opacity: 0; }
 """
+
+
+SCENES_HUD = []
 
 
 def hud_html(total):
@@ -1680,7 +1707,22 @@ def hud_html(total):
             + slam_html() + f'<div class="ttl">' + (f'<div class="brand">{esc(H["brand"])}</div>' if H.get("brand") else "") + f'<div id="hm" class="mdl">{esc(H["model"])}</div><div id="hs" class="shn"></div>'
             + (f'<div id="hvar" class="var">{esc(H["variant"])}</div>' if H.get("variant") else '') + f'<div id="hp" class="pill{' big' if H.get('pill_big') else ''}">{esc(H["pill"])}</div>'
             + (f'<div id="hps" class="psub">{esc(H["pill_sub"])}</div>' if H.get("pill_sub") else "") + '</div>'
-            f'<div class="cards">{cards}</div></div>')
+            + drops_html() + f'<div class="cards">{cards}</div></div>')
+
+
+def dropped():
+    """Cards that drop in from the centre on the voice: {card index: (scene, offset)}."""
+    return {s["cfg"]["hud_drop"]: s for s in SCENES_HUD if s["cfg"].get("hud_drop") is not None}
+
+
+def drops_html():
+    out = ""
+    for k in dropped():
+        lab, val = HUD["cards"][k]
+        lab = HUD.get("drop_labels", {}).get(str(k), lab)
+        out += (f'<div id="hd{k}" class="drop"><div class="dl">{esc(lab)}</div>'
+                f'<div class="dv"><small>RM</small><span id="hdv{k}">{esc(val.replace("RM", "").strip())}</span></div><div id="hdr{k}" class="dring"></div></div>')
+    return ('<div id="hdk" class="dsk"></div>' + out) if out else ""
 
 
 def slam_html():
@@ -1719,7 +1761,29 @@ def hud_js(J, scenes):
         t += 6.0
     J('tl.set("#hs",{opacity:0},0);')
     c0 = HUD.get("slam_until", 0.6) + 0.2 if HUD.get("slam") else 0.8
+    drops = dropped()
+    for k, s in drops.items():  # value slams into the centre on the voice, holds, then flies down into its card
+        b = s["start"] + s["cfg"].get("hud_drop_at", 0.15)
+        hold = s["cfg"].get("hud_drop_hold", 1.7)
+        n = int("".join(ch for ch in HUD["cards"][k][1] if ch.isdigit()))
+        J(f'(()=>{{const sc=document.getElementById("hud").getBoundingClientRect().width/1080||1,a=document.getElementById("hd{k}").querySelector(".dv").getBoundingClientRect(),'
+          f'c=document.getElementById("hc{k}").getBoundingClientRect();'
+          f'tl.to("#hd{k}",{{x:((c.left+c.width/2)-(a.left+a.width/2))/sc,y:((c.top+c.height/2)-(a.top+a.height/2))/sc,scale:0.3,opacity:0,duration:0.45,ease:"power3.in"}},{b + hold:.3f});}})();')
+        J(f'tl.set("#hc{k}",{{opacity:0}},0);')
+        J(f'tl.fromTo("#hdk",{{opacity:0}},{{opacity:1,duration:0.25,immediateRender:false}},{b:.3f});')
+        J(f'tl.to("#hdk",{{opacity:0,duration:0.4}},{b + hold:.3f});')
+        J(f'tl.fromTo("#hd{k}",{{opacity:0,scale:2.6,y:-60}},{{opacity:1,scale:1,y:0,duration:0.3,ease:"power4.in",immediateRender:false}},{b:.3f});')
+        J(f'tl.fromTo("#hd{k}",{{scale:1}},{{scale:1.06,duration:0.12,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false}},{b + 0.3:.3f});')
+        J(f'tl.fromTo("#hdr{k}",{{scale:0.3,opacity:0.9}},{{scale:1.6,opacity:0,duration:0.6,ease:"power2.out",immediateRender:false}},{b + 0.3:.3f});')
+        J(f'(()=>{{const el=document.getElementById("hdv{k}"),o={{v:0}};tl.fromTo(o,{{v:0}},{{v:{n},duration:0.7,ease:"power2.out",immediateRender:false,'
+          f'onUpdate:()=>{{el.textContent=Math.round(o.v).toLocaleString("en-US");}}}},{b + 0.2:.3f});}})();')
+        J(f'tl.fromTo("#hd{k}",{{scale:1}},{{scale:1.04,duration:0.4,ease:"sine.inOut",yoyo:true,repeat:1,immediateRender:false}},{b + 0.75:.3f});')
+        J(f'tl.fromTo("#hc{k}",{{opacity:0,scale:1.25}},{{opacity:1,scale:1,duration:0.35,ease:"back.out(2)",immediateRender:false}},{b + hold + 0.3:.3f});')
+        J(f'tl.fromTo("#hg{k}",{{opacity:0}},{{opacity:1,duration:0.2,immediateRender:false}},{b + hold + 0.3:.3f});')
+        J(f'tl.to("#hg{k}",{{opacity:0,duration:0.6}},{b + hold + 1.4:.3f});')
     for k, (lab, val) in enumerate(HUD["cards"]):
+        if k in drops:
+            continue
         at = c0 + 0.15 * k
         J(f'tl.fromTo("#hc{k}",{{y:80,opacity:0}},{{y:0,opacity:1,duration:0.55,ease:"back.out(1.6)"}},{at:.3f});')
         n = int("".join(ch for ch in val if ch.isdigit()))
@@ -2015,6 +2079,9 @@ TEMPLATE = r"""<!doctype html>
       .curl { left: 0; }
       .curr { right: 0; transform-origin: 100% 50%; background: linear-gradient(270deg, #07080b, #161922 85%, #232733); }
       .curline { position: absolute; left: 537px; top: 0; width: 6px; height: 1920px; background: #fff; box-shadow: 0 0 30px 10px rgba(255,255,255,.55); }
+      .ssub { position: absolute; left: 0; right: 0; margin: 0 auto; width: max-content; padding: 10px 30px 14px; border-radius: 16px; background: rgba(11,13,18,.82);
+              border: 2px solid rgba(255,255,255,.25); font-family: var(--font-display); font-weight: 800; font-size: 48px; letter-spacing: 2px; color: #fff; z-index: 6; }
+      .ssub b { color: #ff4b55; }
       .stamp { position: absolute; left: 0; right: 0; margin: 0 auto; width: max-content; padding: 14px 34px; border: 9px solid #e2232d; border-radius: 18px;
                font-weight: 800; font-size: 76px; letter-spacing: .02em; color: #e2232d; background: transparent; z-index: 8;
                text-shadow: 0 0 2px rgba(255,255,255,.6); filter: drop-shadow(0 3px 6px rgba(0,0,0,.45)); }
