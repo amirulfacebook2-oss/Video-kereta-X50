@@ -754,7 +754,7 @@ def make_html(scenes, total):
             J(f'tl.set("#s{i}stamp",{{opacity:0}},0);')
             for q, sub in enumerate(cfg.get("stamp_sub", [])):  # small lines under the stamp, one per cue word
                 txt, cue = sub
-                sy2 = cfg.get("stamp_top", 700) + int(cfg.get("stamp_size", 76) * 1.6) + 70 + q * 92
+                sy2 = cfg.get("stamp_top", 700) + int(cfg.get("stamp_size", 76) * cfg.get("stamp_sub_gap", 1.6)) + (70 if cfg.get("stamp_rot", 1) else 10) + q * 92
                 inner.append(f'<div id="s{i}ss{q}" class="ssub" data-layout-allow-occlusion style="top:{sy2}px">{esc(txt)}</div>')
                 tq = max(ts + 0.6, wt.get(cue.lower(), ts + 0.8 + 0.5 * q))
                 J(f'tl.fromTo("#s{i}ss{q}",{{opacity:0,y:30,scale:0.9}},{{opacity:1,y:0,scale:1,duration:0.4,ease:"back.out(1.8)"}},{tq:.3f});')
@@ -779,8 +779,9 @@ def make_html(scenes, total):
                 J(f'tl.set("#s{i}sshd",{{scale:2.2}},{ts - 0.26:.3f});')
                 J(f'tl.to("#s{i}sshd",{{opacity:0.55,scale:1,duration:0.3,ease:"power3.in"}},{ts - 0.25:.3f});')
                 J(f'tl.to("#s{i}sshd",{{opacity:0,duration:0.2}},{ts + 0.1:.3f});')
-                J(f'tl.fromTo("#s{i}stamp",{{opacity:0,scale:3.2,rotation:-24,y:-60}},{{opacity:1,scale:0.9,rotation:-9,y:0,duration:0.28,ease:"power4.in"}},{ts - 0.25:.3f});')
-                J(f'tl.to("#s{i}stamp",{{scale:1,rotation:-11,duration:0.5,ease:"elastic.out(1.2,0.35)"}},{ts + 0.03:.3f});')
+                rr = cfg.get("stamp_rot", 1)
+                J(f'tl.fromTo("#s{i}stamp",{{opacity:0,scale:3.2,rotation:{-24 * rr},y:-60}},{{opacity:1,scale:0.9,rotation:{-9 * rr},y:0,duration:0.28,ease:"power4.in"}},{ts - 0.25:.3f});')
+                J(f'tl.to("#s{i}stamp",{{scale:1,rotation:{-11 * rr},duration:0.5,ease:"elastic.out(1.2,0.35)"}},{ts + 0.03:.3f});')
                 J(f'tl.set("#s{i}sflash",{{opacity:0.55}},{ts + 0.03:.3f});')
                 J(f'tl.to("#s{i}sflash",{{opacity:0,duration:0.35,ease:"power2.out"}},{ts + 0.031:.3f});')
                 for r, (d, sc) in enumerate(((0.6, 3.2), (0.8, 4.2))):
