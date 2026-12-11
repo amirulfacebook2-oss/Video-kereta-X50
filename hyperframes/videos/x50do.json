@@ -1,0 +1,57 @@
+{
+  "_unit": "Proton X50 Executive Facelift 2026 Quartz Black - ringkas: model, sambung bayar direct owner, bulanan, deposit (tanpa nombor telefon)",
+  "src": "x50static",
+  "style": "v2",
+  "voice": "elevenlabs",
+  "voice_dir": "x50do_el",
+  "photos": [
+    ["st_02_hitam_depan34.jpg"],
+    ["st_03_hitam_belakang34.jpg"],
+    ["st_01_hitam_depan.jpg"],
+    ["st_02_hitam_depan34.jpg"]
+  ],
+  "fit_width": [
+    "st_01_hitam_depan.jpg",
+    "st_02_hitam_depan34.jpg",
+    "st_03_hitam_belakang34.jpg"
+  ],
+  "soft_bg": [],
+  "cues": [null],
+  "cta": {"meta": "Proton X50 Executive", "phone": "017-203 6099"},
+  "zoom": "soft",
+  "intro_sfx": false,
+  "music": "cinema",
+  "script": [
+    {
+      "vo": "*Nak *sambung *bayar? Ini dia ^Proton ^X50|X-fifty ^Executive, untuk dijual secara *sambung *bayar.",
+      "head": [["PROTON X50", "hero", "silver"], ["EXECUTIVE FACELIFT 2026", "label", "pearl"], ["SAMBUNG BAYAR", "tag", "pearl"]],
+      "move": "reveal",
+      "trans": null,
+      "photo_top": 470
+    },
+    {
+      "vo": "Lebih menarik, ^agreement *direct *terus *dengan *owner. Insurans, roadtax baharu, *plate *V,|vi, siap *warranty ^Proton.",
+      "head": "agreement",
+      "title": "DIRECT OWNER",
+      "steps": [["Insurans baharu", "Insurans"], ["Roadtax baharu", "roadtax"], ["Plate V", "plate"], ["Warranty Proton", "warranty"]],
+      "move": "track",
+      "trans": "whip-left"
+    },
+    {
+      "vo": "*Bulanan pula, *RM1,300.|seribu-tiga-ratus-ringgit.",
+      "head": [["BULANAN", "label", "silver"], ["RM1,300", "price", "red"], ["SAMBUNG BAYAR", "tag", "pearl"]],
+      "move": "push",
+      "trans": "flash",
+      "photo_top": 470,
+      "min_beats": 8
+    },
+    {
+      "vo": "*Deposit *wajib ya, tiada deposit tak perlu PM.",
+      "head": [["DEPOSIT", "label", "silver"], ["RM12,500", "price", "red"], ["WAJIB · SERIUS SAHAJA PM", "tag", "pearl"]],
+      "move": "pull",
+      "trans": "whip-up",
+      "photo_top": 470,
+      "min_beats": 12
+    }
+  ]
+}

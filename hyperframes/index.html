@@ -274,74 +274,80 @@
       #bug { filter: drop-shadow(0 2px 8px rgba(0,0,0,.6)); }
           .cicon { background: #25D366; box-shadow: 0 0 30px rgba(37,211,102,.55); }
       .ring { border-color: rgba(37,211,102,.9); }
-    
-      #poster { position: absolute; inset: 0; pointer-events: none; font-family: var(--font-display); color: #fff; }
-      #poster .pb { position: absolute; }
-      #poster .sk { transform: skewX(-12deg); }
-      #poster .un { display: block; transform: skewX(12deg); }
-      .p-top { left: -40px; right: 40px; top: 120px; height: 300px; background: linear-gradient(100deg, #8d0b12 0%, #e2232d 45%, #b3121b 100%);
-               border-bottom: 10px solid #f5c400; box-shadow: 0 14px 30px rgba(0,0,0,.55); }
-      .p-top .t { position: absolute; left: 90px; right: 30px; top: 30px; text-align: center; font-weight: 800; font-size: 96px; line-height: 1.2; white-space: nowrap;
-                  font-style: italic; letter-spacing: -1px; text-shadow: 0 5px 0 rgba(0,0,0,.35), 0 8px 18px rgba(0,0,0,.4); }
-      .p-mod { left: 30px; right: 30px; top: 440px; height: 200px; background: linear-gradient(180deg, #1c1f26, #07080b);
-               border: 4px solid #c9ced5; box-shadow: 0 14px 30px rgba(0,0,0,.6); }
-      .p-mod .t { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 30px; font-weight: 800; font-style: italic; }
-      .p-mod .a { font-size: 112px; background: linear-gradient(180deg, #ffffff 0%, #e4e7eb 45%, #9aa0a9 60%, #f1f3f5 100%);
-                  -webkit-background-clip: text; background-clip: text; color: transparent; }
-      .p-mod .b { font-size: 160px; color: #fff; letter-spacing: -2px; }
-      .p-ex { left: 40px; right: 60px; top: 650px; height: 112px; background: linear-gradient(100deg, #b3121b, #e2232d 60%, #8d0b12);
-              box-shadow: 0 10px 24px rgba(0,0,0,.5); }
-      .p-ex .t { position: absolute; left: 34px; top: 16px; font-weight: 800; font-style: italic; font-size: 60px; white-space: nowrap; }
-      .p-yr { right: 60px; top: 650px; height: 112px; width: 230px; background: #f5c400; }
-      .p-yr .t { position: absolute; inset: 0; text-align: center; top: 12px; font-weight: 800; font-style: italic; font-size: 72px; color: #111; }
-      .p-col { right: 40px; top: 800px; padding: 12px 34px 14px; background: #0b0d12; border: 4px solid #fff; box-shadow: 0 8px 20px rgba(0,0,0,.6); }
-      .p-col .t { font-weight: 800; font-size: 40px; line-height: 1.1; text-align: center; }
-      .p-box { top: 1395px; width: 500px; height: 280px; }
-      .p-box.l { left: 30px; } .p-box.r { right: 30px; }
-      .p-box .lab { position: absolute; left: 70px; right: 70px; top: 0; height: 100px; background: #0b0d12; border: 3px solid #c9ced5; z-index: 2;
-                    box-shadow: 0 8px 18px rgba(0,0,0,.55); }
-      .p-box .lab .t { position: absolute; inset: 0; text-align: center; top: 10px; font-weight: 800; font-size: 60px; }
-      .p-box .val { position: absolute; left: 0; right: 0; top: 66px; height: 214px; background: linear-gradient(180deg, #e2232d 0%, #a50e17 100%);
-                    border: 4px solid #ff6b72; box-shadow: 0 14px 30px rgba(0,0,0,.6); }
-      .p-box .val .t { position: absolute; inset: 0; top: 52px; text-align: center; font-weight: 800; white-space: nowrap;
-                       text-shadow: 0 5px 0 rgba(0,0,0,.35), 0 8px 18px rgba(0,0,0,.4); }
-      .p-box .rm { font-size: 66px; margin-right: 12px; } .p-box .num { font-size: 112px; letter-spacing: -2px; }
-      .p-wa { left: 60px; right: 60px; top: 1712px; height: 120px; border-radius: 60px; background: rgba(11,13,18,.92); border: 4px solid #25D366;
-              display: flex; align-items: center; justify-content: center; gap: 22px; box-shadow: 0 10px 26px rgba(0,0,0,.6); }
-      .p-wa .ic { width: 84px; height: 84px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; }
-      .p-wa .t { font-weight: 800; font-size: 66px; letter-spacing: 1px; }
-      .p-wa .s { font-weight: 700; font-size: 34px; color: #25D366; margin-right: 6px; }
-
-      #bug { display: none; }
-      .grp, .grp.cta-pos { top: auto !important; bottom: 560px !important; }
-    .shade { display: none; }
           .grp, .grp.cta-pos { top: auto; bottom: 380px; }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="31.017" data-width="1080" data-height="1920" data-fps="30" data-motion-blur="on">
-      <div id="s0" class="scene clip" data-start="0.000" data-duration="6.610" data-track-index="1" data-track-kind="graphics" style="z-index:10"><div id="s0cam" class="cam"><img id="s0bg" class="bg" src="assets/photos/bg_st_02_hitam_depan34.jpg" alt="" /><div id="s0kb" class="kb"><img class="contain hi" style="top:240px" src="assets/photos/st_02_hitam_depan34.jpg" alt="" /></div><div class="shade"></div></div></div>
-      <div id="s1" class="scene clip" data-start="6.610" data-duration="3.305" data-track-index="2" data-track-kind="graphics" style="z-index:11"><div id="s1cam" class="cam"><img id="s1bg" class="bg" src="assets/photos/bg_st_03_hitam_belakang34.jpg" alt="" /><div id="s1kb" class="kb"><img class="contain hi" style="top:240px" src="assets/photos/st_03_hitam_belakang34.jpg" alt="" /></div><div class="shade"></div></div></div>
-      <div id="s2" class="scene clip" data-start="9.915" data-duration="4.577" data-track-index="1" data-track-kind="graphics" style="z-index:12"><div id="s2cam" class="cam"><img id="s2bg" class="bg" src="assets/photos/bg_st_01_hitam_depan.jpg" alt="" /><div id="s2kb" class="kb"><img class="contain hi" style="top:240px" src="assets/photos/st_01_hitam_depan.jpg" alt="" /></div><div class="shade"></div></div></div>
-      <div id="s3" class="scene clip" data-start="14.492" data-duration="16.525" data-track-index="2" data-track-kind="graphics" style="z-index:13"><div id="s3cam" class="cam"><img id="s3bg" class="bg" src="assets/photos/bg_st_02_hitam_depan34.jpg" alt="" /><div id="s3kb" class="kb"><img class="contain hi" style="top:240px" src="assets/photos/st_02_hitam_depan34.jpg" alt="" /></div><div class="shade"></div></div></div>
-      <div id="poster" class="clip" data-start="0" data-duration="31.017" data-track-index="3" data-track-kind="graphics" data-layout-allow-safe-zone data-layout-allow-overflow style="z-index:30"><div class="pb p-top sk"><div class="t un">SAMBUNG BAYAR /<br>LEASE TO OWN</div></div><div class="pb p-mod sk"><div class="t un"><span class="a">PROTON</span><span class="b">X50</span></div></div><div class="pb p-ex sk"><div class="t un">EXECUTIVE FACELIFT</div></div><div class="pb p-yr sk"><div class="t un">2026</div></div><div class="pb p-col sk"><div class="t un">QUARTZ<br>BLACK</div></div><div class="pb p-box l"><div class="lab sk"><div class="t un">BULANAN</div></div><div class="val sk"><div class="t un"><span class="rm">RM</span><span class="num">1,300</span></div></div></div><div class="pb p-box r"><div class="lab sk"><div class="t un">DEPOSIT</div></div><div class="val sk"><div class="t un"><span class="rm">RM</span><span class="num">12,500</span></div></div></div><div class="pb p-wa"><div class="ic"><svg viewBox="0 0 48 48" width="58" height="58" aria-hidden="true"><circle cx="24" cy="23" r="16" fill="none" stroke="#fff" stroke-width="3.6"/><path d="M11 39 L13.5 31 L19 35.5 Z" fill="#fff"/><path d="M18.5 16.5c1.2-1 2.4-.9 3 .4l1.2 2.6c.4.9.1 1.7-.7 2.3l-.9.7c.9 2 2.5 3.6 4.5 4.6l.7-.9c.6-.8 1.4-1.1 2.3-.7l2.6 1.2c1.3.6 1.4 1.8.4 3-1.4 1.6-3.4 2-5.6 1-4.3-2-7.6-5.3-9.6-9.6-1-2.2-.6-4.2 1-5.6z" fill="#fff"/></svg></div><div class="t"><span class="s">WHATSAPP</span>017-203 6099</div></div></div>
-      <div id="captions" class="clip" data-start="0" data-duration="31.017" data-track-index="5" data-track-kind="captions" data-layout-allow-safe-zone style="z-index:40"><div id="c0" class="grp"><span id="c0p" class="pill"><span class="w red">Nak</span> <span class="w red">sambung</span> <span class="w red">bayar?</span></span></div><div id="c1" class="grp"><span id="c1p" class="pill"><span class="w ">Ini</span> <span class="w ">dia</span> <span class="w silver">Proton</span> <span class="w silver">X50</span></span></div><div id="c2" class="grp"><span id="c2p" class="pill"><span class="w silver">Executive,</span> <span class="w ">untuk</span> <span class="w ">dijual</span></span></div><div id="c3" class="grp"><span id="c3p" class="pill"><span class="w ">secara</span> <span class="w red">sambung</span> <span class="w red">bayar.</span></span></div><div id="c4" class="grp"><span id="c4p" class="pill"><span class="w red">Bulanan</span> <span class="w ">pula,</span> <span class="w red">RM1,300.</span></span></div><div id="c5" class="grp"><span id="c5p" class="pill"><span class="w ">Prosesnya</span> <span class="w red">mudah.</span></span></div><div id="c6" class="grp"><span id="c6p" class="pill"><span class="w ">Dalam</span> <span class="w ">masa</span> <span class="w red">satu</span> <span class="w red">jam,</span></span></div><div id="c7" class="grp"><span id="c7p" class="pill"><span class="w ">dah</span> <span class="w ">boleh</span> <span class="w red">bawa</span> <span class="w red">balik</span> <span class="w ">kereta.</span></span></div><div id="c8" class="grp cta-pos"><span id="c8p" class="pill"><span class="w ">Sediakan</span> <span class="w ">IC,</span></span></div><div id="c9" class="grp cta-pos"><span id="c9p" class="pill"><span class="w ">lesen,</span> <span class="w ">bil</span> <span class="w ">air</span> <span class="w ">atau</span> <span class="w ">api,</span></span></div><div id="c10" class="grp cta-pos"><span id="c10p" class="pill"><span class="w ">dan</span> <span class="w red">deposit.</span></span></div><div id="c11" class="grp cta-pos"><span id="c11p" class="pill"><span class="w red">Deposit</span> <span class="w red">wajib</span> <span class="w ">ya,</span></span></div><div id="c12" class="grp cta-pos"><span id="c12p" class="pill"><span class="w ">tiada</span> <span class="w ">deposit</span> <span class="w ">tak</span> <span class="w ">perlu</span> <span class="w ">PM.</span></span></div><div id="c13" class="grp cta-pos"><span id="c13p" class="pill"><span class="w red">WhatsApp</span> <span class="w ">sekarang,</span></span></div><div id="c14" class="grp cta-pos"><span id="c14p" class="pill"><span class="w red">017-203</span> <span class="w red">6099.</span></span></div><div id="c15" class="grp cta-pos"><span id="c15p" class="pill"><span class="w ">Siapa</span> <span class="w ">cepat,</span></span></div><div id="c16" class="grp cta-pos"><span id="c16p" class="pill"><span class="w ">dia</span> <span class="w ">dapat!</span></span></div></div>
-      <div id="bug" class="clip" data-start="0" data-duration="31.017" data-track-index="6" data-track-kind="graphics" data-layout-allow-safe-zone style="z-index:41"><span class="bar"></span><span class="bt">KL AUTO SB</span></div>
-      <div id="fx" class="clip" data-start="0" data-duration="31.017" data-track-index="7" data-track-kind="graphics" style="z-index:42"><div id="flash"></div><div id="dip"></div><div id="leak"></div></div>
-      <audio id="music" class="clip" src="assets/audio/x50poster/music.wav" data-start="0" data-duration="31.017" data-track-index="8"></audio>
-      <audio id="sfx" class="clip" src="assets/audio/x50poster/sfx.wav" data-start="0" data-duration="31.017" data-track-index="9"></audio>
-      <audio id="vo" class="clip" src="assets/audio/x50poster/vo.wav" data-start="0" data-duration="31.017" data-track-index="4"></audio>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="24.661" data-width="1080" data-height="1920" data-fps="30" data-motion-blur="on">
+      <div id="s0" class="scene clip" data-start="0.000" data-duration="6.790" data-track-index="1" data-track-kind="graphics" style="z-index:10"><div id="s0cam" class="cam"><img id="s0bg" class="bg" src="assets/photos/bg_st_02_hitam_depan34.jpg" alt="" /><div id="s0kb" class="kb"><img class="contain hi" style="top:470px" src="assets/photos/st_02_hitam_depan34.jpg" alt="" /></div><div class="shade"></div><div class="heads"><div class="line hero"><span id="h0_0" class="silver">PROTON X50</span></div><div class="line label"><span id="h0_1" class="pearl">EXECUTIVE FACELIFT 2026</span></div><div class="line tag"><span id="h0_2" class="pearl">SAMBUNG BAYAR</span></div></div></div></div>
+      <div id="s1" class="scene clip" data-start="6.430" data-duration="8.316" data-track-index="2" data-track-kind="graphics" style="z-index:11"><div id="s1cam" class="cam"><img id="s1bg" class="bg" src="assets/photos/bg_st_03_hitam_belakang34.jpg" alt="" /><div id="s1kb" class="kb"><img class="contain hi" src="assets/photos/st_03_hitam_belakang34.jpg" alt="" /></div><div class="shade"></div><div class="cta">
+          <div class="ctaq"><span id="a1q0" class="qw">DIRECT</span> <span id="a1q1" class="qw">OWNER</span></div>
+          <div id="a1stage" class="jstage" style="height:700px">
+            <svg class="asvg" viewBox="0 0 840 380" width="840" height="380" aria-hidden="true">
+              <g id="a1p0"><circle cx="120" cy="130" r="44" fill="#d6dce4"/><path d="M48 290 C 48 200, 192 200, 192 290 Z" fill="#d6dce4"/><text x="120" y="335" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="30" fill="#fff">ANDA</text></g><g id="a1p1"><circle cx="720" cy="130" r="44" fill="#d6dce4"/><path d="M648 290 C 648 200, 792 200, 792 290 Z" fill="#d6dce4"/><text x="720" y="335" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="30" fill="#fff">OWNER</text></g>
+              <path id="a1l0" d="M200 200 H325" stroke="#e2232d" stroke-width="8" stroke-linecap="round" stroke-dasharray="130" stroke-dashoffset="130"/>
+              <path id="a1l1" d="M640 200 H515" stroke="#e2232d" stroke-width="8" stroke-linecap="round" stroke-dasharray="130" stroke-dashoffset="130"/>
+              <g id="a1doc"><rect x="335" y="40" width="170" height="230" rx="14" fill="#f6f5f1"/>
+                <text x="420" y="82" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="19" fill="#0b0d12">AGREEMENT</text>
+                <rect x="358" y="104" width="124" height="9" rx="4" fill="#c9ced5"/><rect x="358" y="128" width="102" height="9" rx="4" fill="#c9ced5"/><rect x="358" y="152" width="80" height="9" rx="4" fill="#c9ced5"/><rect x="358" y="176" width="124" height="9" rx="4" fill="#c9ced5"/><rect x="358" y="200" width="102" height="9" rx="4" fill="#c9ced5"/>
+                <path d="M362 248 c 14 -22, 26 10, 40 -6 s 22 -14, 34 2 s 16 6, 28 -4" fill="none" stroke="#1d3c94" stroke-width="5" stroke-linecap="round"/></g>
+              <g id="a1ok" transform="translate(520 40)"><circle r="30" fill="#25D366"/>
+                <path d="M-15 0 l10 11 l20 -22" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+            </svg>
+            <div id="a1tag" class="atag">🤝 TERUS DENGAN OWNER</div>
+            <div class="achips"><div id="a1c0" class="achip"><span class="ack">✓</span>Insurans baharu</div><div id="a1c1" class="achip"><span class="ack">✓</span>Roadtax baharu</div><div id="a1c2" class="achip"><span class="ack">✓</span>Plate V</div><div id="a1c3" class="achip"><span class="ack">✓</span>Warranty Proton</div></div>
+          </div>
+        </div></div></div>
+      <div id="s2" class="scene clip" data-start="14.746" data-duration="3.485" data-track-index="1" data-track-kind="graphics" style="z-index:12"><div id="s2cam" class="cam"><img id="s2bg" class="bg" src="assets/photos/bg_st_01_hitam_depan.jpg" alt="" /><div id="s2kb" class="kb"><img class="contain hi" style="top:470px" src="assets/photos/st_01_hitam_depan.jpg" alt="" /></div><div class="shade"></div><div class="heads"><div class="line label"><span id="h2_0" class="silver">BULANAN</span></div><div class="line price"><span id="h2_1" class="red">RM1,300</span></div><div class="line tag"><span id="h2_2" class="pearl">SAMBUNG BAYAR</span></div></div></div></div>
+      <div id="s3" class="scene clip" data-start="17.871" data-duration="6.790" data-track-index="2" data-track-kind="graphics" style="z-index:13"><div id="s3cam" class="cam"><img id="s3bg" class="bg" src="assets/photos/bg_st_02_hitam_depan34.jpg" alt="" /><div id="s3kb" class="kb"><img class="contain hi" style="top:470px" src="assets/photos/st_02_hitam_depan34.jpg" alt="" /></div><div class="shade"></div><div class="heads"><div class="line label"><span id="h3_0" class="silver">DEPOSIT</span></div><div class="line price" style="margin:0 -100px"><span id="h3_1" class="red">RM12,500</span></div><div class="line tag"><span id="h3_2" class="pearl">WAJIB · SERIUS SAHAJA PM</span></div></div></div></div>
+      <div id="captions" class="clip" data-start="0" data-duration="24.661" data-track-index="5" data-track-kind="captions" data-layout-allow-safe-zone style="z-index:40"><div id="c0" class="grp"><span id="c0p" class="pill"><span class="w red">Nak</span> <span class="w red">sambung</span> <span class="w red">bayar?</span></span></div><div id="c1" class="grp"><span id="c1p" class="pill"><span class="w ">Ini</span> <span class="w ">dia</span> <span class="w silver">Proton</span> <span class="w silver">X50</span></span></div><div id="c2" class="grp"><span id="c2p" class="pill"><span class="w silver">Executive,</span> <span class="w ">untuk</span> <span class="w ">dijual</span></span></div><div id="c3" class="grp"><span id="c3p" class="pill"><span class="w ">secara</span> <span class="w red">sambung</span> <span class="w red">bayar.</span></span></div><div id="c4" class="grp"><span id="c4p" class="pill"><span class="w ">Lebih</span> <span class="w ">menarik,</span></span></div><div id="c5" class="grp"><span id="c5p" class="pill"><span class="w silver">agreement</span> <span class="w red">direct</span> <span class="w red">terus</span></span></div><div id="c6" class="grp"><span id="c6p" class="pill"><span class="w red">dengan</span> <span class="w red">owner.</span></span></div><div id="c7" class="grp"><span id="c7p" class="pill"><span class="w ">Insurans,</span> <span class="w ">roadtax</span></span></div><div id="c8" class="grp"><span id="c8p" class="pill"><span class="w ">baharu,</span> <span class="w red">plate</span> <span class="w red">V,</span></span></div><div id="c9" class="grp"><span id="c9p" class="pill"><span class="w ">siap</span> <span class="w red">warranty</span> <span class="w silver">Proton.</span></span></div><div id="c10" class="grp"><span id="c10p" class="pill"><span class="w red">Bulanan</span> <span class="w ">pula,</span> <span class="w red">RM1,300.</span></span></div><div id="c11" class="grp cta-pos"><span id="c11p" class="pill"><span class="w red">Deposit</span> <span class="w red">wajib</span> <span class="w ">ya,</span></span></div><div id="c12" class="grp cta-pos"><span id="c12p" class="pill"><span class="w ">tiada</span> <span class="w ">deposit</span> <span class="w ">tak</span> <span class="w ">perlu</span> <span class="w ">PM.</span></span></div></div>
+      <div id="bug" class="clip" data-start="0" data-duration="24.661" data-track-index="6" data-track-kind="graphics" data-layout-allow-safe-zone style="z-index:41"><span class="bar"></span><span class="bt">KL AUTO SB</span></div>
+      <div id="fx" class="clip" data-start="0" data-duration="24.661" data-track-index="7" data-track-kind="graphics" style="z-index:42"><div id="flash"></div><div id="dip"></div><div id="leak"></div></div>
+      <audio id="music" class="clip" src="assets/audio/x50do/music.wav" data-start="0" data-duration="24.661" data-track-index="8"></audio>
+      <audio id="sfx" class="clip" src="assets/audio/x50do/sfx.wav" data-start="0" data-duration="24.661" data-track-index="9"></audio>
+      <audio id="vo" class="clip" src="assets/audio/x50do/vo.wav" data-start="0" data-duration="24.661" data-track-index="4"></audio>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo("#s0kb",{scale:1.0},{...{scale:1.02},duration:6.610,ease:"none"},0.000);
-      tl.fromTo("#s0bg",{scale:1.0},{scale:1.05,duration:6.610,ease:"none"},0.000);
-      tl.fromTo("#s1kb",{scale:1.0},{...{scale:1.02},duration:3.305,ease:"none"},6.610);
-      tl.fromTo("#s1bg",{scale:1.0},{scale:1.05,duration:3.305,ease:"none"},6.610);
-      tl.fromTo("#s2kb",{scale:1.0},{...{scale:1.02},duration:4.577,ease:"none"},9.915);
-      tl.fromTo("#s2bg",{scale:1.0},{scale:1.05,duration:4.577,ease:"none"},9.915);
-      tl.fromTo("#s3kb",{scale:1.0},{...{scale:1.02},duration:16.525,ease:"none"},14.492);
-      tl.fromTo("#s3bg",{scale:1.0},{scale:1.05,duration:16.525,ease:"none"},14.492);
+      tl.fromTo("#s0kb",{scale:1.028},{...{scale:1.000},duration:6.790,ease:"expo.out"},0.000);
+      tl.fromTo("#s0bg",{scale:1.0},{scale:1.05,duration:6.790,ease:"none"},0.000);
+      tl.fromTo("#h0_0",{scale:1.08},{scale:1,duration:0.35,ease:"power3.out"},0);
+      tl.fromTo("#s1kb",{scale:1.035,x:24},{...{scale:1.035,x:-24},duration:8.316,ease:"sine.inOut"},6.430);
+      tl.fromTo("#s1bg",{scale:1.0},{scale:1.05,duration:8.316,ease:"none"},6.430);
+      tl.fromTo("#a1q0",{opacity:0,y:40,scale:1.1},{opacity:1,y:0,scale:1,duration:0.45,ease:"power3.out"},6.710);
+      tl.fromTo("#a1q1",{opacity:0,y:40,scale:1.1},{opacity:1,y:0,scale:1,duration:0.45,ease:"power3.out"},6.830);
+      tl.fromTo("#a1stage",{opacity:0,y:40},{opacity:1,y:0,duration:0.5,ease:"power3.out"},6.910);
+      tl.fromTo("#a1p0",{x:-160,opacity:0},{x:0,opacity:1,duration:0.5,ease:"power3.out"},7.110);
+      tl.fromTo("#a1p1",{x:160,opacity:0},{x:0,opacity:1,duration:0.5,ease:"power3.out"},7.210);
+      tl.fromTo("#a1doc",{opacity:0,y:30},{opacity:1,y:0,duration:0.45,ease:"back.out(1.8)"},7.410);
+      tl.fromTo(["#a1l0","#a1l1"],{strokeDashoffset:130},{strokeDashoffset:0,duration:0.5,ease:"power2.out"},7.810);
+      tl.fromTo("#a1ok",{opacity:0,scale:0.2,svgOrigin:"520 40"},{opacity:1,scale:1,duration:0.35,ease:"back.out(2.4)"},8.360);
+      tl.fromTo("#a1tag",{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.4,ease:"back.out(2)"},8.610);
+      tl.fromTo("#a1c0",{opacity:0,y:24,scale:0.8},{opacity:1,y:0,scale:1,duration:0.35,ease:"back.out(2.2)"},10.452);
+      tl.fromTo("#a1c1",{opacity:0,y:24,scale:0.8},{opacity:1,y:0,scale:1,duration:0.35,ease:"back.out(2.2)"},10.978);
+      tl.fromTo("#a1c2",{opacity:0,y:24,scale:0.8},{opacity:1,y:0,scale:1,duration:0.35,ease:"back.out(2.2)"},11.831);
+      tl.fromTo("#a1c3",{opacity:0,y:24,scale:0.8},{opacity:1,y:0,scale:1,duration:0.35,ease:"back.out(2.2)"},13.068);
+      tl.fromTo("#s0cam",{x:0},{x:-1080,duration:0.36,ease:"power2.inOut"},6.430);
+      tl.fromTo("#s1cam",{x:1080},{x:0,duration:0.36,ease:"power2.inOut"},6.430);
+      tl.fromTo("#s2kb",{scale:1.000},{...{scale:1.042},duration:3.485,ease:"power1.out"},14.746);
+      tl.fromTo("#s2bg",{scale:1.0},{scale:1.05,duration:3.485,ease:"none"},14.746);
+      tl.fromTo("#h2_0",{yPercent:110},{yPercent:0,duration:0.5,ease:"power3.out"},14.896);
+      tl.fromTo("#h2_1",{yPercent:110,scale:0.9,opacity:0},{yPercent:0,scale:1,opacity:1,duration:0.5,ease:"back.out(1.5)"},15.404);
+      (()=>{const el=document.getElementById("h2_1"),o={v:0};tl.fromTo(o,{v:0},{v:1300,duration:0.9,ease:"power2.out",onUpdate:()=>{el.textContent="RM"+Math.round(o.v).toLocaleString("en-US");}},15.404);})();
+      tl.fromTo("#s2cam",{scale:1.035},{scale:1,duration:0.4,ease:"power3.out"},16.304);
+      tl.fromTo("#h2_2",{opacity:0,y:18},{opacity:1,y:0,duration:0.4,ease:"power3.out"},15.754);
+      tl.fromTo("#flash",{opacity:0},{opacity:0.85,duration:0.12,ease:"power2.in"},14.546);
+      tl.to("#flash",{opacity:0,duration:0.22,ease:"power2.out"},14.666);
+      tl.fromTo("#s2cam",{scale:1.06},{scale:1,duration:0.4,ease:"power3.out"},14.746);
+      tl.fromTo("#s3kb",{scale:1.056},{...{scale:1.010},duration:6.790,ease:"sine.inOut"},17.871);
+      tl.fromTo("#s3bg",{scale:1.0},{scale:1.05,duration:6.790,ease:"none"},17.871);
+      tl.fromTo("#h3_0",{yPercent:110},{yPercent:0,duration:0.5,ease:"power3.out"},18.201);
+      tl.fromTo("#h3_1",{yPercent:110,scale:0.9,opacity:0},{yPercent:0,scale:1,opacity:1,duration:0.5,ease:"back.out(1.5)"},18.709);
+      (()=>{const el=document.getElementById("h3_1"),o={v:0};tl.fromTo(o,{v:0},{v:12500,duration:0.9,ease:"power2.out",onUpdate:()=>{el.textContent="RM"+Math.round(o.v).toLocaleString("en-US");}},18.709);})();
+      tl.fromTo("#s3cam",{scale:1.035},{scale:1,duration:0.4,ease:"power3.out"},19.609);
+      tl.fromTo("#h3_2",{opacity:0,y:18},{opacity:1,y:0,duration:0.4,ease:"power3.out"},19.059);
+      tl.fromTo("#s2cam",{y:0},{y:-1920,duration:0.36,ease:"power2.inOut"},17.871);
+      tl.fromTo("#s3cam",{y:1920},{y:0,duration:0.36,ease:"power2.inOut"},17.871);
       tl.set("#c0",{opacity:1,visibility:"visible"},0.210);
       tl.fromTo("#c0p",{opacity:0},{opacity:1,duration:0.14,ease:"power2.out"},0.210);
       tl.to("#c0",{opacity:0,duration:0.1,ease:"power2.in"},1.584);
@@ -360,56 +366,40 @@
       tl.set("#c3",{opacity:0,visibility:"hidden"},6.780);
       tl.set("#c4",{opacity:1,visibility:"visible"},6.800);
       tl.fromTo("#c4p",{opacity:0},{opacity:1,duration:0.14,ease:"power2.out"},6.800);
-      tl.to("#c4",{opacity:0,duration:0.1,ease:"power2.in"},10.015);
-      tl.set("#c4",{opacity:0,visibility:"hidden"},10.115);
-      tl.set("#c5",{opacity:1,visibility:"visible"},10.135);
-      tl.fromTo("#c5p",{opacity:0},{opacity:1,duration:0.14,ease:"power2.out"},10.135);
-      tl.to("#c5",{opacity:0,duration:0.1,ease:"power2.in"},10.817);
-      tl.set("#c5",{opacity:0,visibility:"hidden"},10.917);
-      tl.set("#c6",{opacity:1,visibility:"visible"},10.937);
-      tl.fromTo("#c6p",{opacity:0},{opacity:1,duration:0.14,ease:"power2.out"},10.937);
-      tl.to("#c6",{opacity:0,duration:0.1,ease:"power2.in"},12.152);
-      tl.set("#c6",{opacity:0,visibility:"hidden"},12.252);
-      tl.set("#c7",{opacity:1,visibility:"visible"},12.272);
-      tl.fromTo("#c7p",{opacity:0},{opacity:1,duration:0.14,ease:"power2.out"},12.272);
-      tl.to("#c7",{opacity:0,duration:0.1,ease:"power2.in"},14.552);
-      tl.set("#c7",{opacity:0,visibility:"hidden"},14.652);
-      tl.set("#c8",{opacity:1,visibility:"visible"},14.672);
-      tl.fromTo("#c8p",{opacity:0},{opacity:1,duration:0.14,ease:"power2.out"},14.672);
-      tl.to("#c8",{opacity:0,duration:0.1,ease:"power2.in"},15.275);
-      tl.set("#c8",{opacity:0,visibility:"hidden"},15.375);
-      tl.set("#c9",{opacity:1,visibility:"visible"},15.395);
-      tl.fromTo("#c9p",{opacity:0},{opacity:1,duration:0.14,ease:"power2.out"},15.395);
-      tl.to("#c9",{opacity:0,duration:0.1,ease:"power2.in"},17.075);
-      tl.set("#c9",{opacity:0,visibility:"hidden"},17.175);
-      tl.set("#c10",{opacity:1,visibility:"visible"},17.195);
-      tl.fromTo("#c10p",{opacity:0},{opacity:1,duration:0.14,ease:"power2.out"},17.195);
-      tl.to("#c10",{opacity:0,duration:0.1,ease:"power2.in"},17.958);
-      tl.set("#c10",{opacity:0,visibility:"hidden"},18.058);
-      tl.set("#c11",{opacity:1,visibility:"visible"},18.078);
-      tl.fromTo("#c11p",{opacity:0},{opacity:1,duration:0.14,ease:"power2.out"},18.078);
-      tl.to("#c11",{opacity:0,duration:0.1,ease:"power2.in"},19.354);
-      tl.set("#c11",{opacity:0,visibility:"hidden"},19.454);
-      tl.set("#c12",{opacity:1,visibility:"visible"},19.474);
-      tl.fromTo("#c12p",{opacity:0},{opacity:1,duration:0.14,ease:"power2.out"},19.474);
-      tl.to("#c12",{opacity:0,duration:0.1,ease:"power2.in"},21.359);
-      tl.set("#c12",{opacity:0,visibility:"hidden"},21.459);
-      tl.set("#c13",{opacity:1,visibility:"visible"},21.479);
-      tl.fromTo("#c13p",{opacity:0},{opacity:1,duration:0.14,ease:"power2.out"},21.479);
-      tl.to("#c13",{opacity:0,duration:0.1,ease:"power2.in"},22.672);
-      tl.set("#c13",{opacity:0,visibility:"hidden"},22.772);
-      tl.set("#c14",{opacity:1,visibility:"visible"},22.792);
-      tl.fromTo("#c14p",{opacity:0},{opacity:1,duration:0.14,ease:"power2.out"},22.792);
-      tl.to("#c14",{opacity:0,duration:0.1,ease:"power2.in"},26.040);
-      tl.set("#c14",{opacity:0,visibility:"hidden"},26.140);
-      tl.set("#c15",{opacity:1,visibility:"visible"},26.160);
-      tl.fromTo("#c15p",{opacity:0},{opacity:1,duration:0.14,ease:"power2.out"},26.160);
-      tl.to("#c15",{opacity:0,duration:0.1,ease:"power2.in"},27.022);
-      tl.set("#c15",{opacity:0,visibility:"hidden"},27.122);
-      tl.set("#c16",{opacity:1,visibility:"visible"},27.142);
-      tl.fromTo("#c16p",{opacity:0},{opacity:1,duration:0.14,ease:"power2.out"},27.142);
-      tl.to("#c16",{opacity:0,duration:0.1,ease:"power2.in"},28.682);
-      tl.set("#c16",{opacity:0,visibility:"hidden"},28.782);
+      tl.to("#c4",{opacity:0,duration:0.1,ease:"power2.in"},7.842);
+      tl.set("#c4",{opacity:0,visibility:"hidden"},7.942);
+      tl.set("#c5",{opacity:1,visibility:"visible"},7.962);
+      tl.fromTo("#c5p",{opacity:0},{opacity:1,duration:0.14,ease:"power2.out"},7.962);
+      tl.to("#c5",{opacity:0,duration:0.1,ease:"power2.in"},9.220);
+      tl.set("#c5",{opacity:0,visibility:"hidden"},9.320);
+      tl.set("#c6",{opacity:1,visibility:"visible"},9.340);
+      tl.fromTo("#c6p",{opacity:0},{opacity:1,duration:0.14,ease:"power2.out"},9.340);
+      tl.to("#c6",{opacity:0,duration:0.1,ease:"power2.in"},10.352);
+      tl.set("#c6",{opacity:0,visibility:"hidden"},10.452);
+      tl.set("#c7",{opacity:1,visibility:"visible"},10.472);
+      tl.fromTo("#c7p",{opacity:0},{opacity:1,duration:0.14,ease:"power2.out"},10.472);
+      tl.to("#c7",{opacity:0,duration:0.1,ease:"power2.in"},11.305);
+      tl.set("#c7",{opacity:0,visibility:"hidden"},11.405);
+      tl.set("#c8",{opacity:1,visibility:"visible"},11.425);
+      tl.fromTo("#c8p",{opacity:0},{opacity:1,duration:0.14,ease:"power2.out"},11.425);
+      tl.to("#c8",{opacity:0,duration:0.1,ease:"power2.in"},12.692);
+      tl.set("#c8",{opacity:0,visibility:"hidden"},12.792);
+      tl.set("#c9",{opacity:1,visibility:"visible"},12.812);
+      tl.fromTo("#c9p",{opacity:0},{opacity:1,duration:0.14,ease:"power2.out"},12.812);
+      tl.to("#c9",{opacity:0,duration:0.1,ease:"power2.in"},14.816);
+      tl.set("#c9",{opacity:0,visibility:"hidden"},14.916);
+      tl.set("#c10",{opacity:1,visibility:"visible"},14.936);
+      tl.fromTo("#c10p",{opacity:0},{opacity:1,duration:0.14,ease:"power2.out"},14.936);
+      tl.to("#c10",{opacity:0,duration:0.1,ease:"power2.in"},18.101);
+      tl.set("#c10",{opacity:0,visibility:"hidden"},18.201);
+      tl.set("#c11",{opacity:1,visibility:"visible"},18.221);
+      tl.fromTo("#c11p",{opacity:0},{opacity:1,duration:0.14,ease:"power2.out"},18.221);
+      tl.to("#c11",{opacity:0,duration:0.1,ease:"power2.in"},19.435);
+      tl.set("#c11",{opacity:0,visibility:"hidden"},19.535);
+      tl.set("#c12",{opacity:1,visibility:"visible"},19.555);
+      tl.fromTo("#c12p",{opacity:0},{opacity:1,duration:0.14,ease:"power2.out"},19.555);
+      tl.to("#c12",{opacity:0,duration:0.1,ease:"power2.in"},22.421);
+      tl.set("#c12",{opacity:0,visibility:"hidden"},22.521);
       window.__timelines["main"] = tl;
       tl.seek(0);
     </script>
