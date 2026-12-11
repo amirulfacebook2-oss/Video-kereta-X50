@@ -97,7 +97,7 @@
   "hud": {
     "model": "PROTON X50",
     "variant": "EXECUTIVE FACELIFT 2026",
-    "pill": "SAMBUNG BAYAR · AGREEMENT DIRECT OWNER",
+    "pill": "SAMBUNG BAYAR",
     "cards": [
       [
         "DEPOSIT",
@@ -107,7 +107,9 @@
         "BULANAN",
         "RM1,300"
       ]
-    ]
+    ],
+    "pill_big": true,
+    "pill_sub": "AGREEMENT DIRECT OWNER"
   },
   "css": "#hud .ttl { top: 320px; } #hud .cards { top: 1335px; } .grp, .grp.cta-pos { top: auto !important; bottom: 318px !important; } #s1 .ctaq { display: none; } #s1 .jstage { top: 575px; height: 740px !important; }"
 }
