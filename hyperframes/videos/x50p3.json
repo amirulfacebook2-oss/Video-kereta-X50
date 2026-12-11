@@ -62,10 +62,9 @@
       ],
       "stamp_fx": true,
       "stamp_top": 1000,
-      "stamp_size": 56,
+      "stamp_size": 88,
       "hook_curtain": "st_05_silver_belakang34.jpg",
-      "curtain": false,
-      "stamp_white": true
+      "curtain": false
     },
     {
       "vo": "*Bulanan pula, *RM1,300.|seribu-tiga-ratus-ringgit. *Loan *9|sembilan *tahun. Kereta *baru, jualan koyak plastik.",
@@ -108,5 +107,5 @@
     "pill_big": true,
     "brand": "PROTON"
   },
-  "css": "#hud .ttl { top: 320px; } #hud .cards { top: 1335px; } .grp, .grp.cta-pos { top: auto !important; bottom: 318px !important; } #s9 .ctaq { display: none; } #s9 .jstage { top: 575px; height: 740px !important; } #s3 .ctaq, #s3 .rule { display: none; } #s3 .checks { top: 760px; } #hud .mdl { font-size: 104px; letter-spacing: 1px; } #hud .pill.big { font-size: 52px; margin-top: 8px; padding: 8px 46px 12px; } #hud .mdl { line-height: 1.3; padding-bottom: 10px; } #s1 .ctaq { display: none; } #sx .vwrap { top: 650px; } #hud .pill.big { padding: 10px 92px 14px !important; letter-spacing: 6px !important; }"
+  "css": "#hud .ttl { top: 320px; } #hud .cards { top: 1335px; } .grp, .grp.cta-pos { top: auto !important; bottom: 318px !important; } #s9 .ctaq { display: none; } #s9 .jstage { top: 575px; height: 740px !important; } #s3 .ctaq, #s3 .rule { display: none; } #s3 .checks { top: 760px; } #hud .mdl { font-size: 104px; letter-spacing: 1px; } #hud .pill.big { font-size: 52px; margin-top: 8px; padding: 8px 46px 12px; } #hud .mdl { line-height: 1.3; padding-bottom: 10px; } #s1 .ctaq { display: none; } #sx .vwrap { top: 650px; } #hud .pill.big { padding: 10px 92px 14px !important; letter-spacing: 6px !important; } #s1stamp { border: none !important; background: transparent !important; box-shadow: none !important; padding: 0 !important; color: #ff2d38 !important; text-shadow: 0 0 2px #000, 0 3px 6px rgba(0,0,0,.85), 0 6px 22px rgba(0,0,0,.7) !important; } #s1sshd { display: none !important; } #s1stamp { font-weight: 800 !important; -webkit-text-stroke: 2.5px #fff; paint-order: stroke fill; }"
 }
