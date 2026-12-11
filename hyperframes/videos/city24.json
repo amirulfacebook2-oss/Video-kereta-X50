@@ -88,7 +88,7 @@
         "bukan"
       ],
       "stamp_fx": true,
-      "stamp_top": 1165,
+      "stamp_top": 1090,
       "stamp_size": 62,
       "stamp_sub": [
         [
@@ -98,7 +98,7 @@
       ],
       "curtain": false,
       "stamp_rot": 0,
-      "stamp_sub_gap": 1.25
+      "stamp_sub_gap": 1.6
     },
     {
       "vo": "Prosesnya *mudah. Dalam masa *satu *jam, *tandatangan perjanjian, *bayar deposit, dan terus boleh *bawa balik kereta!",
@@ -135,7 +135,7 @@
         "berminat"
       ],
       "stamp_fx": true,
-      "stamp_top": 1165,
+      "stamp_top": 1090,
       "stamp_size": 62,
       "stamp_sub": [
         [
@@ -145,7 +145,7 @@
       ],
       "curtain": false,
       "stamp_rot": 0,
-      "stamp_sub_gap": 1.25
+      "stamp_sub_gap": 1.6
     }
   ],
   "hud": {
