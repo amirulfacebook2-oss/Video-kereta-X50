@@ -1,0 +1,113 @@
+{
+  "_unit": "Proton X50 Executive 2026 putih/silver/hitam - tajuk & kad deposit/bulanan kekal (HUD beranimasi), selamat untuk potongan 4:5 (Feed/Marketplace) dan 9:16 (Reels)",
+  "src": "x50static",
+  "style": "v2",
+  "voice": "elevenlabs",
+  "voice_dir": "x50hud_el",
+  "photos": [
+    [
+      "xs_02_depan34.jpg",
+      "st_04_silver_depan34.jpg"
+    ],
+    [
+      "st_05_silver_belakang34.jpg"
+    ],
+    [
+      "st_01_hitam_depan.jpg"
+    ],
+    [
+      "st_02_hitam_depan34.jpg"
+    ]
+  ],
+  "fit_width": [
+    "st_01_hitam_depan.jpg",
+    "st_02_hitam_depan34.jpg",
+    "st_03_hitam_belakang34.jpg",
+    "st_04_silver_depan34.jpg",
+    "st_05_silver_belakang34.jpg",
+    "xs_02_depan34.jpg"
+  ],
+  "soft_bg": [],
+  "cues": [
+    null,
+    "Proton"
+  ],
+  "cta": {
+    "meta": "Proton X50 Executive",
+    "phone": "017-203 6099"
+  },
+  "zoom": "soft",
+  "intro_sfx": false,
+  "music": "cinema",
+  "script": [
+    {
+      "vo": "*Nak *sambung *bayar? Ini dia ^Proton ^X50|X-fifty ^Executive, untuk dijual secara *sambung *bayar.",
+      "head": [],
+      "move": "montage",
+      "trans": null,
+      "photo_top": 240,
+      "hud_pill_pulse": true
+    },
+    {
+      "vo": "Lebih menarik, ^agreement *direct *terus *dengan *owner. Insurans, roadtax baharu, *plate *V,|vi, siap *warranty ^Proton.",
+      "head": "agreement",
+      "title": "DIRECT OWNER",
+      "steps": [
+        [
+          "Insurans baharu",
+          "Insurans"
+        ],
+        [
+          "Roadtax baharu",
+          "roadtax"
+        ],
+        [
+          "Plate V",
+          "plate"
+        ],
+        [
+          "Warranty Proton",
+          "warranty"
+        ]
+      ],
+      "move": "track",
+      "trans": "whip-left",
+      "photo_top": 240,
+      "hud_pill_pulse": true
+    },
+    {
+      "vo": "*Bulanan pula, *RM1,300.|seribu-tiga-ratus-ringgit.",
+      "head": [],
+      "move": "push",
+      "trans": "flash",
+      "photo_top": 170,
+      "min_beats": 8,
+      "hud_pulse": 1
+    },
+    {
+      "vo": "*Deposit? *RM13,000|tiga-belas-ribu-ringgit sahaja. *Deposit *wajib ya, tiada deposit tak perlu PM.",
+      "head": [],
+      "move": "pull",
+      "trans": "whip-up",
+      "photo_top": 240,
+      "min_beats": 16,
+      "hud_pulse": 0
+    }
+  ],
+  "hud": {
+    "model": "PROTON X50",
+    "variant": "EXECUTIVE FACELIFT 2026",
+    "pill": "SAMBUNG BAYAR · AGREEMENT DIRECT OWNER",
+    "cards": [
+      [
+        "DEPOSIT",
+        "RM13,000"
+      ],
+      [
+        "BULANAN",
+        "RM1,300"
+      ]
+    ]
+  },
+  "css": "#hud .ttl { top: 320px; } #hud .cards { top: 1335px; } .grp, .grp.cta-pos { top: auto !important; bottom: 318px !important; } #s1 .ctaq { display: none; } #s1 .jstage { top: 575px; height: 740px !important; }"
+}

@@ -46,6 +46,7 @@ PH = ASSETS / "photos"
 ZOOM_SOFT = False
 ZOOM_STATIC = False
 POSTER = None
+HUD = None
 INTRO_SFX = True
 SHOWROOM = None
 MUSIC = None
@@ -55,7 +56,7 @@ PHOTO_SRC = ROOT / "photos"
 
 def configure(name):
     """Point the build at one video: its photos, audio folder, style and per-scene overrides."""
-    global VIDEO, STYLE, AUD, PHOTO_SRC, CUES, FIT_W, SCRIPT, CTA, ZOOM_SOFT, ZOOM_STATIC, POSTER, INTRO_SFX, SHOWROOM, SOFT_BG, MUSIC
+    global VIDEO, STYLE, AUD, PHOTO_SRC, CUES, FIT_W, SCRIPT, CTA, ZOOM_SOFT, ZOOM_STATIC, POSTER, HUD, INTRO_SFX, SHOWROOM, SOFT_BG, MUSIC
     v = VIDEOS[name] = load_video(name)
     if "script" in v:  # a different car: its own lines, headlines, moves and transitions
         SCRIPT = [dict(sc, photos=sc.get("photos", []), base_move=sc["move"], base_trans=sc.get("trans"),
@@ -66,6 +67,7 @@ def configure(name):
     ZOOM_SOFT = v.get("zoom") == "soft"
     ZOOM_STATIC = v.get("zoom") == "static"
     POSTER = v.get("poster")
+    HUD = v.get("hud")
     INTRO_SFX = v.get("intro_sfx", True)
     SHOWROOM = v.get("showroom")
     MUSIC = v.get("music")
@@ -1026,6 +1028,9 @@ def make_html(scenes, total):
         J(f'tl.fromTo("#c{g_i}p",{{opacity:0}},{{opacity:1,duration:0.14,ease:"power2.out"}},{start:.3f});')
         J(f'tl.to("#c{g_i}",{{opacity:0,duration:0.1,ease:"power2.in"}},{end - 0.1:.3f});')
         J(f'tl.set("#c{g_i}",{{opacity:0,visibility:"hidden"}},{end:.3f});')
+    if HUD:  # fixed title on top + deposit/bulanan cards at the bottom, on screen the whole video, with motion
+        body.append(hud_html(total))
+        hud_js(J, scenes)
     if POSTER:  # one static poster layer (banners, model, price boxes, WhatsApp) over every scene: no animation
         body.append(poster_html(total))
     body.append(f'<div id="captions" class="clip" data-start="0" data-duration="{total}" data-track-index="5" '
@@ -1059,6 +1064,8 @@ def make_html(scenes, total):
         page = page.replace("</style>", """      .cicon { background: #25D366; box-shadow: 0 0 30px rgba(37,211,102,.55); }
       .ring { border-color: rgba(37,211,102,.9); }
     </style>""", 1)
+    if HUD:
+        page = page.replace("</style>", HUD_CSS + "\n    </style>", 1)
     if POSTER:
         page = page.replace("</style>", POSTER_CSS + "\n      #bug { display: none; }\n      .grp, .grp.cta-pos { top: auto !important; bottom: 560px !important; }\n    </style>", 1)
     if VIDEOS[VIDEO].get("css"):
@@ -1621,6 +1628,75 @@ POSTER_CSS = """
       .p-wa .t { font-weight: 800; font-size: 66px; letter-spacing: 1px; }
       .p-wa .s { font-weight: 700; font-size: 34px; color: #25D366; margin-right: 6px; }
 """
+
+
+HUD_CSS = """
+      #hud { position: absolute; inset: 0; pointer-events: none; font-family: var(--font-display); color: #fff; }
+      #hud .ttl { position: absolute; left: 0; right: 0; top: 150px; text-align: center; }
+      #hud .ttl::before { content: ""; position: absolute; left: 80px; right: 80px; top: -30px; bottom: -20px; z-index: -1;
+                          background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(11,13,18,.7), rgba(11,13,18,0) 100%); }
+      #hud .mdl { position: relative; display: inline-block; overflow: hidden; font-weight: 800; font-size: 88px; line-height: 1.2; padding: 0 10px 6px; letter-spacing: -1px;
+                  background: linear-gradient(180deg, #ffffff 0%, #e9ecef 45%, #a3a9b2 60%, #f4f6f8 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+                  filter: drop-shadow(0 3px 4px rgba(0,0,0,.6)) drop-shadow(0 6px 14px rgba(0,0,0,.45)); }
+      #hud .shn { position: absolute; top: 0; left: 0; width: 140px; height: 100px; transform: skewX(-20deg);
+                  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.55), rgba(255,255,255,0)); mix-blend-mode: overlay; }
+      #hud .var { margin-top: 6px; font-family: var(--font-label); font-weight: 700; font-size: 30px; letter-spacing: 6px; color: #fff;
+                  text-shadow: 0 1px 2px rgba(0,0,0,.9), 0 2px 10px rgba(0,0,0,.8); }
+      #hud .pill { display: inline-block; margin-top: 16px; padding: 8px 26px 10px; border-radius: 40px; background: #e2232d;
+                   font-weight: 800; font-size: 30px; letter-spacing: 2px; box-shadow: 0 6px 18px rgba(226,35,45,.45); }
+      #hud .cards { position: absolute; left: 70px; right: 70px; top: 1340px; display: flex; gap: 30px; }
+      #hud .crd { flex: 1; height: 150px; border-radius: 26px; background: rgba(11,13,18,.74); border: 2px solid rgba(255,255,255,.22);
+                  position: relative; overflow: hidden; box-shadow: 0 12px 30px rgba(0,0,0,.5); }
+      #hud .crd::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 10px; background: #e2232d; }
+      #hud .crd .l { position: absolute; left: 36px; top: 20px; font-family: var(--font-label); font-weight: 700; font-size: 26px; letter-spacing: 5px; color: #c9ced5; }
+      #hud .crd .v { position: absolute; left: 34px; top: 54px; font-weight: 800; font-size: 66px; line-height: 1.1; white-space: nowrap; }
+      #hud .crd .v small { font-size: 38px; margin-right: 6px; color: #ff4b55; }
+      #hud .glow { position: absolute; inset: 0; border-radius: 26px; border: 3px solid #e2232d; box-shadow: inset 0 0 30px rgba(226,35,45,.5), 0 0 30px rgba(226,35,45,.6); opacity: 0; }
+"""
+
+
+def hud_html(total):
+    H = HUD
+    cards = ""
+    for k, (lab, val) in enumerate(H["cards"]):
+        num = val.replace("RM", "").strip()
+        cards += (f'<div id="hc{k}" class="crd"><div class="l">{esc(lab)}</div>'
+                  f'<div class="v"><small>RM</small><span id="hv{k}">{esc(num)}</span></div><div id="hg{k}" class="glow"></div></div>')
+    return (f'<div id="hud" class="clip" data-start="0" data-duration="{total}" data-track-index="3" data-track-kind="graphics" '
+            f'data-layout-allow-safe-zone style="z-index:30">'
+            f'<div class="ttl"><div id="hm" class="mdl">{esc(H["model"])}</div><div id="hs" class="shn"></div>'
+            f'<div id="hvar" class="var">{esc(H["variant"])}</div><div id="hp" class="pill">{esc(H["pill"])}</div></div>'
+            f'<div class="cards">{cards}</div></div>')
+
+
+def hud_js(J, scenes):
+    """Title is up at frame 0 (thumbnail) with a light punch; cards rise in and count up; each card glows when spoken."""
+    J('tl.fromTo("#hm",{scale:1.08},{scale:1,duration:0.45,ease:"power3.out"},0);')
+    J('tl.fromTo("#hp",{scale:0.9},{scale:1,duration:0.4,ease:"back.out(2)"},0.1);')
+    total = scenes[-1]["end"]
+    t = 1.0
+    while t < total - 1:  # a light sweep across the model name every 6 s
+        J(f'tl.fromTo("#hs",{{x:180,opacity:1}},{{x:900,opacity:1,duration:0.9,ease:"power2.inOut",immediateRender:false}},{t:.3f});')
+        t += 6.0
+    J('tl.set("#hs",{opacity:0},0);')
+    for k, (lab, val) in enumerate(HUD["cards"]):
+        at = 0.8 + 0.15 * k
+        J(f'tl.fromTo("#hc{k}",{{y:80,opacity:0}},{{y:0,opacity:1,duration:0.55,ease:"back.out(1.6)"}},{at:.3f});')
+        n = int("".join(ch for ch in val if ch.isdigit()))
+        J(f'(()=>{{const el=document.getElementById("hv{k}"),o={{v:0}};tl.fromTo(o,{{v:0}},{{v:{n},duration:1.0,ease:"power2.out",'
+          f'onUpdate:()=>{{el.textContent=Math.round(o.v).toLocaleString("en-US");}}}},{at + 0.1:.3f});}})();')
+    for s in scenes:
+        k = s["cfg"].get("hud_pulse")
+        if k is None:
+            continue
+        b = s["start"] + 0.25
+        J(f'tl.fromTo("#hc{k}",{{scale:1}},{{scale:1.07,duration:0.25,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false}},{b:.3f});')
+        J(f'tl.fromTo("#hg{k}",{{opacity:0}},{{opacity:1,duration:0.25,immediateRender:false}},{b:.3f});')
+        J(f'tl.to("#hg{k}",{{opacity:0,duration:0.6}},{s["end"] - 0.3:.3f});')
+    for s in scenes:
+        if s["cfg"].get("hud_pill_pulse"):
+            b = s["start"] + 0.3
+            J(f'tl.fromTo("#hp",{{scale:1}},{{scale:1.1,duration:0.22,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false}},{b:.3f});')
 
 
 def poster_html(total):
