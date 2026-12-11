@@ -1653,6 +1653,16 @@ HUD_CSS = """
       #hud .crd .l { position: absolute; left: 36px; top: 20px; font-family: var(--font-label); font-weight: 700; font-size: 26px; letter-spacing: 5px; color: #c9ced5; }
       #hud .crd .v { position: absolute; left: 34px; top: 54px; font-weight: 800; font-size: 66px; line-height: 1.1; white-space: nowrap; }
       #hud .crd .v small { font-size: 38px; margin-right: 6px; color: #ff4b55; }
+      #hud .slam { position: absolute; inset: 0; }
+      #hud .slam .sdk { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 45% at 50% 50%, rgba(11,13,18,.82), rgba(11,13,18,.55)); }
+      #hud .slam .sbox { position: absolute; left: 90px; right: 90px; top: 640px; height: 520px; border-radius: 40px; overflow: hidden; text-align: center;
+                         background: linear-gradient(180deg, #e2232d 0%, #9e0d16 100%); border: 4px solid #ff6b72; box-shadow: 0 30px 80px rgba(226,35,45,.45), 0 20px 50px rgba(0,0,0,.6); }
+      #hud .slam .sl1 { margin-top: 56px; font-family: var(--font-label); font-weight: 800; font-size: 54px; letter-spacing: 14px; }
+      #hud .slam .sl2 { margin-top: 6px; font-weight: 800; font-size: 190px; line-height: 1.05; letter-spacing: -4px; text-shadow: 0 8px 0 rgba(0,0,0,.25), 0 14px 30px rgba(0,0,0,.35); }
+      #hud .slam .sl2 small { font-size: 90px; margin-right: 10px; letter-spacing: 0; }
+      #hud .slam .sl3 { display: inline-block; margin-top: 14px; padding: 8px 34px 12px; border-radius: 40px; background: #fff; color: #b3121b; font-weight: 800; font-size: 46px; letter-spacing: 6px; }
+      #hud .slam .slsh { position: absolute; top: -40px; left: 0; width: 160px; height: 640px; transform: skewX(-20deg);
+                         background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.35), rgba(255,255,255,0)); }
       #hud .glow { position: absolute; inset: 0; border-radius: 26px; border: 3px solid #e2232d; box-shadow: inset 0 0 30px rgba(226,35,45,.5), 0 0 30px rgba(226,35,45,.6); opacity: 0; }
 """
 
@@ -1666,24 +1676,50 @@ def hud_html(total):
                   f'<div class="v"><small>RM</small><span id="hv{k}">{esc(num)}</span></div><div id="hg{k}" class="glow"></div></div>')
     return (f'<div id="hud" class="clip" data-start="0" data-duration="{total}" data-track-index="3" data-track-kind="graphics" '
             f'data-layout-allow-safe-zone style="z-index:30">'
-            f'<div class="ttl"><div id="hm" class="mdl">{esc(H["model"])}</div><div id="hs" class="shn"></div>'
+            slam_html() + f'<div class="ttl"><div id="hm" class="mdl">{esc(H["model"])}</div><div id="hs" class="shn"></div>'
             f'<div id="hvar" class="var">{esc(H["variant"])}</div><div id="hp" class="pill{' big' if H.get('pill_big') else ''}">{esc(H["pill"])}</div>'
             + (f'<div id="hps" class="psub">{esc(H["pill_sub"])}</div>' if H.get("pill_sub") else "") + '</div>'
             f'<div class="cards">{cards}</div></div>')
 
 
+def slam_html():
+    sl = HUD.get("slam")
+    if not sl:
+        return ""
+    return (f'<div id="hsl" class="slam"><div class="sdk"></div><div class="sbox"><div class="sl1">{esc(sl[0])}</div>'
+            f'<div class="sl2"><small>RM</small>{esc(sl[1].replace("RM", "").strip())}</div><div class="sl3">{esc(sl[2])}</div>'
+            f'<div id="hslsh" class="slsh"></div></div></div>')
+
+
 def hud_js(J, scenes):
     """Title is up at frame 0 (thumbnail) with a light punch; cards rise in and count up; each card glows when spoken."""
-    J('tl.fromTo("#hm",{scale:1.08},{scale:1,duration:0.45,ease:"power3.out"},0);')
-    J('tl.fromTo("#hp",{scale:0.9},{scale:1,duration:0.4,ease:"back.out(2)"},0.1);')
+    ta = HUD.get("title_at", 0)
+    if ta:  # title words land on the voice: pill on "sambung bayar", model on "X50"
+        pa = HUD.get("pill_at", ta)
+        J(f'tl.fromTo("#hp",{{scale:0.4,opacity:0}},{{scale:1,opacity:1,duration:0.45,ease:"back.out(2.2)"}},{pa:.3f});')
+        if HUD.get("pill_sub"):
+            J(f'tl.fromTo("#hps",{{y:14,opacity:0}},{{y:0,opacity:1,duration:0.4,ease:"power3.out"}},{pa + 0.25:.3f});')
+        J(f'tl.fromTo("#hm",{{scale:1.6,opacity:0}},{{scale:1,opacity:1,duration:0.5,ease:"expo.out"}},{ta:.3f});')
+        J(f'tl.fromTo("#hvar",{{y:16,opacity:0}},{{y:0,opacity:1,duration:0.4,ease:"power3.out"}},{ta + 0.2:.3f});')
+    else:
+        J('tl.fromTo("#hm",{scale:1.08},{scale:1,duration:0.45,ease:"power3.out"},0);')
+        J('tl.fromTo("#hp",{scale:0.9},{scale:1,duration:0.4,ease:"back.out(2)"},0.1);')
+    if HUD.get("slam"):  # frame 0 = big DEPOSIT RM13,000 (thumbnail), then it flies down into the deposit card
+        su = HUD.get("slam_until", 2.2)
+        J('tl.fromTo("#hsl .sbox",{scale:1.25},{scale:1,duration:0.5,ease:"expo.out"},0);')
+        J('tl.fromTo("#hslsh",{x:-500},{x:900,duration:0.8,ease:"power2.inOut"},0.45);')
+        J(f'tl.to("#hsl .sbox",{{y:560,scale:0.45,opacity:0,duration:0.45,ease:"power3.in"}},{su:.3f});')
+        J(f'tl.to("#hsl .sdk",{{opacity:0,duration:0.45}},{su:.3f});')
+        J(f'tl.set("#hsl",{{visibility:"hidden"}},{su + 0.5:.3f});')
     total = scenes[-1]["end"]
     t = 1.0
     while t < total - 1:  # a light sweep across the model name every 6 s
         J(f'tl.fromTo("#hs",{{x:180,opacity:1}},{{x:900,opacity:1,duration:0.9,ease:"power2.inOut",immediateRender:false}},{t:.3f});')
         t += 6.0
     J('tl.set("#hs",{opacity:0},0);')
+    c0 = HUD.get("slam_until", 0.6) + 0.2 if HUD.get("slam") else 0.8
     for k, (lab, val) in enumerate(HUD["cards"]):
-        at = 0.8 + 0.15 * k
+        at = c0 + 0.15 * k
         J(f'tl.fromTo("#hc{k}",{{y:80,opacity:0}},{{y:0,opacity:1,duration:0.55,ease:"back.out(1.6)"}},{at:.3f});')
         n = int("".join(ch for ch in val if ch.isdigit()))
         J(f'(()=>{{const el=document.getElementById("hv{k}"),o={{v:0}};tl.fromTo(o,{{v:0}},{{v:{n},duration:1.0,ease:"power2.out",'
@@ -1692,7 +1728,7 @@ def hud_js(J, scenes):
         k = s["cfg"].get("hud_pulse")
         if k is None:
             continue
-        b = s["start"] + 0.25
+        b = s["start"] + s["cfg"].get("hud_pulse_at", 0.25)
         J(f'tl.fromTo("#hc{k}",{{scale:1}},{{scale:1.07,duration:0.25,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false}},{b:.3f});')
         J(f'tl.fromTo("#hg{k}",{{opacity:0}},{{opacity:1,duration:0.25,immediateRender:false}},{b:.3f});')
         J(f'tl.to("#hg{k}",{{opacity:0,duration:0.6}},{s["end"] - 0.3:.3f});')
