@@ -1676,7 +1676,7 @@ def hud_html(total):
                   f'<div class="v"><small>RM</small><span id="hv{k}">{esc(num)}</span></div><div id="hg{k}" class="glow"></div></div>')
     return (f'<div id="hud" class="clip" data-start="0" data-duration="{total}" data-track-index="3" data-track-kind="graphics" '
             f'data-layout-allow-safe-zone style="z-index:30">'
-            slam_html() + f'<div class="ttl"><div id="hm" class="mdl">{esc(H["model"])}</div><div id="hs" class="shn"></div>'
+            + slam_html() + f'<div class="ttl"><div id="hm" class="mdl">{esc(H["model"])}</div><div id="hs" class="shn"></div>'
             f'<div id="hvar" class="var">{esc(H["variant"])}</div><div id="hp" class="pill{' big' if H.get('pill_big') else ''}">{esc(H["pill"])}</div>'
             + (f'<div id="hps" class="psub">{esc(H["pill_sub"])}</div>' if H.get("pill_sub") else "") + '</div>'
             f'<div class="cards">{cards}</div></div>')
@@ -1706,7 +1706,7 @@ def hud_js(J, scenes):
         J('tl.fromTo("#hp",{scale:0.9},{scale:1,duration:0.4,ease:"back.out(2)"},0.1);')
     if HUD.get("slam"):  # frame 0 = big DEPOSIT RM13,000 (thumbnail), then it flies down into the deposit card
         su = HUD.get("slam_until", 2.2)
-        J('tl.fromTo("#hsl .sbox",{scale:1.25},{scale:1,duration:0.5,ease:"expo.out"},0);')
+        J('tl.fromTo("#hsl .sbox",{scale:1.1},{scale:1,duration:0.5,ease:"expo.out"},0);')
         J('tl.fromTo("#hslsh",{x:-500},{x:900,duration:0.8,ease:"power2.inOut"},0.45);')
         J(f'tl.to("#hsl .sbox",{{y:560,scale:0.45,opacity:0,duration:0.45,ease:"power3.in"}},{su:.3f});')
         J(f'tl.to("#hsl .sdk",{{opacity:0,duration:0.45}},{su:.3f});')
