@@ -3,7 +3,7 @@
   "src": "city24",
   "style": "v2",
   "voice": "elevenlabs",
-  "voice_dir": "city24_el",
+  "voice_dir": "city24sq_el",
   "photos": [
     [
       "ct_02_depan34.jpg",
