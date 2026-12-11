@@ -1,0 +1,508 @@
+[
+ {
+  "tokens": [
+   {
+    "display": "Nak",
+    "spoken": "Nak",
+    "style": null,
+    "t0": 0.02,
+    "t1": 0.259
+   },
+   {
+    "display": "pakai",
+    "spoken": "pakai",
+    "style": null,
+    "t0": 0.259,
+    "t1": 0.604
+   },
+   {
+    "display": "SUV",
+    "spoken": "SUV",
+    "style": "red",
+    "t0": 0.604,
+    "t1": 0.843
+   },
+   {
+    "display": "baru,",
+    "spoken": "baru,",
+    "style": "red",
+    "t0": 0.843,
+    "t1": 1.188
+   },
+   {
+    "display": "tanpa",
+    "spoken": "tanpa",
+    "style": null,
+    "t0": 1.188,
+    "t1": 1.763
+   },
+   {
+    "display": "pening",
+    "spoken": "pening",
+    "style": null,
+    "t0": 1.763,
+    "t1": 2.161
+   },
+   {
+    "display": "loan",
+    "spoken": "loan",
+    "style": "red",
+    "t0": 2.161,
+    "t1": 2.452
+   },
+   {
+    "display": "bank?",
+    "spoken": "bank?",
+    "style": "red",
+    "t0": 2.452,
+    "t1": 3.187
+   },
+   {
+    "display": "Ada",
+    "spoken": "Ada",
+    "style": null,
+    "t0": 3.187,
+    "t1": 3.426
+   },
+   {
+    "display": "satu",
+    "spoken": "satu",
+    "style": null,
+    "t0": 3.426,
+    "t1": 3.718
+   },
+   {
+    "display": "unit",
+    "spoken": "unit",
+    "style": null,
+    "t0": 3.718,
+    "t1": 4.01
+   },
+   {
+    "display": "Proton",
+    "spoken": "Proton",
+    "style": "silver",
+    "t0": 4.01,
+    "t1": 4.408
+   },
+   {
+    "display": "X50",
+    "spoken": "X fifty",
+    "style": "silver",
+    "t0": 4.408,
+    "t1": 4.806
+   },
+   {
+    "display": "Executive",
+    "spoken": "Executive",
+    "style": "silver",
+    "t0": 4.806,
+    "t1": 5.363
+   },
+   {
+    "display": "Facelift,",
+    "spoken": "Facelift,",
+    "style": "silver",
+    "t0": 5.363,
+    "t1": 6.151
+   },
+   {
+    "display": "sambung",
+    "spoken": "sambung",
+    "style": "red",
+    "t0": 6.151,
+    "t1": 6.602
+   },
+   {
+    "display": "bayar",
+    "spoken": "bayar",
+    "style": "red",
+    "t0": 6.602,
+    "t1": 6.947
+   },
+   {
+    "display": "berdeposit.",
+    "spoken": "berdeposit.",
+    "style": "red",
+    "t0": 6.947,
+    "t1": 7.61
+   }
+  ],
+  "duration": 7.81
+ },
+ {
+  "tokens": [
+   {
+    "display": "Deposit?",
+    "spoken": "Deposit?",
+    "style": "red",
+    "t0": 0.02,
+    "t1": 0.433
+   },
+   {
+    "display": "RM13,000.",
+    "spoken": "tiga belas ribu ringgit.",
+    "style": "red",
+    "t0": 0.433,
+    "t1": 1.86
+   }
+  ],
+  "duration": 2.06
+ },
+ {
+  "tokens": [
+   {
+    "display": "Bulanan",
+    "spoken": "Bulanan",
+    "style": "red",
+    "t0": 0.01,
+    "t1": 0.453
+   },
+   {
+    "display": "pula,",
+    "spoken": "pula,",
+    "style": null,
+    "t0": 0.453,
+    "t1": 0.941
+   },
+   {
+    "display": "RM1,300.",
+    "spoken": "seribu tiga ratus ringgit.",
+    "style": "red",
+    "t0": 0.941,
+    "t1": 2.216
+   },
+   {
+    "display": "Loan",
+    "spoken": "Loan",
+    "style": "red",
+    "t0": 2.216,
+    "t1": 2.883
+   },
+   {
+    "display": "9",
+    "spoken": "sembilan",
+    "style": "red",
+    "t0": 2.883,
+    "t1": 3.377
+   },
+   {
+    "display": "tahun.",
+    "spoken": "tahun.",
+    "style": "red",
+    "t0": 3.377,
+    "t1": 3.768
+   },
+   {
+    "display": "Kereta",
+    "spoken": "Kereta",
+    "style": null,
+    "t0": 3.768,
+    "t1": 4.398
+   },
+   {
+    "display": "baru,",
+    "spoken": "baru,",
+    "style": "red",
+    "t0": 4.398,
+    "t1": 4.737
+   },
+   {
+    "display": "jualan",
+    "spoken": "jualan",
+    "style": null,
+    "t0": 4.737,
+    "t1": 5.317
+   },
+   {
+    "display": "koyak",
+    "spoken": "koyak",
+    "style": null,
+    "t0": 5.317,
+    "t1": 5.655
+   },
+   {
+    "display": "plastik.",
+    "spoken": "plastik.",
+    "style": null,
+    "t0": 5.655,
+    "t1": 6.15
+   }
+  ],
+  "duration": 6.253833333333334
+ },
+ {
+  "tokens": [
+   {
+    "display": "Bukan",
+    "spoken": "Bukan",
+    "style": "red",
+    "t0": 0.02,
+    "t1": 0.333
+   },
+   {
+    "display": "submit",
+    "spoken": "submit",
+    "style": null,
+    "t0": 0.333,
+    "t1": 0.693
+   },
+   {
+    "display": "loan",
+    "spoken": "loan",
+    "style": "red",
+    "t0": 0.693,
+    "t1": 0.958
+   },
+   {
+    "display": "baru.",
+    "spoken": "baru.",
+    "style": "red",
+    "t0": 0.958,
+    "t1": 1.271
+   },
+   {
+    "display": "Agreement",
+    "spoken": "Agreement",
+    "style": "silver",
+    "t0": 1.271,
+    "t1": 2.286
+   },
+   {
+    "display": "terus",
+    "spoken": "terus",
+    "style": "red",
+    "t0": 2.286,
+    "t1": 2.598
+   },
+   {
+    "display": "dengan",
+    "spoken": "dengan",
+    "style": null,
+    "t0": 2.598,
+    "t1": 2.959
+   },
+   {
+    "display": "owner.",
+    "spoken": "owner.",
+    "style": "red",
+    "t0": 2.959,
+    "t1": 3.32
+   }
+  ],
+  "duration": 3.3987708333333333
+ },
+ {
+  "tokens": [
+   {
+    "display": "Prosesnya",
+    "spoken": "Prosesnya",
+    "style": null,
+    "t0": 0.05,
+    "t1": 0.531
+   },
+   {
+    "display": "mudah.",
+    "spoken": "mudah.",
+    "style": "red",
+    "t0": 0.531,
+    "t1": 0.875
+   },
+   {
+    "display": "Dalam",
+    "spoken": "Dalam",
+    "style": null,
+    "t0": 0.875,
+    "t1": 1.483
+   },
+   {
+    "display": "masa",
+    "spoken": "masa",
+    "style": null,
+    "t0": 1.483,
+    "t1": 1.735
+   },
+   {
+    "display": "satu",
+    "spoken": "satu",
+    "style": "red",
+    "t0": 1.735,
+    "t1": 1.987
+   },
+   {
+    "display": "jam,",
+    "spoken": "jam,",
+    "style": "red",
+    "t0": 1.987,
+    "t1": 2.239
+   },
+   {
+    "display": "tandatangan",
+    "spoken": "tandatangan",
+    "style": "red",
+    "t0": 2.239,
+    "t1": 3.062
+   },
+   {
+    "display": "perjanjian,",
+    "spoken": "perjanjian,",
+    "style": null,
+    "t0": 3.062,
+    "t1": 3.635
+   },
+   {
+    "display": "bayar",
+    "spoken": "bayar",
+    "style": "red",
+    "t0": 3.635,
+    "t1": 4.143
+   },
+   {
+    "display": "deposit,",
+    "spoken": "deposit,",
+    "style": null,
+    "t0": 4.143,
+    "t1": 4.578
+   },
+   {
+    "display": "dan",
+    "spoken": "dan",
+    "style": null,
+    "t0": 4.578,
+    "t1": 4.925
+   },
+   {
+    "display": "terus",
+    "spoken": "terus",
+    "style": null,
+    "t0": 4.925,
+    "t1": 5.223
+   },
+   {
+    "display": "boleh",
+    "spoken": "boleh",
+    "style": null,
+    "t0": 5.223,
+    "t1": 5.52
+   },
+   {
+    "display": "bawa",
+    "spoken": "bawa",
+    "style": "red",
+    "t0": 5.52,
+    "t1": 5.772
+   },
+   {
+    "display": "balik",
+    "spoken": "balik",
+    "style": null,
+    "t0": 5.772,
+    "t1": 6.07
+   },
+   {
+    "display": "kereta!",
+    "spoken": "kereta!",
+    "style": null,
+    "t0": 6.07,
+    "t1": 6.46
+   }
+  ],
+  "duration": 6.505375
+ },
+ {
+  "tokens": [
+   {
+    "display": "Berminat",
+    "spoken": "Berminat",
+    "style": "red",
+    "t0": 0.05,
+    "t1": 0.477
+   },
+   {
+    "display": "dengan",
+    "spoken": "dengan",
+    "style": null,
+    "t0": 0.477,
+    "t1": 0.814
+   },
+   {
+    "display": "kereta",
+    "spoken": "kereta",
+    "style": null,
+    "t0": 0.814,
+    "t1": 1.152
+   },
+   {
+    "display": "ni?",
+    "spoken": "ni?",
+    "style": null,
+    "t0": 1.152,
+    "t1": 1.874
+   },
+   {
+    "display": "Yang",
+    "spoken": "Yang",
+    "style": null,
+    "t0": 1.874,
+    "t1": 2.121
+   },
+   {
+    "display": "serius",
+    "spoken": "serius",
+    "style": "red",
+    "t0": 2.121,
+    "t1": 2.459
+   },
+   {
+    "display": "dan",
+    "spoken": "dan",
+    "style": null,
+    "t0": 2.459,
+    "t1": 2.661
+   },
+   {
+    "display": "dah",
+    "spoken": "dah",
+    "style": null,
+    "t0": 2.661,
+    "t1": 2.863
+   },
+   {
+    "display": "ada",
+    "spoken": "ada",
+    "style": null,
+    "t0": 2.863,
+    "t1": 3.066
+   },
+   {
+    "display": "deposit,",
+    "spoken": "deposit,",
+    "style": "red",
+    "t0": 3.066,
+    "t1": 3.663
+   },
+   {
+    "display": "baru",
+    "spoken": "baru",
+    "style": null,
+    "t0": 3.663,
+    "t1": 3.91
+   },
+   {
+    "display": "PM",
+    "spoken": "PM",
+    "style": "red",
+    "t0": 3.91,
+    "t1": 4.068
+   },
+   {
+    "display": "ya.",
+    "spoken": "ya.",
+    "style": null,
+    "t0": 4.068,
+    "t1": 4.27
+   }
+  ],
+  "duration": 4.357166666666667
+ }
+]
