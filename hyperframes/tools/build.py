@@ -1722,7 +1722,7 @@ def drops_html():
         lab = HUD.get("drop_labels", {}).get(str(k), lab)
         out += (f'<div id="hd{k}" class="drop"><div class="dl">{esc(lab)}</div>'
                 f'<div class="dv"><small>RM</small><span id="hdv{k}">{esc(val.replace("RM", "").strip())}</span></div><div id="hdr{k}" class="dring"></div></div>')
-    return ('<div id="hdk" class="dsk"></div>' + out) if out else ""
+    return ('<div id="hdk" class="dsk" data-layout-ignore></div>' + out) if out else ""
 
 
 def slam_html():
