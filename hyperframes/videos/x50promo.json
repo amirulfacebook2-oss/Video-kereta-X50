@@ -1,5 +1,5 @@
 {
-  "_unit": "Proton X50 Executive 2026 - PROMO: hentakan DEPOSIT RM13,000, model + sambung bayar ikut suara, direct owner, 3 SEBAB",
+  "_unit": "Proton X50 Executive 2026 - PROMO: tajuk X50 EXECUTIVE besar + SAMBUNG BAYAR, direct owner, 3 SEBAB",
   "src": "x50static",
   "style": "v2",
   "voice": "elevenlabs",
@@ -90,8 +90,8 @@
     }
   ],
   "hud": {
-    "model": "PROTON X50",
-    "variant": "EXECUTIVE FACELIFT 2026",
+    "model": "X50 EXECUTIVE",
+    "variant": "",
     "pill": "SAMBUNG BAYAR",
     "cards": [
       [
@@ -103,16 +103,7 @@
         "RM1,300"
       ]
     ],
-    "pill_big": true,
-    "pill_sub": "AGREEMENT DIRECT OWNER",
-    "slam": [
-      "DEPOSIT",
-      "RM13,000",
-      "SAHAJA"
-    ],
-    "slam_until": 2.25,
-    "pill_at": 0.72,
-    "title_at": 1.85
+    "pill_big": true
   },
-  "css": "#hud .ttl { top: 320px; } #hud .cards { top: 1335px; } .grp, .grp.cta-pos { top: auto !important; bottom: 318px !important; } #s1 .ctaq { display: none; } #s1 .jstage { top: 575px; height: 740px !important; } #s2 .ctaq, #s2 .rule { display: none; } #s2 .checks { top: 760px; }"
+  "css": "#hud .ttl { top: 320px; } #hud .cards { top: 1335px; } .grp, .grp.cta-pos { top: auto !important; bottom: 318px !important; } #s1 .ctaq { display: none; } #s1 .jstage { top: 575px; height: 740px !important; } #s2 .ctaq, #s2 .rule { display: none; } #s2 .checks { top: 760px; } #hud .mdl { font-size: 104px; letter-spacing: 1px; } #hud .pill.big { font-size: 52px; margin-top: 8px; padding: 8px 46px 12px; }"
 }

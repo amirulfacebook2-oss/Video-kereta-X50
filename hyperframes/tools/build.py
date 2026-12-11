@@ -1638,6 +1638,7 @@ HUD_CSS = """
       #hud .mdl { position: relative; display: inline-block; overflow: hidden; font-weight: 800; font-size: 88px; line-height: 1.2; padding: 0 10px 6px; letter-spacing: -1px;
                   background: linear-gradient(180deg, #ffffff 0%, #e9ecef 45%, #a3a9b2 60%, #f4f6f8 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
                   filter: drop-shadow(0 3px 4px rgba(0,0,0,.6)) drop-shadow(0 6px 14px rgba(0,0,0,.45)); }
+      #hud .brand { font-family: var(--font-label); font-weight: 800; font-size: 36px; letter-spacing: 12px; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.9), 0 2px 10px rgba(0,0,0,.8); margin-bottom: 4px; }
       #hud .shn { position: absolute; top: 0; left: 0; width: 140px; height: 100px; transform: skewX(-20deg);
                   background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.55), rgba(255,255,255,0)); mix-blend-mode: overlay; }
       #hud .var { margin-top: 6px; font-family: var(--font-label); font-weight: 700; font-size: 30px; letter-spacing: 6px; color: #fff;
@@ -1676,8 +1677,8 @@ def hud_html(total):
                   f'<div class="v"><small>RM</small><span id="hv{k}">{esc(num)}</span></div><div id="hg{k}" class="glow"></div></div>')
     return (f'<div id="hud" class="clip" data-start="0" data-duration="{total}" data-track-index="3" data-track-kind="graphics" '
             f'data-layout-allow-safe-zone style="z-index:30">'
-            + slam_html() + f'<div class="ttl"><div id="hm" class="mdl">{esc(H["model"])}</div><div id="hs" class="shn"></div>'
-            f'<div id="hvar" class="var">{esc(H["variant"])}</div><div id="hp" class="pill{' big' if H.get('pill_big') else ''}">{esc(H["pill"])}</div>'
+            + slam_html() + f'<div class="ttl">' + (f'<div class="brand">{esc(H["brand"])}</div>' if H.get("brand") else "") + f'<div id="hm" class="mdl">{esc(H["model"])}</div><div id="hs" class="shn"></div>'
+            + (f'<div id="hvar" class="var">{esc(H["variant"])}</div>' if H.get("variant") else '') + f'<div id="hp" class="pill{' big' if H.get('pill_big') else ''}">{esc(H["pill"])}</div>'
             + (f'<div id="hps" class="psub">{esc(H["pill_sub"])}</div>' if H.get("pill_sub") else "") + '</div>'
             f'<div class="cards">{cards}</div></div>')
 
@@ -1956,7 +1957,7 @@ TEMPLATE = r"""<!doctype html>
       .vhl { color: #b8bdc6; } .vhr { color: #25D366; }
       .vrow { display: flex; gap: 14px; align-items: center; font-weight: 700; font-size: 40px; line-height: 1.15; color: #fff; padding: 18px 0;
               border-top: 1px solid rgba(255,255,255,.1); }
-      .vbad { color: #c9ced5; }
+      .vbad { color: #eef0f4; text-shadow: 0 1px 3px rgba(0,0,0,.8); }
       .vdim { position: absolute; inset: 0; background: rgba(11,13,18,.55); z-index: 5; }
       .vx { flex-shrink: 0; display: inline-flex; width: 56px; height: 56px; border-radius: 28px; background: #5a5f69; align-items: center;
             justify-content: center; font-size: 30px; color: #fff; }

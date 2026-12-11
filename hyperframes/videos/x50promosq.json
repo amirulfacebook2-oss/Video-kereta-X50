@@ -1,5 +1,5 @@
 {
-  "_unit": "Proton X50 Executive 2026 - PROMO: hentakan DEPOSIT RM13,000, model + sambung bayar ikut suara, direct owner, 3 SEBAB (1:1)",
+  "_unit": "Proton X50 Executive 2026 - PROMO: tajuk X50 EXECUTIVE besar + SAMBUNG BAYAR, direct owner, 3 SEBAB (1:1)",
   "src": "x50static",
   "style": "v2",
   "voice": "elevenlabs",
@@ -90,8 +90,8 @@
     }
   ],
   "hud": {
-    "model": "PROTON X50",
-    "variant": "EXECUTIVE FACELIFT 2026",
+    "model": "X50 EXECUTIVE",
+    "variant": "",
     "pill": "SAMBUNG BAYAR",
     "cards": [
       [
@@ -103,16 +103,7 @@
         "RM1,300"
       ]
     ],
-    "pill_big": true,
-    "pill_sub": "AGREEMENT DIRECT OWNER",
-    "slam": [
-      "DEPOSIT",
-      "RM13,000",
-      "SAHAJA"
-    ],
-    "slam_until": 2.25,
-    "pill_at": 0.72,
-    "title_at": 1.85
+    "pill_big": true
   },
-  "css": "#hud .ttl { top: 440px; } #hud .mdl { font-size: 76px; } #hud .var { font-size: 26px; margin-top: 2px; } #hud .pill.big { font-size: 44px; margin-top: 10px; padding: 6px 34px 10px; } #hud .psub { font-size: 24px; margin-top: 8px; } #hud .cards { top: 1255px; } #hud .crd { height: 136px; } #hud .crd .l { top: 16px; } #hud .crd .v { top: 46px; font-size: 62px; } .grp, .grp.cta-pos { top: auto !important; bottom: 432px !important; } #s1 .ctaq { display: none; } #s1 .jstage { top: 712px; height: 740px !important; transform: scale(.72); transform-origin: 50% 0; } .kb .contain { left: 90px; width: 900px; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%); } .sub .contain { top: 130px; } #s2 .ctaq, #s2 .rule { display: none; } #s2 .checks { top: 850px; } #hud .slam .sbox { top: 700px; height: 470px; } #hud .slam .sl2 { font-size: 170px; } #hud .slam .sl1 { margin-top: 44px; }"
+  "css": "#hud .ttl { top: 440px; } #hud .mdl { font-size: 76px; } #hud .var { font-size: 26px; margin-top: 2px; } #hud .pill.big { font-size: 44px; margin-top: 10px; padding: 6px 34px 10px; } #hud .psub { font-size: 24px; margin-top: 8px; } #hud .cards { top: 1255px; } #hud .crd { height: 136px; } #hud .crd .l { top: 16px; } #hud .crd .v { top: 46px; font-size: 62px; } .grp, .grp.cta-pos { top: auto !important; bottom: 432px !important; } #s1 .ctaq { display: none; } #s1 .jstage { top: 712px; height: 740px !important; transform: scale(.72); transform-origin: 50% 0; } .kb .contain { left: 90px; width: 900px; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%); } .sub .contain { top: 130px; } #s2 .ctaq, #s2 .rule { display: none; } #s2 .checks { top: 850px; } #hud .slam .sbox { top: 700px; height: 470px; } #hud .slam .sl2 { font-size: 170px; } #hud .slam .sl1 { margin-top: 44px; } #hud .mdl { font-size: 100px; letter-spacing: 1px; } #hud .pill.big { font-size: 48px; margin-top: 8px; padding: 8px 46px 12px; }"
 }
