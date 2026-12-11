@@ -1,9 +1,9 @@
 {
-  "_unit": "TEMPLAT STYLE 1 (salinan videos/x50p3sq.json) - salin, tukar src/photos/voice_dir/hud/skrip untuk kereta baharu",
+  "_unit": "TEMPLAT STYLE 1 (v7) 1:1 - salin, tukar gambar, hud (model, variant, cards), vo & voice_dir. Rujukan: videos/x50p7sq.json",
   "src": "x50static",
   "style": "v2",
   "voice": "elevenlabs",
-  "voice_dir": "x50p3sq_el",
+  "voice_dir": "x50p7sq_el",
   "photos": [
     [
       "xs_02_depan34.jpg",
@@ -13,10 +13,16 @@
       "st_05_silver_belakang34.jpg"
     ],
     [
-      "st_01_hitam_depan.jpg"
+      "xs_02_depan34.jpg"
+    ],
+    [
+      "st_03_hitam_belakang34.jpg"
     ],
     [
       "st_02_hitam_depan34.jpg"
+    ],
+    [
+      "st_04_silver_depan34.jpg"
     ]
   ],
   "fit_width": [
@@ -41,53 +47,105 @@
   "music": "cinema",
   "script": [
     {
-      "vo": "Nak pakai *SUV *baru, tanpa pening *loan *bank? Ada satu unit ^Proton ^X50|X-fifty ^Executive ^Facelift, *sambung *bayar *berdeposit.",
+      "vo": "Ini dia ^Proton ^X50|X-fifty ^Executive, untuk dijual secara *sambung *bayar.",
       "head": [],
       "move": "montage",
       "trans": null,
-      "photo_top": 130,
-      "hud_pulse": 0,
-      "hud_pulse_at": 3.4
+      "photo_top": 560
     },
     {
-      "vo": "Bezanya jelas. Beli cara biasa, kena *mohon loan bank, *tunggu kelulusan, prosesnya *lama. *Sambung *bayar pula, cuma *deposit, *agreement terus dengan owner, dan terus *bawa balik kereta.",
+      "vo": "*Deposit? *RM13,000.|tiga-belas-ribu-ringgit.",
       "head": [],
-      "move": "recap",
+      "move": "push",
       "trans": "flash",
-      "min_beats": 0,
-      "hud_pill_pulse": true,
-      "stamp": [
-        "BUKAN SUBMIT LOAN",
-        "pula"
-      ],
-      "stamp_fx": true,
-      "stamp_top": 880,
-      "stamp_size": 78,
-      "hook_curtain": "st_05_silver_belakang34.jpg",
-      "curtain": false
+      "photo_top": 560,
+      "hud_drop": 0,
+      "hud_drop_at": 0.1,
+      "hud_drop_hold": 1.75
     },
     {
       "vo": "*Bulanan pula, *RM1,300.|seribu-tiga-ratus-ringgit. *Loan *9|sembilan *tahun. Kereta *baru, jualan koyak plastik.",
       "head": [],
       "move": "push",
       "trans": "whip-up",
-      "photo_top": 95,
-      "hud_pulse": 1
+      "photo_top": 560,
+      "hud_drop": 1,
+      "hud_drop_at": 0.1,
+      "hud_drop_hold": 2.0
+    },
+    {
+      "vo": "*Bukan submit *loan *baru. ^Agreement *terus dengan *owner.",
+      "head": [],
+      "move": "recap",
+      "trans": "flash",
+      "min_beats": 0,
+      "hud_pill_pulse": true,
+      "hook_curtain": "st_03_hitam_belakang34.jpg",
+      "stamp": [
+        "BUKAN SUBMIT LOAN BARU",
+        "bukan"
+      ],
+      "stamp_fx": true,
+      "stamp_top": 1108,
+      "stamp_size": 58,
+      "stamp_sub": [
+        [
+          "Agreement terus dengan owner",
+          "agreement"
+        ]
+      ],
+      "curtain": false,
+      "photo_top": 560,
+      "stamp_rot": 0,
+      "stamp_sub_gap": 1.25
+    },
+    {
+      "vo": "Prosesnya *mudah. Dalam masa *satu *jam, *tandatangan perjanjian, *bayar deposit, dan terus boleh *bawa balik kereta!",
+      "head": "process",
+      "title": "PROSES 1 JAM",
+      "steps": [
+        [
+          "Sign agreement",
+          "tandatangan"
+        ],
+        [
+          "Bayar deposit",
+          "bayar"
+        ],
+        [
+          "Bawa balik kereta",
+          "bawa"
+        ]
+      ],
+      "move": "push",
+      "trans": "whip-up",
+      "photo_top": 560,
+      "min_beats": 0
     },
     {
       "vo": "*Berminat dengan kereta ni? Yang *serius dan dah ada *deposit, baru *PM ya.",
-      "head": "specs",
-      "title": "KENAPA X50 NI",
-      "checks": [
-        "Deposit RM13,000 sahaja",
-        "Sambung bayar, bukan loan baru",
-        "Agreement terus dengan owner",
-        "Bulanan RM1,300 · 9 tahun"
-      ],
+      "head": [],
       "move": "pull",
       "trans": "flash",
-      "photo_top": 130,
-      "min_beats": 14
+      "hook_curtain": "st_04_silver_depan34.jpg",
+      "min_beats": 7,
+      "stamp": [
+        "PM UNTUK LOKASI",
+        "berminat"
+      ],
+      "stamp_fx": true,
+      "stamp_top": 1108,
+      "stamp_size": 58,
+      "stamp_sub": [
+        [
+          "Serius & ada deposit sahaja",
+          "serius"
+        ]
+      ],
+      "curtain": false,
+      "photo_top": 560,
+      "stamp_rot": 0,
+      "stamp_sub_gap": 1.25
     }
   ],
   "hud": {
@@ -107,5 +165,5 @@
     "pill_big": true,
     "brand": "PROTON"
   },
-  "css": "#hud .ttl { top: 440px; } #hud .mdl { font-size: 76px; } #hud .var { font-size: 26px; margin-top: 2px; } #hud .pill.big { font-size: 44px; margin-top: 10px; padding: 6px 34px 10px; } #hud .psub { font-size: 24px; margin-top: 8px; } #hud .cards { top: 1255px; } #hud .crd { height: 136px; } #hud .crd .l { top: 16px; } #hud .crd .v { top: 46px; font-size: 62px; } .grp, .grp.cta-pos { top: auto !important; bottom: 432px !important; } #s9 .ctaq { display: none; } #s9 .jstage { top: 712px; height: 740px !important; transform: scale(.72); transform-origin: 50% 0; } .kb .contain { left: 90px; width: 900px; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%); } .sub .contain { top: 130px; } #s3 .ctaq, #s3 .rule { display: none; } #s3 .checks { top: 850px; } #hud .slam .sbox { top: 700px; height: 470px; } #hud .slam .sl2 { font-size: 170px; } #hud .slam .sl1 { margin-top: 44px; } #hud .mdl { font-size: 100px; letter-spacing: 1px; } #hud .pill.big { font-size: 48px; margin-top: 8px; padding: 8px 46px 12px; } #hud .mdl { line-height: 1.3; padding-bottom: 10px; } #s1 .ctaq { display: none; } #sx .vwrap { top: 720px; } #s1 .vrow { font-size: 36px; padding: 12px 0; } #s1 .vhead { font-size: 32px; } #hud .pill.big { padding: 10px 92px 14px !important; letter-spacing: 6px !important; } #s1stamp { border: none !important; background: transparent !important; box-shadow: none !important; padding: 0 !important; color: #ff2d38 !important; text-shadow: 0 0 2px #000, 0 3px 6px rgba(0,0,0,.85), 0 6px 22px rgba(0,0,0,.7) !important; } #s1sshd { display: none !important; } #s1stamp { font-weight: 800 !important; -webkit-text-stroke: 2.5px #fff; paint-order: stroke fill; }"
+  "css": "#hud .ttl { top: 440px; } #hud .mdl { font-size: 76px; } #hud .var { font-size: 26px; margin-top: 2px; } #hud .pill.big { font-size: 44px; margin-top: 10px; padding: 6px 34px 10px; } #hud .psub { font-size: 24px; margin-top: 8px; } #hud .cards { top: 1255px; } #hud .crd { height: 136px; } #hud .crd .l { top: 16px; } #hud .crd .v { top: 46px; font-size: 62px; } .grp, .grp.cta-pos { top: auto !important; bottom: 432px !important; } #s9 .ctaq { display: none; } #s9 .jstage { top: 712px; height: 740px !important; transform: scale(.72); transform-origin: 50% 0; } .kb .contain { left: 90px; width: 900px; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%); } .sub .contain { top: 130px; }   #hud .slam .sbox { top: 700px; height: 470px; } #hud .slam .sl2 { font-size: 170px; } #hud .slam .sl1 { margin-top: 44px; } #hud .mdl { font-size: 100px; letter-spacing: 1px; } #hud .pill.big { font-size: 48px; margin-top: 8px; padding: 8px 46px 12px; } #hud .mdl { line-height: 1.3; padding-bottom: 10px; }  #sx .vwrap { top: 720px; } #s1 .vrow { font-size: 36px; padding: 12px 0; } #s1 .vhead { font-size: 32px; } #hud .pill.big { padding: 10px 150px 14px !important; letter-spacing: 6px !important; }    #s3stamp { border: none !important; background: transparent !important; box-shadow: none !important; padding: 0 !important; color: #ff2d38 !important; text-shadow: 0 0 2px #000, 0 3px 6px rgba(0,0,0,.85), 0 6px 22px rgba(0,0,0,.7) !important; } #s3sshd { display: none !important; } #s3stamp { font-weight: 800 !important; -webkit-text-stroke: 2.5px #fff; paint-order: stroke fill; } #s5stamp { border: none !important; background: transparent !important; box-shadow: none !important; padding: 0 !important; color: #ff2d38 !important; text-shadow: 0 0 2px #000, 0 3px 6px rgba(0,0,0,.85), 0 6px 22px rgba(0,0,0,.7) !important; } #s5sshd { display: none !important; } #s5stamp { font-weight: 800 !important; -webkit-text-stroke: 2.5px #fff; paint-order: stroke fill; } #hud .drop { top: 790px; } #hud .drop .dv { font-size: 180px; } #hud .crd .l { font-size: 28px; letter-spacing: 4px; } #s4 .rule { display: none; } #s4 .ctaq { left: 0; width: 100%; text-align: center; font-size: 60px; top: 790px; text-shadow: 0 2px 4px rgba(0,0,0,.9), 0 4px 18px rgba(0,0,0,.8); } #s4 .steps { top: 880px; } #hud .ttl { top: 428px; } #hud .brand { font-size: 24px; letter-spacing: 10px; margin-bottom: 0; } #hud .mdl { font-size: 74px !important; line-height: 1.25 !important; padding-bottom: 8px !important; } #hud .var { font-size: 22px; margin-top: 0; } #hud .pill.big { font-size: 38px !important; margin-top: 6px !important; padding: 6px 120px 9px !important; } .kb .contain { left: 0 !important; width: 1080px !important; height: 700px !important; object-fit: cover !important; object-position: 50% 62% !important; -webkit-mask-image: none !important; mask-image: none !important; } .sub .contain { top: 560px !important; } #hud .cards { top: 1268px; } #hud .crd { height: 112px; } #hud .crd .l { top: 10px; } #hud .crd .v { top: 42px; font-size: 56px; } #hud .drop { top: 740px; } #hud .drop .dv { font-size: 180px; } .ssub { font-size: 38px; padding: 6px 24px 10px; } #s4 .ctaq { display: none !important; } #s4 .steps { top: 1090px !important; } #s4 .srow { height: 52px; font-size: 32px; } #s4 .sn { flex-basis: 40px; height: 40px; } #hud .var { display: table; margin: 2px auto 0 !important; padding: 1px 16px 3px; border-radius: 12px; background: rgba(11,13,18,.72); }"
 }

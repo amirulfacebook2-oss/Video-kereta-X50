@@ -1,6 +1,40 @@
-# Gaya KL AUTO SB - STYLE 1 (gaya rasmi, versi 11 Dis 2026)
+# Gaya KL AUTO SB - STYLE 1 (gaya rasmi, versi 11 Dis 2026, kemas kini v7)
 
-**Style 1 menggantikan gaya lama.** Video rujukan: promo Proton X50 v3
+**Style 1 = promo Proton X50 v7.** Video rujukan: `renders/KLAUTOSB_X50_Promo7_Marketplace_1x1.mp4` + `renders/KLAUTOSB_X50_Promo7_Feed_4x5.mp4`
+(`videos/x50p7.json` untuk 9:16/4:5, `videos/x50p7sq.json` untuk 1:1). Templat: `videos/contoh.json` (9:16 / 4:5) dan `videos/contoh_sq.json` (1:1).
+
+### Rupa (HUD kekal, `"hud": {...}`)
+- **Tajuk kekal di atas sepanjang video:** `brand` kecil (PROTON) -> `model` besar (X50 EXECUTIVE) -> `variant` kecil (FACELIFT 2026)
+  -> pil merah **SAMBUNG BAYAR** yang lebar (`pill_big`, CSS `padding: 10px 150px 14px`). Nama model ringkas.
+- **2 kad kecil di bawah:** DEPOSIT dan BULANAN · N TAHUN (`cards`). Kad **tidak** muncul awal: setiap harga **menghentak besar di tengah** bila disebut
+  (label pil merah + angka putih bergaris merah dikira naik, gegelang, bunyi hentakan + ka-ching), kemudian **terbang turun masuk ke kadnya** dan kad bersinar.
+  Kunci babak: `"hud_drop": <index kad>`, `"hud_drop_at"` (saat dari mula babak), `"hud_drop_hold"` (berapa lama di tengah).
+- **Cop rata (tidak condong) di bawah, betul-betul atas kad:** `hook_curtain` + `"curtain": false`, `stamp`, `stamp_fx`, `"stamp_rot": 0`, `"stamp_sub_gap": 1.25`,
+  `stamp_top` (9:16: 1165, 1:1: 1108). Merah, garis putih, tanpa bingkai/latar (CSS `#sNstamp`). Baris kecil di bawah cop: `"stamp_sub": [[teks, cue], ...]`.
+- **Tiada kad merah pembuka, tiada nombor telefon, tiada perbandingan atas skrin, tiada "syarat utama", tiada "kereta dah ada owner".**
+- Gambar: awal kereta **putih & silver** (montage), kemudian hitam. `"zoom": "soft"`, `"music": "cinema"`, `"intro_sfx": false`.
+
+### Skrip (suara Ashraf 1.12x) - 6 babak, ~35 saat
+1. Montage putih/silver: *"Ini dia <MODEL>, untuk dijual secara sambung bayar."* (terus model, intro pendek ~5 s)
+2. *"Deposit? RMx."* -> `hud_drop: 0`
+3. *"Bulanan pula, RMy. Loan N tahun. Kereta baru, jualan koyak plastik."* -> `hud_drop: 1`
+4. Cop **BUKAN SUBMIT LOAN BARU** (cue "bukan") + baris "Agreement terus dengan owner": *"Bukan submit loan baru. Agreement terus dengan owner."*
+5. `"head": "process"`, tajuk PROSES 1 JAM, langkah Sign agreement / Bayar deposit / Bawa balik kereta:
+   *"Prosesnya mudah. Dalam masa satu jam, tandatangan perjanjian, bayar deposit, dan terus boleh bawa balik kereta!"*
+6. Cop **PM UNTUK LOKASI** (cue "berminat") + "Serius & ada deposit sahaja": *"Berminat dengan kereta ni? Yang serius dan dah ada deposit, baru PM ya."*
+
+### Saiz
+- **Marketplace 1:1 1080x1080:** `*sq.json` - tajuk padat, **gambar kereta penuh lebar** (`.kb .contain` lebar 1080, tinggi 700, `object-fit: cover`, `photo_top` 560),
+  proses dalam jalur bawah. Render 9:16 kemudian `ffmpeg -vf crop=1080:1080:0:420`.
+- **Feed FB & IG 4:5 1080x1350:** dari render 9:16, `ffmpeg -vf crop=1080:1350:0:285`.
+- Reels & Stories 9:16 (pilihan): render 9:16 terus.
+
+---
+
+# Style 1 versi awal (v3, arkib)
+
+
+Video rujukan: promo Proton X50 v3
 (`renders/KLAUTOSB_X50_Promo3_*.mp4`, `videos/x50p3.json` + `videos/x50p3sq.json`). Templat: `videos/contoh.json` (9:16 / 4:5) dan `videos/contoh_sq.json` (1:1).
 
 ### Rupa (HUD kekal, `"hud": {...}`)
