@@ -1645,7 +1645,7 @@ HUD_CSS = """
       #hud .pill { display: inline-block; margin-top: 16px; padding: 8px 26px 10px; border-radius: 40px; background: #e2232d;
                    font-weight: 800; font-size: 30px; letter-spacing: 2px; box-shadow: 0 6px 18px rgba(226,35,45,.45); }
       #hud .pill.big { font-size: 50px; padding: 8px 40px 12px; letter-spacing: 3px; margin-top: 14px; }
-      #hud .psub { margin-top: 12px; font-weight: 800; font-size: 28px; letter-spacing: 4px; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.9), 0 2px 10px rgba(0,0,0,.8); }
+      #hud .psub { display: table; margin: 10px auto 0; padding: 4px 18px 6px; border-radius: 20px; background: rgba(11,13,18,.78); font-weight: 800; font-size: 28px; letter-spacing: 4px; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.9), 0 2px 10px rgba(0,0,0,.8); }
       #hud .cards { position: absolute; left: 70px; right: 70px; top: 1340px; display: flex; gap: 30px; }
       #hud .crd { flex: 1; height: 150px; border-radius: 26px; background: rgba(11,13,18,.74); border: 2px solid rgba(255,255,255,.22);
                   position: relative; overflow: hidden; box-shadow: 0 12px 30px rgba(0,0,0,.5); }

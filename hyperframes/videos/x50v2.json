@@ -1,0 +1,123 @@
+{
+  "_unit": "Proton X50 Executive 2026 putih/silver/hitam - skrip v2: model sambung bayar, deposit, bulanan, direct owner, berminat PM",
+  "src": "x50static",
+  "style": "v2",
+  "voice": "elevenlabs",
+  "voice_dir": "x50v2_el",
+  "photos": [
+    [
+      "xs_02_depan34.jpg",
+      "st_04_silver_depan34.jpg"
+    ],
+    [
+      "st_05_silver_belakang34.jpg"
+    ],
+    [
+      "st_01_hitam_depan.jpg"
+    ],
+    [
+      "st_03_hitam_belakang34.jpg"
+    ],
+    [
+      "st_02_hitam_depan34.jpg"
+    ]
+  ],
+  "fit_width": [
+    "st_01_hitam_depan.jpg",
+    "st_02_hitam_depan34.jpg",
+    "st_03_hitam_belakang34.jpg",
+    "st_04_silver_depan34.jpg",
+    "st_05_silver_belakang34.jpg",
+    "xs_02_depan34.jpg"
+  ],
+  "soft_bg": [],
+  "cues": [
+    null,
+    "Proton"
+  ],
+  "cta": {
+    "meta": "Proton X50 Executive",
+    "phone": "017-203 6099"
+  },
+  "zoom": "soft",
+  "intro_sfx": false,
+  "music": "cinema",
+  "script": [
+    {
+      "vo": "Ini dia ^Proton ^X50|X-fifty ^Executive, untuk dijual secara *sambung *bayar.",
+      "head": [],
+      "move": "montage",
+      "trans": null,
+      "hud_pill_pulse": true,
+      "photo_top": 240
+    },
+    {
+      "vo": "*Deposit? *RM13,000|tiga-belas-ribu-ringgit sahaja.",
+      "head": [],
+      "move": "push",
+      "trans": "flash",
+      "hud_pulse": 0,
+      "photo_top": 240
+    },
+    {
+      "vo": "*Bulanan pula, *RM1,300.|seribu-tiga-ratus-ringgit.",
+      "head": [],
+      "move": "push",
+      "trans": "whip-up",
+      "hud_pulse": 1,
+      "photo_top": 170
+    },
+    {
+      "vo": "Lebih menarik, ^agreement *direct *terus *dengan *owner. Insurans, roadtax baharu, *plate *V,|vi, siap *warranty ^Proton.",
+      "head": "agreement",
+      "title": "DIRECT OWNER",
+      "steps": [
+        [
+          "Insurans baharu",
+          "Insurans"
+        ],
+        [
+          "Roadtax baharu",
+          "roadtax"
+        ],
+        [
+          "Plate V",
+          "plate"
+        ],
+        [
+          "Warranty Proton",
+          "warranty"
+        ]
+      ],
+      "move": "track",
+      "trans": "whip-left",
+      "hud_pill_pulse": true
+    },
+    {
+      "vo": "*Berminat dengan kereta ni? Yang *serius dan dah ada *deposit, baru *PM ya.",
+      "head": [],
+      "move": "pull",
+      "trans": "flash",
+      "min_beats": 14,
+      "photo_top": 240
+    }
+  ],
+  "hud": {
+    "model": "PROTON X50",
+    "variant": "EXECUTIVE FACELIFT 2026",
+    "pill": "SAMBUNG BAYAR",
+    "cards": [
+      [
+        "DEPOSIT",
+        "RM13,000"
+      ],
+      [
+        "BULANAN",
+        "RM1,300"
+      ]
+    ],
+    "pill_big": true,
+    "pill_sub": "AGREEMENT DIRECT OWNER"
+  },
+  "css": "#hud .ttl { top: 320px; } #hud .cards { top: 1335px; } .grp, .grp.cta-pos { top: auto !important; bottom: 318px !important; } #s3 .ctaq { display: none; } #s3 .jstage { top: 575px; height: 740px !important; }"
+}
