@@ -115,7 +115,8 @@ Then look at what you changed: `npx hyperframes snapshot --at <seconds>` (or `--
 
 ## KL AUTO SB: video sambung bayar (baca dulu)
 
-Projek ini menghasilkan video promosi kereta KL AUTO SB. Gaya rasmi dan cara buat video kereta baharu ada dalam
-**`GAYA.md`**. Templat: `videos/contoh.json` (versi rasmi = `videos/s70v3.json` S70 3 warna v5: hook syarat utama dengan kad deposit profesional, kad warna, WhatsApp 012-297 9744, tanpa bunyi pembukaan, suara ElevenLabs Ashraf).
-Bina: `python3 tools/build.py --video NAMA`, kemudian `./hf.sh check` dan `./hf.sh render --quality delivery -o renders/NAMA.mp4`.
+Projek ini menghasilkan video promosi kereta KL AUTO SB. **Gaya rasmi = STYLE 1** dalam **`GAYA.md`** (menggantikan gaya lama):
+tajuk HUD kekal (PROTON kecil / model besar / FACELIFT 2026 kecil / pil SAMBUNG BAYAR lebar), kad DEPOSIT & BULANAN kekal, cop BUKAN SUBMIT LOAN tanpa bingkai,
+tiada nombor telefon, suara Ashraf 1.12x, 3 saiz (1:1, 4:5, 9:16). Templat: `videos/contoh.json` + `videos/contoh_sq.json` (rujukan `videos/x50p3.json`).
+Bina: `python3 tools/build.py --video NAMA`, kemudian `./hf.sh check` dan `./hf.sh render --quality delivery -o renders/NAMA.mp4` (render sebagai tugas latar belakang).
 Ikut jadual "Sebutan tetap" dalam GAYA.md semasa menulis skrip.

@@ -1,4 +1,31 @@
-# Gaya KL AUTO SB (satu-satunya gaya, versi 20 Nov 2026)
+# Gaya KL AUTO SB - STYLE 1 (gaya rasmi, versi 11 Dis 2026)
+
+**Style 1 menggantikan gaya lama.** Video rujukan: promo Proton X50 v3
+(`renders/KLAUTOSB_X50_Promo3_*.mp4`, `videos/x50p3.json` + `videos/x50p3sq.json`). Templat: `videos/contoh.json` (9:16 / 4:5) dan `videos/contoh_sq.json` (1:1).
+
+### Rupa (HUD kekal, `"hud": {...}`)
+- **Tajuk kekal di atas sepanjang video:** `brand` kecil (PROTON) -> `model` besar memanjang (X50 EXECUTIVE) -> `variant` kecil (FACELIFT 2026)
+  -> pil merah lebar **SAMBUNG BAYAR** (`pill`, `pill_big`). Nama model ringkas, jangan panjang.
+- **2 kad kecil di bawah, kekal:** DEPOSIT RMx dan BULANAN · N TAHUN RMy (`cards`); naik + kira naik pada awal, bersinar bila disebut (`hud_pulse`, `hud_pulse_at`).
+- Tulisan saiz kemas, tidak menutup kereta. **Tiada kad merah pembuka, tiada nombor telefon, tiada perbandingan atas skrin.**
+- **Cop BUKAN SUBMIT LOAN** menghentak masuk mengejut pada "Sambung bayar pula" (babak 2: `hook_curtain` + `"curtain": false`, `stamp`, `stamp_fx`):
+  tulisan merah besar dengan garis putih, **tanpa bingkai dan tanpa latar** (CSS `#s1stamp` dalam `css`).
+- Gambar: 10-15 saat awal kereta **putih & silver** (montage), kemudian hitam/warna unit. `"zoom": "soft"`, `"music": "cinema"`, `"intro_sfx": false`.
+
+### Skrip (suara Ashraf, dilajukan 1.12x dengan ffmpeg atempo)
+1. *"Nak pakai SUV baru, tanpa pening loan bank? Ada satu unit <MODEL>, sambung bayar berdeposit."* (tiada "syarat utama")
+2. *"Bezanya jelas. Beli cara biasa, kena mohon loan bank, tunggu kelulusan, prosesnya lama. Sambung bayar pula, cuma deposit, agreement terus dengan owner, dan terus bawa balik kereta."* + cop BUKAN SUBMIT LOAN.
+3. *"Bulanan pula, RMy. Loan N tahun. Kereta baru, jualan koyak plastik."*
+4. *"Berminat dengan kereta ni? Yang serius dan dah ada deposit, baru PM ya."* + senarai ✓ (`"head": "specs"`): deposit, bukan loan baru, agreement terus owner, bulanan.
+
+### 3 saiz setiap video
+- **Marketplace 1:1 1080x1080:** `*sq.json` (susun atur rapat jalur y 420-1500), render 9:16 kemudian `ffmpeg -vf crop=1080:1080:0:420`.
+- **Feed FB & IG 4:5 1080x1350:** dari render 9:16, `ffmpeg -vf crop=1080:1350:0:285`.
+- **Reels & Stories 9:16 1080x1920.**
+
+---
+
+# Gaya lama (arkib, sebelum 11 Dis 2026 - jangan guna sebagai lalai)
 
 Gaya rumah untuk video promosi kereta *sambung bayar / lease to own* KL AUTO SB. **Versi rasmi terkini ialah video
 Proton S70 3 warna v5** (`renders/KLAUTOSB_S70_3_Warna_v5.mp4`, `videos/s70v3.json`) dan X50 3 warna v4 (`videos/x50warna.json`); templatnya `videos/contoh.json`.

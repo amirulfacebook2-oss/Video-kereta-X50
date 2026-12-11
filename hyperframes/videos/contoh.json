@@ -1,298 +1,111 @@
 {
-  "_cara_guna": "TEMPLAT RASMI (versi 20 Nov 2026, berdasarkan video S70 3 warna v5 / X50 3 warna v4)). Salin fail ini kepada videos/NAMA.json, letak gambar dalam ../photos/NAMA/, tukar 'src', nama gambar, skrip, butiran, promo_price, amount dan cta.meta (model kereta). Jana suara ElevenLabs Ashraf satu klip setiap babak ke assets/audio/NAMA_el/el_<babak>.mp3 dan tukar 'voice_dir'. Kemudian: python3 tools/build.py --video NAMA && ./hf.sh check && ./hf.sh render --quality delivery -o renders/NAMA.mp4",
-  "_babak": "9 babak: 1 hook: suara 'Syarat utama sambung bayar kereta <MODEL> ni, cuma deposit RMx, IC dan lesen sahaja. Yang serius dan dah ada deposit, baru PM ya. Kalau tiada deposit, tak perlu PM dulu. Tengok video ni sampai habis, dan fahamkan dulu ya.' + kad deposit profesional (badge: DEPOSIT WAJIB, RMx, 'Ready deposit & serius sahaja PM', badge_top ~545; tiada cop, tiada panel syarat); 2 model ('model|mo-del') + color_cars jika beberapa warna; 3 deposit + BAWAH MARKET; 4 bulanan; 5 agreement beranimasi; 6 SPESIFIKASI; 7 interior; 8 4 LANGKAH MUDAH; 9 penutup cta2 (docs IC, LESEN, BIL AIR/API, DEPOSIT; WhatsApp cta.phone 012-297 9744). Gambar: fit_width + soft_bg; photo_top bila perlu.",
-  "_fit_width": "gambar menegak yang keretanya lebar (depan 3/4, depan, belakang 3/4): dipapar penuh dan dinaikkan supaya kereta tidak terpotong dan sarikata duduk di bawah kereta",
-  "_cues": "perkataan dalam skrip interior yang menukar gambar (null = gambar pertama); bilangan mesti sama dengan bilangan gambar interior",
-  "_skrip": "Token: perkataan | TULISAN|sebutan (cth 'RM6,988.|enam-ribu-sembilan-ratus-lapan-puluh-lapan-ringgit.') | *perkataan / ^perkataan = kata kunci. Nombor, harga, tahun dan telefon dieja penuh dalam sebutan. Babak 1 buka dengan ayat hook (tawaran utama). Guna '.' bukan '!' kecuali hook; elakkan 'je'.",
-  "_head": "jenis tajuk: hero (besar), hero-s (sederhana), label (kecil berjarak), price (harga dikira naik), tag (pil merah). 'specs' = senarai butiran kereta (title + checks), 'recap' = NAK VIEW KERETA? (guna cta.checks), 'cta' = kad WhatsApp.",
-  "_unit": "CONTOH: Proton S70 Premium 3 warna (tukar untuk kereta baharu)",
-  "_suara": "Suara: ElevenLabs Ashraf (voice id NHFTLozDZneDWyQjRGAO, model eleven_v4). Jana satu klip bagi setiap babak dan simpan sebagai assets/audio/<voice_dir>/el_<babak>.mp3. Klip yang ayatnya sama boleh disalin dari video lain.",
-  "_pembukaan": "Pilihan hook lain: studio, studio_trio (3 warna), hook_card (kad foto). Idea belum dibina: lihat docs/idea_pembukaan_*.jpg",
-  "src": "s70v2",
+  "_unit": "TEMPLAT STYLE 1 (salinan videos/x50p3.json) - salin, tukar src/photos/voice_dir/hud/skrip untuk kereta baharu",
+  "src": "x50static",
   "style": "v2",
   "voice": "elevenlabs",
-  "voice_dir": "s70v3_el",
+  "voice_dir": "x50p3_el",
   "photos": [
     [
-      "sv_02_merah_depan34.jpg"
+      "xs_02_depan34.jpg",
+      "st_04_silver_depan34.jpg"
     ],
     [
-      "sv_07_silver_depan.jpg"
+      "st_05_silver_belakang34.jpg"
     ],
     [
-      "sv_08_silver_depan34.jpg"
+      "st_01_hitam_depan.jpg"
     ],
     [
-      "sv_16_merah_belakang.jpg"
-    ],
-    [
-      "sv_14_silver_belakang.jpg"
-    ],
-    [
-      "sv_09_stereng.jpg"
-    ],
-    [
-      "sv_10_kokpit.jpg",
-      "sv_04_kerusi_depan.jpg",
-      "sv_03_baris2.jpg"
-    ],
-    [
-      "sv_12_putih_belakang34.jpg"
-    ],
-    [
-      "sv_02_merah_depan34.jpg"
+      "st_02_hitam_depan34.jpg"
     ]
   ],
   "fit_width": [
-    "sv_01_merah_depan.jpg",
-    "sv_02_merah_depan34.jpg",
-    "sv_05_putih_depan.jpg",
-    "sv_06_putih_depan34.jpg",
-    "sv_07_silver_depan.jpg",
-    "sv_08_silver_depan34.jpg",
-    "sv_09_stereng.jpg",
-    "sv_12_putih_belakang34.jpg",
-    "sv_14_silver_belakang.jpg",
-    "sv_16_merah_belakang.jpg"
+    "st_01_hitam_depan.jpg",
+    "st_02_hitam_depan34.jpg",
+    "st_03_hitam_belakang34.jpg",
+    "st_04_silver_depan34.jpg",
+    "st_05_silver_belakang34.jpg",
+    "xs_02_depan34.jpg"
   ],
+  "soft_bg": [],
   "cues": [
     null,
-    "selesa",
-    "belakang"
-  ],
-  "script": [
-    {
-      "vo": "*Syarat *utama *sambung *bayar kereta ^S70|S-seventy ^Premium ni, cuma *deposit *RM12,000,|dua-belas-ribu-ringgit, *IC dan *lesen sahaja. Yang *serius dan dah ada deposit, baru PM ya. Kalau tiada deposit, tak perlu PM dulu. *Tengok video ni sampai *habis, dan fahamkan dulu ya.",
-      "head": [
-        [
-          "SAMBUNG BAYAR",
-          "hero",
-          "pearl"
-        ],
-        [
-          "LEASE TO OWN",
-          "label",
-          "silver"
-        ],
-        [
-          "PROTON S70 PREMIUM 2026",
-          "tag",
-          "pearl"
-        ]
-      ],
-      "hook_curtain": "sv_02_merah_depan34.jpg",
-      "curtain": false,
-      "stamp": [
-        "",
-        "RM12,000"
-      ],
-      "move": "reveal",
-      "trans": null,
-      "photo_top": 330,
-      "badge": [
-        "DEPOSIT WAJIB",
-        "RM12,000",
-        "Ready deposit & serius sahaja PM"
-      ],
-      "badge_top": 545
-    },
-    {
-      "vo": "^Proton ^S70|S-seventy ^Premium ^Facelift, model|mo-del *2026.|dua-ribu-dua-puluh-enam. Ada *tiga *pilihan *warna, ^putih, ^silver dan ^merah. Kereta baru, jualan koyak plastik.",
-      "head": [
-        [
-          "PROTON S70",
-          "hero",
-          "silver"
-        ],
-        [
-          "PREMIUM FACELIFT 2026",
-          "label",
-          "pearl"
-        ],
-        [
-          "3 PILIHAN WARNA",
-          "tag",
-          "pearl"
-        ]
-      ],
-      "move": "rise",
-      "trans": "whip-left",
-      "color_cars": [
-        [
-          "sv_06_putih_depan34.jpg",
-          "PUTIH",
-          "putih"
-        ],
-        [
-          "sv_08_silver_depan34.jpg",
-          "SILVER",
-          "silver"
-        ],
-        [
-          "sv_02_merah_depan34.jpg",
-          "MERAH",
-          "merah"
-        ]
-      ],
-      "color_top": 575,
-      "photo_top": 420
-    },
-    {
-      "vo": "*Deposit *promo? *RM12,000|dua-belas-ribu-ringgit sahaja. Ini *bawah *market.",
-      "head": [
-        [
-          "DEPOSIT PROMO",
-          "label",
-          "silver"
-        ],
-        [
-          "RM12,000",
-          "price",
-          "red"
-        ],
-        [
-          "BAWAH MARKET",
-          "tag",
-          "pearl"
-        ]
-      ],
-      "move": "orbit",
-      "trans": "flash"
-    },
-    {
-      "vo": "*Bulanan pula, *RM1,088.|seribu-lapan-puluh-lapan-ringgit. *Loan *9|sembilan *tahun.",
-      "head": [
-        [
-          "BULANAN",
-          "label",
-          "silver"
-        ],
-        [
-          "RM1,088",
-          "price",
-          "red"
-        ],
-        [
-          "LOAN 9 TAHUN",
-          "tag",
-          "pearl"
-        ]
-      ],
-      "move": "push",
-      "trans": "whip-up"
-    },
-    {
-      "vo": "Lebih menarik, ^agreement *direct *terus *dengan *owner. Insurans, roadtax baharu, *plate *V,|vi, siap *warranty ^Proton.",
-      "head": "agreement",
-      "move": "track",
-      "trans": "zoom",
-      "title": "DIRECT OWNER",
-      "steps": [
-        [
-          "Insurans baharu",
-          "Insurans"
-        ],
-        [
-          "Roadtax baharu",
-          "roadtax"
-        ],
-        [
-          "Plate V",
-          "plate"
-        ],
-        [
-          "Warranty Proton",
-          "warranty"
-        ]
-      ]
-    },
-    {
-      "vo": "Enjin *1.5|satu-poin-lima *turbo, ada *kamera *reverse, *kerusi *kulit lagi.",
-      "head": "specs",
-      "title": "SPESIFIKASI",
-      "checks": [
-        "1.5 IGT Turbo 4 silinder",
-        "Kamera reverse",
-        "Rear tail light",
-        "Kerusi kulit"
-      ],
-      "move": "recap",
-      "trans": "whip-left",
-      "min_beats": 14
-    },
-    {
-      "vo": "Tengoklah interior dia. Kemas, ^selesa, belakang pun ^luas.",
-      "head": [
-        [
-          "INTERIOR PREMIUM",
-          "hero-s",
-          "pearl"
-        ],
-        [
-          "KERUSI KULIT",
-          "label",
-          "silver"
-        ]
-      ],
-      "move": "montage",
-      "trans": "leak"
-    },
-    {
-      "vo": "Caranya senang. *Semak dokumen, *tandatangan perjanjian, *bayar deposit, dan terus boleh *bawa balik kereta!",
-      "head": "journey",
-      "title": "4 LANGKAH MUDAH",
-      "amount": "RM12,000",
-      "car_side": "sv_02_merah_depan34.jpg",
-      "steps": [
-        [
-          "Semakan dokumen",
-          "Semak"
-        ],
-        [
-          "Tandatangan perjanjian",
-          "tandatangan"
-        ],
-        [
-          "Bayar deposit",
-          "bayar"
-        ],
-        [
-          "Terus bawa balik kereta!",
-          "bawa"
-        ]
-      ],
-      "move": "recap",
-      "trans": "dip",
-      "min_beats": 20
-    },
-    {
-      "vo": "Sediakan IC, lesen, bil air atau api, dan *deposit. *Deposit *wajib ya, tiada deposit tak perlu PM. *WhatsApp sekarang, *012-297|kosong-satu-dua,-dua-sembilan-tujuh, *9744.|sembilan-tujuh-empat-empat. Siapa cepat, dia dapat!",
-      "head": "cta2",
-      "promo_label": "DEPOSIT PROMO",
-      "promo_price": "RM12,000",
-      "docs": [
-        "IC",
-        "LESEN",
-        "BIL AIR/API",
-        "DEPOSIT"
-      ],
-      "move": "cta",
-      "trans": "zoom"
-    }
+    "X50"
   ],
   "cta": {
-    "meta": "<MODEL KERETA> (tukar setiap video)",
-    "phone": "012-297 9744"
+    "meta": "Proton X50 Executive",
+    "phone": "017-203 6099"
   },
   "zoom": "soft",
   "intro_sfx": false,
-  "soft_bg": [
-    "sv_01_merah_depan.jpg",
-    "sv_02_merah_depan34.jpg",
-    "sv_05_putih_depan.jpg",
-    "sv_06_putih_depan34.jpg",
-    "sv_07_silver_depan.jpg",
-    "sv_08_silver_depan34.jpg",
-    "sv_14_silver_belakang.jpg"
-  ]
+  "music": "cinema",
+  "script": [
+    {
+      "vo": "Nak pakai *SUV *baru, tanpa pening *loan *bank? Ada satu unit ^Proton ^X50|X-fifty ^Executive ^Facelift, *sambung *bayar *berdeposit.",
+      "head": [],
+      "move": "montage",
+      "trans": null,
+      "photo_top": 240,
+      "hud_pulse": 0,
+      "hud_pulse_at": 3.4
+    },
+    {
+      "vo": "Bezanya jelas. Beli cara biasa, kena *mohon loan bank, *tunggu kelulusan, prosesnya *lama. *Sambung *bayar pula, cuma *deposit, *agreement terus dengan owner, dan terus *bawa balik kereta.",
+      "head": [],
+      "move": "recap",
+      "trans": "flash",
+      "min_beats": 0,
+      "hud_pill_pulse": true,
+      "stamp": [
+        "BUKAN SUBMIT LOAN",
+        "pula"
+      ],
+      "stamp_fx": true,
+      "stamp_top": 1000,
+      "stamp_size": 88,
+      "hook_curtain": "st_05_silver_belakang34.jpg",
+      "curtain": false
+    },
+    {
+      "vo": "*Bulanan pula, *RM1,300.|seribu-tiga-ratus-ringgit. *Loan *9|sembilan *tahun. Kereta *baru, jualan koyak plastik.",
+      "head": [],
+      "move": "push",
+      "trans": "whip-up",
+      "photo_top": 170,
+      "hud_pulse": 1
+    },
+    {
+      "vo": "*Berminat dengan kereta ni? Yang *serius dan dah ada *deposit, baru *PM ya.",
+      "head": "specs",
+      "title": "KENAPA X50 NI",
+      "checks": [
+        "Deposit RM13,000 sahaja",
+        "Sambung bayar, bukan loan baru",
+        "Agreement terus dengan owner",
+        "Bulanan RM1,300 · 9 tahun"
+      ],
+      "move": "pull",
+      "trans": "flash",
+      "photo_top": 240,
+      "min_beats": 14
+    }
+  ],
+  "hud": {
+    "model": "X50 EXECUTIVE",
+    "variant": "FACELIFT 2026",
+    "pill": "SAMBUNG BAYAR",
+    "cards": [
+      [
+        "DEPOSIT",
+        "RM13,000"
+      ],
+      [
+        "BULANAN · 9 TAHUN",
+        "RM1,300"
+      ]
+    ],
+    "pill_big": true,
+    "brand": "PROTON"
+  },
+  "css": "#hud .ttl { top: 320px; } #hud .cards { top: 1335px; } .grp, .grp.cta-pos { top: auto !important; bottom: 318px !important; } #s9 .ctaq { display: none; } #s9 .jstage { top: 575px; height: 740px !important; } #s3 .ctaq, #s3 .rule { display: none; } #s3 .checks { top: 760px; } #hud .mdl { font-size: 104px; letter-spacing: 1px; } #hud .pill.big { font-size: 52px; margin-top: 8px; padding: 8px 46px 12px; } #hud .mdl { line-height: 1.3; padding-bottom: 10px; } #s1 .ctaq { display: none; } #sx .vwrap { top: 650px; } #hud .pill.big { padding: 10px 92px 14px !important; letter-spacing: 6px !important; } #s1stamp { border: none !important; background: transparent !important; box-shadow: none !important; padding: 0 !important; color: #ff2d38 !important; text-shadow: 0 0 2px #000, 0 3px 6px rgba(0,0,0,.85), 0 6px 22px rgba(0,0,0,.7) !important; } #s1sshd { display: none !important; } #s1stamp { font-weight: 800 !important; -webkit-text-stroke: 2.5px #fff; paint-order: stroke fill; }"
 }
