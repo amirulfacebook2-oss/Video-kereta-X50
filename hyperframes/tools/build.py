@@ -44,6 +44,7 @@ ASSETS = HF / "assets"
 AUD = ASSETS / "audio" / "hitam"
 PH = ASSETS / "photos"
 ZOOM_SOFT = False
+ZOOM_STATIC = False
 INTRO_SFX = True
 SHOWROOM = None
 MUSIC = None
@@ -53,7 +54,7 @@ PHOTO_SRC = ROOT / "photos"
 
 def configure(name):
     """Point the build at one video: its photos, audio folder, style and per-scene overrides."""
-    global VIDEO, STYLE, AUD, PHOTO_SRC, CUES, FIT_W, SCRIPT, CTA, ZOOM_SOFT, INTRO_SFX, SHOWROOM, SOFT_BG, MUSIC
+    global VIDEO, STYLE, AUD, PHOTO_SRC, CUES, FIT_W, SCRIPT, CTA, ZOOM_SOFT, ZOOM_STATIC, INTRO_SFX, SHOWROOM, SOFT_BG, MUSIC
     v = VIDEOS[name] = load_video(name)
     if "script" in v:  # a different car: its own lines, headlines, moves and transitions
         SCRIPT = [dict(sc, photos=sc.get("photos", []), base_move=sc["move"], base_trans=sc.get("trans"),
@@ -62,6 +63,7 @@ def configure(name):
     VIDEO, STYLE, CUES, FIT_W = name, STYLES[v["style"]], v.get("cues"), set(v.get("fit_width", []))
     CTA = dict(CTA, **v.get("cta", {}))
     ZOOM_SOFT = v.get("zoom") == "soft"
+    ZOOM_STATIC = v.get("zoom") == "static"
     INTRO_SFX = v.get("intro_sfx", True)
     SHOWROOM = v.get("showroom")
     MUSIC = v.get("music")
@@ -916,6 +918,8 @@ def make_html(scenes, total):
                     js = re.sub(r"([xy]):(-?[0-9.]+)", lambda m: f"{m.group(1)}:{float(m.group(2)) * 0.4:.0f}", js)
                     return re.sub(r"rotation:(-?[0-9.]+)", "rotation:0", js)
                 mv = (soften(mv[0]), soften(mv[1]), mv[2])
+            if ZOOM_STATIC:  # "zoom": "static": the photo stays still (only a barely-visible 2% breathe)
+                mv = ("{scale:1.0}", "{scale:1.02}", "none")
             J(f'tl.fromTo("#s{i}kb",{mv[0]},{{...{mv[1]},duration:{d + PRE[cfg["trans"]]:.3f},ease:"{mv[2]}"}},{t0:.3f});')
             J(f'tl.fromTo("#s{i}bg",{{scale:1.0}},{{scale:1.05,duration:{d + PRE[cfg["trans"]]:.3f},ease:"none"}},{t0:.3f});')
             if cfg["move"] in ("rise", "cta"):
@@ -990,7 +994,7 @@ def make_html(scenes, total):
                     J(f'tl.fromTo("#h{i}_{j}",{{opacity:0,y:18}},{{opacity:1,y:0,duration:0.4,ease:"power3.out"}},{at:.3f});')
                 elif style == "price":
                     J(f'tl.fromTo("#h{i}_{j}",{{yPercent:110,scale:0.9,opacity:0}},{{yPercent:0,scale:1,opacity:1,duration:0.5,ease:"back.out(1.5)"}},{at:.3f});')
-                    if STYLE["countup"]:
+                    if STYLE["countup"] and txt.startswith("RM"):
                         val = int("".join(ch for ch in txt if ch.isdigit()))
                         J(f'(()=>{{const el=document.getElementById("h{i}_{j}"),o={{v:0}};'
                           f'tl.fromTo(o,{{v:0}},{{v:{val},duration:0.9,ease:"power2.out",onUpdate:()=>{{'

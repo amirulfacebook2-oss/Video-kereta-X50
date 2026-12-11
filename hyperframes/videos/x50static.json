@@ -1,0 +1,124 @@
+{
+  "_unit": "Proton X50 Executive - video 30 saat statik (sambung bayar, deposit RM13,000, proses 1 jam)",
+  "src": "x50static",
+  "style": "v2",
+  "voice": "elevenlabs",
+  "voice_dir": "x50static_el",
+  "photos": [
+    [
+      "st_02_hitam_depan34.jpg"
+    ],
+    [
+      "st_04_silver_depan34.jpg"
+    ],
+    [
+      "st_05_silver_belakang34.jpg"
+    ],
+    [
+      "st_01_hitam_depan.jpg"
+    ]
+  ],
+  "fit_width": [
+    "st_01_hitam_depan.jpg",
+    "st_02_hitam_depan34.jpg",
+    "st_03_hitam_belakang34.jpg",
+    "st_04_silver_depan34.jpg",
+    "st_05_silver_belakang34.jpg"
+  ],
+  "soft_bg": [],
+  "cues": [
+    null
+  ],
+  "cta": {
+    "meta": "Proton X50 Executive",
+    "phone": "012-297 9744"
+  },
+  "zoom": "static",
+  "intro_sfx": false,
+  "script": [
+    {
+      "vo": "*Nak *sambung *bayar? Ini dia ^Proton ^X50|X-fifty ^Executive, untuk dijual secara *sambung *bayar.",
+      "head": [
+        [
+          "SAMBUNG BAYAR",
+          "hero",
+          "pearl"
+        ],
+        [
+          "LEASE TO OWN",
+          "label",
+          "silver"
+        ],
+        [
+          "PROTON X50 EXECUTIVE",
+          "tag",
+          "pearl"
+        ]
+      ],
+      "move": "reveal",
+      "trans": null,
+      "photo_top": 500
+    },
+    {
+      "vo": "*Deposit? *RM13,000|tiga-belas-ribu-ringgit sahaja.",
+      "head": [
+        [
+          "DEPOSIT",
+          "label",
+          "silver"
+        ],
+        [
+          "RM13,000",
+          "price",
+          "red"
+        ],
+        [
+          "READY DEPOSIT · SERIUS PM",
+          "tag",
+          "pearl"
+        ]
+      ],
+      "move": "push",
+      "trans": "dip",
+      "photo_top": 330
+    },
+    {
+      "vo": "Prosesnya *mudah. Dalam masa *satu *jam, dah boleh *bawa *balik kereta.",
+      "head": [
+        [
+          "PROSES MUDAH",
+          "label",
+          "silver"
+        ],
+        [
+          "1 JAM",
+          "price",
+          "red"
+        ],
+        [
+          "TERUS BAWA BALIK KERETA",
+          "tag",
+          "pearl"
+        ]
+      ],
+      "move": "push",
+      "trans": "dip",
+      "photo_top": 330
+    },
+    {
+      "vo": "Sediakan IC, lesen, bil air atau api, dan *deposit. *Deposit *wajib ya, tiada deposit tak perlu PM. *WhatsApp sekarang, *012-297|kosong-satu-dua,-dua-sembilan-tujuh, *9744.|sembilan-tujuh-empat-empat.",
+      "head": "cta2",
+      "promo_label": "DEPOSIT",
+      "promo_price": "RM13,000",
+      "docs": [
+        "IC",
+        "LESEN",
+        "BIL AIR/API",
+        "DEPOSIT"
+      ],
+      "move": "cta",
+      "trans": "dip"
+    }
+  ],
+  "music": "cinema"
+}

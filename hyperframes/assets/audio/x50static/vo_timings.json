@@ -1,0 +1,358 @@
+[
+ {
+  "tokens": [
+   {
+    "display": "Nak",
+    "spoken": "Nak",
+    "style": "red",
+    "t0": 0.05,
+    "t1": 0.294
+   },
+   {
+    "display": "sambung",
+    "spoken": "sambung",
+    "style": "red",
+    "t0": 0.294,
+    "t1": 0.756
+   },
+   {
+    "display": "bayar?",
+    "spoken": "bayar?",
+    "style": "red",
+    "t0": 0.756,
+    "t1": 1.714
+   },
+   {
+    "display": "Ini",
+    "spoken": "Ini",
+    "style": null,
+    "t0": 1.714,
+    "t1": 2.258
+   },
+   {
+    "display": "dia",
+    "spoken": "dia",
+    "style": null,
+    "t0": 2.258,
+    "t1": 2.503
+   },
+   {
+    "display": "Proton",
+    "spoken": "Proton",
+    "style": "silver",
+    "t0": 2.503,
+    "t1": 2.91
+   },
+   {
+    "display": "X50",
+    "spoken": "X fifty",
+    "style": "silver",
+    "t0": 2.91,
+    "t1": 3.318
+   },
+   {
+    "display": "Executive,",
+    "spoken": "Executive,",
+    "style": "silver",
+    "t0": 3.318,
+    "t1": 3.943
+   },
+   {
+    "display": "untuk",
+    "spoken": "untuk",
+    "style": null,
+    "t0": 3.943,
+    "t1": 4.656
+   },
+   {
+    "display": "dijual",
+    "spoken": "dijual",
+    "style": null,
+    "t0": 4.656,
+    "t1": 5.063
+   },
+   {
+    "display": "secara",
+    "spoken": "secara",
+    "style": null,
+    "t0": 5.063,
+    "t1": 5.471
+   },
+   {
+    "display": "sambung",
+    "spoken": "sambung",
+    "style": "red",
+    "t0": 5.471,
+    "t1": 5.933
+   },
+   {
+    "display": "bayar.",
+    "spoken": "bayar.",
+    "style": "red",
+    "t0": 5.933,
+    "t1": 6.34
+   }
+  ],
+  "duration": 6.48
+ },
+ {
+  "tokens": [
+   {
+    "display": "Deposit?",
+    "spoken": "Deposit?",
+    "style": "red",
+    "t0": 0.05,
+    "t1": 1.036
+   },
+   {
+    "display": "RM13,000",
+    "spoken": "tiga belas ribu ringgit",
+    "style": "red",
+    "t0": 1.036,
+    "t1": 2.272
+   },
+   {
+    "display": "sahaja.",
+    "spoken": "sahaja.",
+    "style": null,
+    "t0": 2.272,
+    "t1": 2.76
+   }
+  ],
+  "duration": 2.88
+ },
+ {
+  "tokens": [
+   {
+    "display": "Prosesnya",
+    "spoken": "Prosesnya",
+    "style": null,
+    "t0": 0.05,
+    "t1": 0.547
+   },
+   {
+    "display": "mudah.",
+    "spoken": "mudah.",
+    "style": "red",
+    "t0": 0.547,
+    "t1": 0.902
+   },
+   {
+    "display": "Dalam",
+    "spoken": "Dalam",
+    "style": null,
+    "t0": 0.902,
+    "t1": 1.579
+   },
+   {
+    "display": "masa",
+    "spoken": "masa",
+    "style": null,
+    "t0": 1.579,
+    "t1": 1.839
+   },
+   {
+    "display": "satu",
+    "spoken": "satu",
+    "style": "red",
+    "t0": 1.839,
+    "t1": 2.1
+   },
+   {
+    "display": "jam,",
+    "spoken": "jam,",
+    "style": "red",
+    "t0": 2.1,
+    "t1": 2.36
+   },
+   {
+    "display": "dah",
+    "spoken": "dah",
+    "style": null,
+    "t0": 2.36,
+    "t1": 2.573
+   },
+   {
+    "display": "boleh",
+    "spoken": "boleh",
+    "style": null,
+    "t0": 2.573,
+    "t1": 3.02
+   },
+   {
+    "display": "bawa",
+    "spoken": "bawa",
+    "style": "red",
+    "t0": 3.02,
+    "t1": 3.28
+   },
+   {
+    "display": "balik",
+    "spoken": "balik",
+    "style": "red",
+    "t0": 3.28,
+    "t1": 3.588
+   },
+   {
+    "display": "kereta.",
+    "spoken": "kereta.",
+    "style": null,
+    "t0": 3.588,
+    "t1": 3.99
+   }
+  ],
+  "duration": 4.120020833333333
+ },
+ {
+  "tokens": [
+   {
+    "display": "Sediakan",
+    "spoken": "Sediakan",
+    "style": null,
+    "t0": 0.02,
+    "t1": 0.587
+   },
+   {
+    "display": "IC,",
+    "spoken": "IC,",
+    "style": null,
+    "t0": 0.587,
+    "t1": 0.855
+   },
+   {
+    "display": "lesen,",
+    "spoken": "lesen,",
+    "style": null,
+    "t0": 0.855,
+    "t1": 1.583
+   },
+   {
+    "display": "bil",
+    "spoken": "bil",
+    "style": null,
+    "t0": 1.583,
+    "t1": 1.851
+   },
+   {
+    "display": "air",
+    "spoken": "air",
+    "style": null,
+    "t0": 1.851,
+    "t1": 2.3
+   },
+   {
+    "display": "atau",
+    "spoken": "atau",
+    "style": null,
+    "t0": 2.3,
+    "t1": 2.628
+   },
+   {
+    "display": "api,",
+    "spoken": "api,",
+    "style": null,
+    "t0": 2.628,
+    "t1": 2.956
+   },
+   {
+    "display": "dan",
+    "spoken": "dan",
+    "style": null,
+    "t0": 2.956,
+    "t1": 3.225
+   },
+   {
+    "display": "deposit.",
+    "spoken": "deposit.",
+    "style": "red",
+    "t0": 3.225,
+    "t1": 3.962
+   },
+   {
+    "display": "Deposit",
+    "spoken": "Deposit",
+    "style": "red",
+    "t0": 3.962,
+    "t1": 4.899
+   },
+   {
+    "display": "wajib",
+    "spoken": "wajib",
+    "style": "red",
+    "t0": 4.899,
+    "t1": 5.287
+   },
+   {
+    "display": "ya,",
+    "spoken": "ya,",
+    "style": null,
+    "t0": 5.287,
+    "t1": 5.555
+   },
+   {
+    "display": "tiada",
+    "spoken": "tiada",
+    "style": null,
+    "t0": 5.555,
+    "t1": 6.233
+   },
+   {
+    "display": "deposit",
+    "spoken": "deposit",
+    "style": null,
+    "t0": 6.233,
+    "t1": 6.741
+   },
+   {
+    "display": "tak",
+    "spoken": "tak",
+    "style": null,
+    "t0": 6.741,
+    "t1": 7.179
+   },
+   {
+    "display": "perlu",
+    "spoken": "perlu",
+    "style": null,
+    "t0": 7.179,
+    "t1": 7.567
+   },
+   {
+    "display": "PM.",
+    "spoken": "PM.",
+    "style": null,
+    "t0": 7.567,
+    "t1": 7.836
+   },
+   {
+    "display": "WhatsApp",
+    "spoken": "WhatsApp",
+    "style": "red",
+    "t0": 7.836,
+    "t1": 8.742
+   },
+   {
+    "display": "sekarang,",
+    "spoken": "sekarang,",
+    "style": null,
+    "t0": 8.742,
+    "t1": 9.569
+   },
+   {
+    "display": "012-297",
+    "spoken": "kosong satu dua, dua sembilan tujuh,",
+    "style": "red",
+    "t0": 9.569,
+    "t1": 11.508
+   },
+   {
+    "display": "9744.",
+    "spoken": "sembilan tujuh empat empat.",
+    "style": "red",
+    "t0": 11.508,
+    "t1": 13.15
+   }
+  ],
+  "duration": 13.3
+ }
+]
