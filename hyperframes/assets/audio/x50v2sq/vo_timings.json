@@ -243,93 +243,93 @@
     "spoken": "Berminat",
     "style": "red",
     "t0": 0.05,
-    "t1": 0.195
+    "t1": 0.477
    },
    {
     "display": "dengan",
     "spoken": "dengan",
     "style": null,
-    "t0": 0.195,
-    "t1": 0.31
+    "t0": 0.477,
+    "t1": 0.814
    },
    {
     "display": "kereta",
     "spoken": "kereta",
     "style": null,
-    "t0": 0.31,
-    "t1": 0.425
+    "t0": 0.814,
+    "t1": 1.152
    },
    {
     "display": "ni?",
     "spoken": "ni?",
     "style": null,
-    "t0": 0.425,
-    "t1": 0.493
+    "t0": 1.152,
+    "t1": 1.874
    },
    {
     "display": "Yang",
     "spoken": "Yang",
     "style": null,
-    "t0": 0.493,
-    "t1": 0.577
+    "t0": 1.874,
+    "t1": 2.121
    },
    {
     "display": "serius",
     "spoken": "serius",
     "style": "red",
-    "t0": 0.577,
-    "t1": 0.692
+    "t0": 2.121,
+    "t1": 2.459
    },
    {
     "display": "dan",
     "spoken": "dan",
     "style": null,
-    "t0": 0.692,
-    "t1": 0.761
+    "t0": 2.459,
+    "t1": 2.661
    },
    {
     "display": "dah",
     "spoken": "dah",
     "style": null,
-    "t0": 0.761,
-    "t1": 0.83
+    "t0": 2.661,
+    "t1": 2.863
    },
    {
     "display": "ada",
     "spoken": "ada",
     "style": null,
-    "t0": 0.83,
-    "t1": 0.898
+    "t0": 2.863,
+    "t1": 3.066
    },
    {
     "display": "deposit,",
     "spoken": "deposit,",
     "style": "red",
-    "t0": 0.898,
-    "t1": 1.044
+    "t0": 3.066,
+    "t1": 3.663
    },
    {
     "display": "baru",
     "spoken": "baru",
     "style": null,
-    "t0": 1.044,
-    "t1": 1.128
+    "t0": 3.663,
+    "t1": 3.91
    },
    {
     "display": "PM",
     "spoken": "PM",
     "style": "red",
-    "t0": 1.128,
-    "t1": 1.181
+    "t0": 3.91,
+    "t1": 4.068
    },
    {
     "display": "ya.",
     "spoken": "ya.",
     "style": null,
-    "t0": 1.181,
-    "t1": 1.25
+    "t0": 4.068,
+    "t1": 4.27
    }
   ],
-  "duration": 1.45
+  "duration": 4.357166666666667
  }
 ]
