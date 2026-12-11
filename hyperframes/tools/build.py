@@ -45,6 +45,7 @@ AUD = ASSETS / "audio" / "hitam"
 PH = ASSETS / "photos"
 ZOOM_SOFT = False
 ZOOM_STATIC = False
+POSTER = None
 INTRO_SFX = True
 SHOWROOM = None
 MUSIC = None
@@ -54,7 +55,7 @@ PHOTO_SRC = ROOT / "photos"
 
 def configure(name):
     """Point the build at one video: its photos, audio folder, style and per-scene overrides."""
-    global VIDEO, STYLE, AUD, PHOTO_SRC, CUES, FIT_W, SCRIPT, CTA, ZOOM_SOFT, ZOOM_STATIC, INTRO_SFX, SHOWROOM, SOFT_BG, MUSIC
+    global VIDEO, STYLE, AUD, PHOTO_SRC, CUES, FIT_W, SCRIPT, CTA, ZOOM_SOFT, ZOOM_STATIC, POSTER, INTRO_SFX, SHOWROOM, SOFT_BG, MUSIC
     v = VIDEOS[name] = load_video(name)
     if "script" in v:  # a different car: its own lines, headlines, moves and transitions
         SCRIPT = [dict(sc, photos=sc.get("photos", []), base_move=sc["move"], base_trans=sc.get("trans"),
@@ -64,6 +65,7 @@ def configure(name):
     CTA = dict(CTA, **v.get("cta", {}))
     ZOOM_SOFT = v.get("zoom") == "soft"
     ZOOM_STATIC = v.get("zoom") == "static"
+    POSTER = v.get("poster")
     INTRO_SFX = v.get("intro_sfx", True)
     SHOWROOM = v.get("showroom")
     MUSIC = v.get("music")
@@ -1024,6 +1026,8 @@ def make_html(scenes, total):
         J(f'tl.fromTo("#c{g_i}p",{{opacity:0}},{{opacity:1,duration:0.14,ease:"power2.out"}},{start:.3f});')
         J(f'tl.to("#c{g_i}",{{opacity:0,duration:0.1,ease:"power2.in"}},{end - 0.1:.3f});')
         J(f'tl.set("#c{g_i}",{{opacity:0,visibility:"hidden"}},{end:.3f});')
+    if POSTER:  # one static poster layer (banners, model, price boxes, WhatsApp) over every scene: no animation
+        body.append(poster_html(total))
     body.append(f'<div id="captions" class="clip" data-start="0" data-duration="{total}" data-track-index="5" '
                 f'data-track-kind="captions" data-layout-allow-safe-zone style="z-index:40">{"".join(caps)}</div>')
     # brand bug (hidden on the end card, which carries the brand itself)
@@ -1055,6 +1059,8 @@ def make_html(scenes, total):
         page = page.replace("</style>", """      .cicon { background: #25D366; box-shadow: 0 0 30px rgba(37,211,102,.55); }
       .ring { border-color: rgba(37,211,102,.9); }
     </style>""", 1)
+    if POSTER:
+        page = page.replace("</style>", POSTER_CSS + "\n      #bug { display: none; }\n      .grp, .grp.cta-pos { top: auto !important; bottom: 560px !important; }\n    </style>", 1)
     if VIDEOS[VIDEO].get("css"):
         page = page.replace("</style>", VIDEOS[VIDEO]["css"] + "\n    </style>", 1)
     if VIDEOS[VIDEO].get("red_kw"):
@@ -1572,6 +1578,70 @@ def cta2_js(J, s, cfg):
     if cfg.get("note"):  # soft reminder (e.g. deposit required) lands on its cue word
         tn = next((x["t0"] for x in s["words"] if x["display"].strip(".,!?").lower() == cfg["note"][2].lower()), b + 2.0)
         J(f'tl.fromTo("#c2note",{{opacity:0,y:30,scale:0.95}},{{opacity:1,y:0,scale:1,duration:0.45,ease:"back.out(1.6)"}},{tn - 0.05:.3f});')
+
+
+WA_ICON = ('<svg viewBox="0 0 48 48" width="58" height="58" aria-hidden="true"><circle cx="24" cy="23" r="16" fill="none" stroke="#fff" stroke-width="3.6"/>'
+           '<path d="M11 39 L13.5 31 L19 35.5 Z" fill="#fff"/><path d="M18.5 16.5c1.2-1 2.4-.9 3 .4l1.2 2.6c.4.9.1 1.7-.7 2.3l-.9.7c.9 2 2.5 3.6 4.5 4.6l.7-.9c.6-.8 1.4-1.1 2.3-.7l2.6 1.2c1.3.6 1.4 1.8.4 3-1.4 1.6-3.4 2-5.6 1-4.3-2-7.6-5.3-9.6-9.6-1-2.2-.6-4.2 1-5.6z" fill="#fff"/></svg>')
+
+POSTER_CSS = """
+      #poster { position: absolute; inset: 0; pointer-events: none; font-family: var(--font-display); color: #fff; }
+      #poster .pb { position: absolute; }
+      #poster .sk { transform: skewX(-12deg); }
+      #poster .un { display: block; transform: skewX(12deg); }
+      .p-top { left: -40px; right: 40px; top: 120px; height: 300px; background: linear-gradient(100deg, #8d0b12 0%, #e2232d 45%, #b3121b 100%);
+               border-bottom: 10px solid #f5c400; box-shadow: 0 14px 30px rgba(0,0,0,.55); }
+      .p-top .t { position: absolute; left: 90px; right: 30px; top: 30px; text-align: center; font-weight: 800; font-size: 96px; line-height: 1.2; white-space: nowrap;
+                  font-style: italic; letter-spacing: -1px; text-shadow: 0 5px 0 rgba(0,0,0,.35), 0 8px 18px rgba(0,0,0,.4); }
+      .p-mod { left: 30px; right: 30px; top: 440px; height: 200px; background: linear-gradient(180deg, #1c1f26, #07080b);
+               border: 4px solid #c9ced5; box-shadow: 0 14px 30px rgba(0,0,0,.6); }
+      .p-mod .t { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 30px; font-weight: 800; font-style: italic; }
+      .p-mod .a { font-size: 112px; background: linear-gradient(180deg, #ffffff 0%, #e4e7eb 45%, #9aa0a9 60%, #f1f3f5 100%);
+                  -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .p-mod .b { font-size: 160px; color: #fff; letter-spacing: -2px; }
+      .p-ex { left: 40px; right: 60px; top: 650px; height: 112px; background: linear-gradient(100deg, #b3121b, #e2232d 60%, #8d0b12);
+              box-shadow: 0 10px 24px rgba(0,0,0,.5); }
+      .p-ex .t { position: absolute; left: 34px; top: 16px; font-weight: 800; font-style: italic; font-size: 60px; white-space: nowrap; }
+      .p-yr { right: 60px; top: 650px; height: 112px; width: 230px; background: #f5c400; }
+      .p-yr .t { position: absolute; inset: 0; text-align: center; top: 12px; font-weight: 800; font-style: italic; font-size: 72px; color: #111; }
+      .p-col { right: 40px; top: 800px; padding: 12px 34px 14px; background: #0b0d12; border: 4px solid #fff; box-shadow: 0 8px 20px rgba(0,0,0,.6); }
+      .p-col .t { font-weight: 800; font-size: 40px; line-height: 1.1; text-align: center; }
+      .p-box { top: 1395px; width: 500px; height: 280px; }
+      .p-box.l { left: 30px; } .p-box.r { right: 30px; }
+      .p-box .lab { position: absolute; left: 70px; right: 70px; top: 0; height: 100px; background: #0b0d12; border: 3px solid #c9ced5; z-index: 2;
+                    box-shadow: 0 8px 18px rgba(0,0,0,.55); }
+      .p-box .lab .t { position: absolute; inset: 0; text-align: center; top: 10px; font-weight: 800; font-size: 60px; }
+      .p-box .val { position: absolute; left: 0; right: 0; top: 66px; height: 214px; background: linear-gradient(180deg, #e2232d 0%, #a50e17 100%);
+                    border: 4px solid #ff6b72; box-shadow: 0 14px 30px rgba(0,0,0,.6); }
+      .p-box .val .t { position: absolute; inset: 0; top: 52px; text-align: center; font-weight: 800; white-space: nowrap;
+                       text-shadow: 0 5px 0 rgba(0,0,0,.35), 0 8px 18px rgba(0,0,0,.4); }
+      .p-box .rm { font-size: 66px; margin-right: 12px; } .p-box .num { font-size: 112px; letter-spacing: -2px; }
+      .p-wa { left: 60px; right: 60px; top: 1712px; height: 120px; border-radius: 60px; background: rgba(11,13,18,.92); border: 4px solid #25D366;
+              display: flex; align-items: center; justify-content: center; gap: 22px; box-shadow: 0 10px 26px rgba(0,0,0,.6); }
+      .p-wa .ic { width: 84px; height: 84px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; }
+      .p-wa .t { font-weight: 800; font-size: 66px; letter-spacing: 1px; }
+      .p-wa .s { font-weight: 700; font-size: 34px; color: #25D366; margin-right: 6px; }
+"""
+
+
+def poster_html(total):
+    """Static poster: banners at the top, colour tag, two price boxes and a WhatsApp bar (no tweens at all)."""
+    P = POSTER
+    top = "<br>".join(esc(x) for x in P["top"])
+    rm = lambda v: f'<span class="rm">RM</span><span class="num">{esc(v.replace("RM", "").strip())}</span>'
+    boxes = ""
+    for side, (lab, val) in zip(("l", "r"), P["boxes"]):
+        boxes += (f'<div class="pb p-box {side}"><div class="lab sk"><div class="t un">{esc(lab)}</div></div>'
+                  f'<div class="val sk"><div class="t un">{rm(val)}</div></div></div>')
+    col = f'<div class="pb p-col sk"><div class="t un">{"<br>".join(esc(x) for x in P["colour"])}</div></div>' if P.get("colour") else ""
+    return (f'<div id="poster" class="clip" data-start="0" data-duration="{total}" data-track-index="3" data-track-kind="graphics" '
+            f'data-layout-allow-safe-zone data-layout-allow-overflow style="z-index:30">'
+            f'<div class="pb p-top sk"><div class="t un">{top}</div></div>'
+            f'<div class="pb p-mod sk"><div class="t un"><span class="a">{esc(P["brand"])}</span><span class="b">{esc(P["model"])}</span></div></div>'
+            f'<div class="pb p-ex sk"><div class="t un">{esc(P["variant"])}</div></div>'
+            f'<div class="pb p-yr sk"><div class="t un">{esc(P["year"])}</div></div>'
+            f'{col}{boxes}'
+            f'<div class="pb p-wa"><div class="ic">{WA_ICON}</div><div class="t"><span class="s">WHATSAPP</span>{esc(CTA["phone"])}</div></div>'
+            f'</div>')
 
 
 def cta_html(i):

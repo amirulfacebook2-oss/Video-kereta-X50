@@ -1,0 +1,92 @@
+{
+  "_unit": "Proton X50 Executive Facelift 2026 Quartz Black - video poster statik ~30 saat (tulisan tetap, suara laju 1.12x)",
+  "src": "x50static",
+  "style": "v2",
+  "voice": "elevenlabs",
+  "voice_dir": "x50poster_el",
+  "photos": [
+    [
+      "st_02_hitam_depan34.jpg"
+    ],
+    [
+      "st_03_hitam_belakang34.jpg"
+    ],
+    [
+      "st_01_hitam_depan.jpg"
+    ],
+    [
+      "st_02_hitam_depan34.jpg"
+    ]
+  ],
+  "fit_width": [
+    "st_01_hitam_depan.jpg",
+    "st_02_hitam_depan34.jpg",
+    "st_03_hitam_belakang34.jpg"
+  ],
+  "soft_bg": [],
+  "cues": [
+    null
+  ],
+  "cta": {
+    "meta": "Proton X50 Executive",
+    "phone": "017-203 6099"
+  },
+  "zoom": "static",
+  "intro_sfx": false,
+  "music": "cinema",
+  "poster": {
+    "top": [
+      "SAMBUNG BAYAR /",
+      "LEASE TO OWN"
+    ],
+    "brand": "PROTON",
+    "model": "X50",
+    "variant": "EXECUTIVE FACELIFT",
+    "year": "2026",
+    "colour": [
+      "QUARTZ",
+      "BLACK"
+    ],
+    "boxes": [
+      [
+        "BULANAN",
+        "RM1,300"
+      ],
+      [
+        "DEPOSIT",
+        "RM12,500"
+      ]
+    ]
+  },
+  "css": ".shade { display: none; }",
+  "script": [
+    {
+      "vo": "*Nak *sambung *bayar? Ini dia ^Proton ^X50|X-fifty ^Executive, untuk dijual secara *sambung *bayar.",
+      "head": [],
+      "move": "push",
+      "trans": null,
+      "photo_top": 240
+    },
+    {
+      "vo": "*Bulanan pula, *RM1,300.|seribu-tiga-ratus-ringgit.",
+      "head": [],
+      "move": "push",
+      "trans": null,
+      "photo_top": 240
+    },
+    {
+      "vo": "Prosesnya *mudah. Dalam masa *satu *jam, dah boleh *bawa *balik kereta.",
+      "head": [],
+      "move": "push",
+      "trans": null,
+      "photo_top": 240
+    },
+    {
+      "vo": "Sediakan IC, lesen, bil air atau api, dan *deposit. *Deposit *wajib ya, tiada deposit tak perlu PM. *WhatsApp sekarang, *017-203|kosong-satu-tujuh,-dua-kosong-tiga, *6099.|enam-kosong-sembilan-sembilan. Siapa cepat, dia dapat!",
+      "head": [],
+      "move": "push",
+      "trans": null,
+      "photo_top": 240
+    }
+  ]
+}
