@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1350" />
+    <title>KL AUTO SB - HONDA HR-V 1.5 RS poster</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+@font-face { font-family: "Poppins"; src: url("assets/fonts/Poppins-SemiBold.ttf"); font-weight: 600; }
+@font-face { font-family: "Poppins"; src: url("assets/fonts/Poppins-Bold.ttf"); font-weight: 700; }
+@font-face { font-family: "Poppins"; src: url("assets/fonts/Poppins-ExtraBold.ttf"); font-weight: 800; }
+@font-face { font-family: "Montserrat"; src: url("assets/fonts/Montserrat.ttf"); font-weight: 100 900; }
+:root { --ground: #0b0d12; --red: #e2232d; --gold: #ffd24a; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1350px; overflow: hidden; background: var(--ground); }
+#root { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: var(--ground); font-family: "Poppins"; }
+.shot { position: absolute; inset: 0; overflow: hidden; }
+.shot img { position: absolute; left: -54px; top: -67px; width: 1188px; height: 1484px; object-fit: cover; }
+#grad { position: absolute; inset: 0; z-index: 20;
+  background: linear-gradient(180deg, rgba(11,13,18,.88) 0%, rgba(11,13,18,.55) 17%, rgba(11,13,18,0) 30%,
+              rgba(11,13,18,0) 70%, rgba(11,13,18,.6) 82%, rgba(11,13,18,.9) 100%); }
+#scrim { position: absolute; inset: 0; z-index: 21; background: rgba(11,13,18,.62); opacity: 0; }
+#hdr { position: absolute; left: 0; top: 46px; width: 1080px; text-align: center; z-index: 30; }
+.sb { display: inline-block; position: relative; overflow: hidden; background: var(--red); padding: 4px 46px 10px;
+      transform: skewX(-8deg); border-radius: 10px; box-shadow: 0 10px 34px rgba(226,35,45,.45); }
+.sb span { display: inline-block; transform: skewX(8deg); color: #fff; font-weight: 800; font-size: 88px; line-height: 1.12; letter-spacing: 2px; }
+.sb i { position: absolute; top: -20px; left: -260px; width: 180px; height: 180px;
+        background: linear-gradient(105deg, transparent 20%, rgba(255,255,255,.55) 50%, transparent 80%); }
+.mdl { margin-top: 18px; color: #fff; font-weight: 800; font-size: 64px; line-height: 1.1; letter-spacing: 1px;
+       text-shadow: 0 4px 18px rgba(0,0,0,.7); }
+.var { margin-top: 8px; color: #d9dde2; font-family: "Montserrat"; font-weight: 700; font-size: 32px; letter-spacing: 6px;
+       text-shadow: 0 3px 12px rgba(0,0,0,.7); }
+.crd { position: absolute; top: 1100px; width: 488px; height: 212px; z-index: 30; border-radius: 24px; text-align: center;
+       background: rgba(11,13,18,.78); border: 2px solid rgba(255,255,255,.14); border-top: 7px solid var(--red); opacity: 0; }
+#c0 { left: 36px; } #c1 { left: 556px; }
+.crd .l { margin-top: 22px; color: #d9dde2; font-family: "Montserrat"; font-weight: 800; font-size: 32px; letter-spacing: 6px; }
+.crd .v { margin-top: 2px; color: #fff; font-weight: 800; font-size: 92px; line-height: 1.15; }
+.crd .v small, .big .v small { font-size: .55em; margin-right: 6px; color: var(--gold); }
+.glow { position: absolute; inset: -4px; border-radius: 24px; box-shadow: 0 0 46px 8px rgba(255,210,74,.75); opacity: 0; }
+.big { position: absolute; left: 0; top: 470px; width: 1080px; text-align: center; z-index: 40; opacity: 0; }
+.big .l { display: inline-block; background: var(--red); color: #fff; font-family: "Montserrat"; font-weight: 800;
+          font-size: 46px; letter-spacing: 8px; padding: 8px 34px 10px; border-radius: 12px; }
+.big .v { color: #fff; font-weight: 800; font-size: 168px; line-height: 1.15; text-shadow: 0 10px 40px rgba(0,0,0,.8); }
+.ring { position: absolute; left: 290px; top: 420px; width: 500px; height: 500px; border-radius: 50%; z-index: 39;
+        border: 10px solid var(--gold); opacity: 0; }
+#flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 60; }
+</style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="30.000" data-width="1080" data-height="1350" data-fps="30">
+      <div id="p0" class="shot clip" data-start="0.000" data-duration="30.000" data-track-index="1" style="z-index:1"><img id="p0i" src="assets/photos/poster_hrv25/hv_01_depan.jpg" alt="" data-layout-allow-overflow /></div>
+      <div id="ov" class="clip" data-start="0" data-duration="30.000" data-track-index="3" data-track-kind="graphics" data-layout-allow-safe-zone style="position:absolute;inset:0;z-index:30">
+        <div id="grad"></div><div id="scrim" data-layout-ignore></div>
+        <div id="hdr"><div id="sb" class="sb"><i id="shine" data-layout-allow-overflow></i><span>SAMBUNG BAYAR</span></div>
+          <div id="mdl" class="mdl">HONDA HR-V 1.5 RS</div><div id="var" class="var">e:HEV · 2025</div></div>
+        <div id="c0" class="crd"><div id="g0" class="glow"></div><div class="l">DEPOSIT</div><div class="v"><small>RM</small>17,000</div></div><div id="c1" class="crd"><div id="g1" class="glow"></div><div class="l">BULANAN</div><div class="v"><small>RM</small>1,600</div></div><div id="r0" class="ring"></div><div id="b0" class="big"><div class="l">DEPOSIT</div><div class="v"><small>RM</small><span id="bv0">17,000</span></div></div><div id="r1" class="ring"></div><div id="b1" class="big"><div class="l">BULANAN</div><div class="v"><small>RM</small><span id="bv1">1,600</span></div></div>
+        <div id="flash" data-layout-ignore></div>
+      </div>
+      <audio id="music" class="clip" src="assets/audio/poster_hrv25/mix.wav" data-start="0" data-duration="30.000" data-track-index="8"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#p0i",{scale:1.0},{scale:1.12,duration:30.000,ease:"none"},0.000);
+      tl.fromTo("#sb",{scale:2.4,opacity:0},{scale:1,opacity:1,duration:0.45,ease:"back.out(1.6)"},0.25);
+      tl.fromTo("#mdl",{y:40,opacity:0},{y:0,opacity:1,duration:0.5,ease:"power3.out"},0.85);
+      tl.fromTo("#var",{y:30,opacity:0},{y:0,opacity:1,duration:0.5,ease:"power3.out"},1.050);
+      tl.fromTo("#shine",{x:0},{x:1300,duration:0.9,ease:"power2.inOut",immediateRender:false},0.850);
+      tl.fromTo("#shine",{x:0},{x:1300,duration:0.9,ease:"power2.inOut",immediateRender:false},25.215);
+      tl.fromTo("#shine",{x:0},{x:1300,duration:0.9,ease:"power2.inOut",immediateRender:false},27.800);
+      tl.fromTo("#scrim",{opacity:0},{opacity:1,duration:0.25,immediateRender:false},4.168);
+      tl.to("#scrim",{opacity:0,duration:0.4},6.668);
+      tl.fromTo("#b0",{scale:2.2,opacity:0,x:0,y:0},{scale:1,opacity:1,duration:0.4,ease:"back.out(1.7)",immediateRender:false},4.168);
+      tl.fromTo("#r0",{scale:0.3,opacity:1},{scale:1.7,opacity:0,duration:0.7,ease:"power2.out",immediateRender:false},4.268);
+      (()=>{const el=document.getElementById("bv0"),o={v:0};tl.fromTo(o,{v:0},{v:17000,duration:0.8,ease:"power2.out",immediateRender:false,onUpdate:()=>{el.textContent=Math.round(o.v).toLocaleString("en-US");}},4.168);})();
+      tl.fromTo("#b0",{scale:1},{scale:1.05,duration:0.35,ease:"sine.inOut",yoyo:true,repeat:1,immediateRender:false},5.168);
+      tl.to("#b0",{x:-260,y:566,scale:0.5,opacity:0,duration:0.5,ease:"power3.in"},6.668);
+      tl.fromTo("#c0",{opacity:0,scale:1.25},{opacity:1,scale:1,duration:0.35,ease:"back.out(2)",immediateRender:false},7.118);
+      tl.fromTo("#g0",{opacity:1},{opacity:0,duration:0.9,immediateRender:false},7.168);
+      tl.fromTo("#scrim",{opacity:0},{opacity:1,duration:0.25,immediateRender:false},8.236);
+      tl.to("#scrim",{opacity:0,duration:0.4},10.736);
+      tl.fromTo("#b1",{scale:2.2,opacity:0,x:0,y:0},{scale:1,opacity:1,duration:0.4,ease:"back.out(1.7)",immediateRender:false},8.236);
+      tl.fromTo("#r1",{scale:0.3,opacity:1},{scale:1.7,opacity:0,duration:0.7,ease:"power2.out",immediateRender:false},8.336);
+      (()=>{const el=document.getElementById("bv1"),o={v:0};tl.fromTo(o,{v:0},{v:1600,duration:0.8,ease:"power2.out",immediateRender:false,onUpdate:()=>{el.textContent=Math.round(o.v).toLocaleString("en-US");}},8.236);})();
+      tl.fromTo("#b1",{scale:1},{scale:1.05,duration:0.35,ease:"sine.inOut",yoyo:true,repeat:1,immediateRender:false},9.236);
+      tl.to("#b1",{x:260,y:566,scale:0.5,opacity:0,duration:0.5,ease:"power3.in"},10.736);
+      tl.fromTo("#c1",{opacity:0,scale:1.25},{opacity:1,scale:1,duration:0.35,ease:"back.out(2)",immediateRender:false},11.186);
+      tl.fromTo("#g1",{opacity:1},{opacity:0,duration:0.9,immediateRender:false},11.236);
+      tl.fromTo("#flash",{opacity:0.8},{opacity:0,duration:0.4,ease:"power2.out",immediateRender:false},24.915);
+      tl.fromTo("#p0",{scale:1.06},{scale:1,duration:0.5,ease:"power3.out",immediateRender:false},24.915);
+      tl.fromTo("#c0",{scale:1},{scale:1.07,duration:0.22,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false},11.753);
+      tl.fromTo("#g0",{opacity:0.9},{opacity:0,duration:0.8,immediateRender:false},11.753);
+      tl.fromTo("#c1",{scale:1},{scale:1.07,duration:0.22,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false},12.769);
+      tl.fromTo("#g1",{opacity:0.9},{opacity:0,duration:0.8,immediateRender:false},12.769);
+      tl.fromTo("#c0",{scale:1},{scale:1.07,duration:0.22,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false},13.786);
+      tl.fromTo("#g0",{opacity:0.9},{opacity:0,duration:0.8,immediateRender:false},13.786);
+      tl.fromTo("#c1",{scale:1},{scale:1.07,duration:0.22,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false},14.803);
+      tl.fromTo("#g1",{opacity:0.9},{opacity:0,duration:0.8,immediateRender:false},14.803);
+      tl.fromTo("#c0",{scale:1},{scale:1.07,duration:0.22,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false},15.820);
+      tl.fromTo("#g0",{opacity:0.9},{opacity:0,duration:0.8,immediateRender:false},15.820);
+      tl.fromTo("#c1",{scale:1},{scale:1.07,duration:0.22,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false},16.837);
+      tl.fromTo("#g1",{opacity:0.9},{opacity:0,duration:0.8,immediateRender:false},16.837);
+      tl.fromTo("#c0",{scale:1},{scale:1.07,duration:0.22,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false},17.854);
+      tl.fromTo("#g0",{opacity:0.9},{opacity:0,duration:0.8,immediateRender:false},17.854);
+      tl.fromTo("#c1",{scale:1},{scale:1.07,duration:0.22,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false},18.871);
+      tl.fromTo("#g1",{opacity:0.9},{opacity:0,duration:0.8,immediateRender:false},18.871);
+      tl.fromTo("#c0",{scale:1},{scale:1.07,duration:0.22,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false},19.888);
+      tl.fromTo("#g0",{opacity:0.9},{opacity:0,duration:0.8,immediateRender:false},19.888);
+      tl.fromTo("#c1",{scale:1},{scale:1.07,duration:0.22,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false},20.905);
+      tl.fromTo("#g1",{opacity:0.9},{opacity:0,duration:0.8,immediateRender:false},20.905);
+      tl.fromTo("#c0",{scale:1},{scale:1.07,duration:0.22,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false},21.922);
+      tl.fromTo("#g0",{opacity:0.9},{opacity:0,duration:0.8,immediateRender:false},21.922);
+      tl.fromTo("#c1",{scale:1},{scale:1.07,duration:0.22,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false},22.939);
+      tl.fromTo("#g1",{opacity:0.9},{opacity:0,duration:0.8,immediateRender:false},22.939);
+      tl.fromTo("#c0",{scale:1},{scale:1.07,duration:0.22,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false},25.415);
+      tl.fromTo("#g0",{opacity:0.9},{opacity:0,duration:0.8,immediateRender:false},25.415);
+      tl.fromTo("#c1",{scale:1},{scale:1.07,duration:0.22,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false},25.715);
+      tl.fromTo("#g1",{opacity:0.9},{opacity:0,duration:0.8,immediateRender:false},25.715);
+      tl.fromTo("#hdr",{scale:1},{scale:1.05,duration:0.3,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false},25.015);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
