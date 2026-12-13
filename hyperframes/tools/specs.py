@@ -306,7 +306,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 .rl { height: 40px; text-align: center; font-family: "Montserrat"; font-weight: 800; font-size: 32px; letter-spacing: 4px; color: #fff; }
 .rbox { margin-top: 2px; height: 90px; border-radius: 16px; border: 4px solid #e2232d; background: rgba(20,4,6,.85);
   text-align: center; font-weight: 800; font-size: 64px; line-height: 80px; color: #fff; }
-.rbox .rm { font-size: 38px; margin-right: 8px; color: #ff3a3a; }
+.rbox .rm { font-size: 38px; margin-right: 8px; color: #fff; }
 #caps { position: absolute; left: 0; top: 1722px; width: 1080px; height: 110px; }
 .cap { position: absolute; left: 50%; top: 0; transform: translateX(-50%); white-space: nowrap; opacity: 0;
   background: rgba(255,255,255,.96); border-radius: 18px; padding: 6px 34px 12px; font-weight: 800; font-size: 62px; color: #0b0b0b; }
