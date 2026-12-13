@@ -1,0 +1,9 @@
+{
+  "src": "x50jalan",
+  "clips": ["c01_sisi_depan.mp4", "c09_sisi.mp4", "c03_kejar_belakang.mp4", "c05_depan_datang.mp4",
+            "c07_atas_belakang.mp4", "c02_dekat_grille.mp4", "c04_pecut.mp4", "c06_pusing_depan.mp4",
+            "c10_sisi_belakang.mp4", "c08_potong_lori.mp4"],
+  "beats_per_clip": 10,
+  "speed": 0.92,
+  "out": "renders/KLAUTOSB_X50Hitam_Highway_Siang_9x16.mp4"
+}
