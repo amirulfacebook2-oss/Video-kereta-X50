@@ -232,7 +232,7 @@ def build(name):
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{total:.3f}" data-width="{W}" data-height="{H_}" data-fps="{FPS}">
       <div id="bgl" class="clip" data-start="0" data-duration="{total:.3f}" data-track-index="1" style="z-index:1"><div id="grid"></div><div id="vig"></div></div>
-      <div id="ui" class="clip" data-start="0" data-duration="{total:.3f}" data-track-index="2" data-track-kind="graphics" data-layout-allow-safe-zone style="z-index:10">
+      <div id="ui" data-layout-allow-safe-zone style="z-index:10">
         <div id="corner" data-layout-ignore><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i></div>
         <div id="brand"><span class="bn">KL AUTO SB</span><span class="bt">{esc(cfg['meta'].upper())}</span></div>
         <div id="hd"><div id="ttl"><span class="a">{esc(a)}</span><span class="vs">·</span><span class="b">{esc(b)}</span></div>{''.join(h for _, h, _ in heads)}</div>
