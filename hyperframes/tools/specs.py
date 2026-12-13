@@ -167,7 +167,7 @@ def build(name):
         rows.append(f'<div id="row{r}" class="row" style="top:{1286 + r * 140}px"><div class="rl">{esc(row["label"])}</div>'
                     f'<div id="rb{r}" class="rbox">{inner}</div></div>')
         js += [f'tl.fromTo("#row{r}",{{opacity:0,y:30}},{{opacity:1,y:0,duration:0.4,ease:"power3.out",immediateRender:false}},{t0:.3f});',
-               f'tl.fromTo("#rb{r}",{{boxShadow:"0 0 0px 0px rgba(226,35,45,0)"}},{{boxShadow:"0 0 34px 6px rgba(226,35,45,.85)",duration:0.3,yoyo:true,repeat:1,immediateRender:false}},{t0 + 0.2:.3f});']
+               f'tl.fromTo("#rb{r}",{{textShadow:"0 0 0px rgba(226,35,45,0)"}},{{textShadow:"0 0 30px rgba(226,35,45,.95)",duration:0.3,yoyo:true,repeat:1,immediateRender:false}},{t0 + 0.2:.3f});']
         if num:
             js.append(f'(()=>{{const el=document.getElementById("rv{r}"),o={{v:0}};tl.fromTo(o,{{v:0}},{{v:{num},duration:0.8,ease:"power2.out",immediateRender:false,onUpdate:()=>{{el.textContent=Math.round(o.v).toLocaleString("en-US");}}}},{t0:.3f});}})();')
         A.place(fx, A.impact(False), t0, 0.35)
@@ -304,9 +304,9 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 #credit { position: absolute; right: 50px; top: 1248px; font-family: "Montserrat"; font-weight: 700; font-size: 28px; color: rgba(255,255,255,.7); }
 .row { position: absolute; left: 70px; width: 940px; height: 134px; opacity: 0; }
 .rl { height: 40px; text-align: center; font-family: "Montserrat"; font-weight: 800; font-size: 32px; letter-spacing: 4px; color: #fff; }
-.rbox { margin-top: 2px; height: 90px; border-radius: 16px; border: 4px solid #e2232d; background: rgba(20,4,6,.85);
-  text-align: center; font-weight: 800; font-size: 64px; line-height: 80px; color: #fff; }
-.rbox .rm { font-size: 38px; margin-right: 8px; color: #fff; }
+.rbox { margin-top: 0; height: 90px; text-align: center; font-weight: 800; font-size: 72px; line-height: 86px; color: #fff;
+  text-shadow: 0 4px 16px rgba(0,0,0,.8); }
+.rbox .rm { font-size: 42px; margin-right: 8px; color: #fff; }
 #caps { position: absolute; left: 0; top: 1722px; width: 1080px; height: 110px; }
 .cap { position: absolute; left: 50%; top: 0; transform: translateX(-50%); white-space: nowrap; opacity: 0;
   background: rgba(255,255,255,.96); border-radius: 18px; padding: 6px 34px 12px; font-weight: 800; font-size: 62px; color: #0b0b0b; }
