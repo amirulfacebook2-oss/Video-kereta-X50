@@ -140,12 +140,9 @@ def build(name):
     # ---------------------------------------------------------------- header: title row, then yellow pills
     heads = []
     for s in scenes:
-        if s.get("pill"):
+        if s.get("pill") and cfg.get("pill_in_header", False):
             heads.append((s["start"], f'<div id="hp{s["i"]}" class="hpill">{esc(s["pill"])}</div>', f'#hp{s["i"]}'))
-    js += ['tl.fromTo("#ttl .a",{x:-80,opacity:0},{x:0,opacity:1,duration:0.5,ease:"power3.out"},0.15);',
-           'tl.fromTo("#ttl .vs",{scale:0,opacity:0},{scale:1,opacity:1,duration:0.35,ease:"back.out(2)"},0.45);',
-           'tl.fromTo("#ttl .b",{x:80,opacity:0},{x:0,opacity:1,duration:0.5,ease:"power3.out"},0.6);',
-           'tl.fromTo("#card",{y:60,opacity:0},{y:0,opacity:1,duration:0.6,ease:"power3.out"},0.05);',
+    js += ['tl.fromTo("#card",{y:60,opacity:0},{y:0,opacity:1,duration:0.6,ease:"power3.out"},0.05);',
            'tl.fromTo("#brand",{x:-40,opacity:0},{x:0,opacity:1,duration:0.5,ease:"power3.out"},0.1);',
            'tl.fromTo("#corner",{opacity:0},{opacity:1,duration:0.6},0);',
            'tl.fromTo("#grid",{backgroundPosition:"0px 0px"},{backgroundPosition:"0px 120px",duration:%.3f,ease:"none"},0);' % total]
@@ -179,6 +176,8 @@ def build(name):
     tagsov = []
     for s in scenes:
         ov = s.get("over", [])
+        if s.get("pill") and not cfg.get("pill_in_header", False):
+            ov = [[s["pill"], s["words"][0]["display"].strip(".,!?")]] + ov
         for k, (txt, w) in enumerate(ov):
             oid = f"ov{s['i']}_{k}"
             t0 = cue(s, w, s["start"] + 0.5 + k)
