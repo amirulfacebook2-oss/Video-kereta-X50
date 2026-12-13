@@ -2,7 +2,7 @@
 yellow section pills, word-chunk captions. Reuses an existing processed voiceover (vo_N.wav + vo_timings.json).
 
     python3 tools/specs.py --video spec_x50hitam      # reads videos/spec_x50hitam.json
-    -> spec_x50hitam.html (1080x1920, content kept inside the Feed 4:5 band y 285-1635)
+    -> spec_x50hitam.html (1080x1920, full 9:16, photo card = half the screen)
        assets/audio/spec_x50hitam/mix.wav
 """
 import argparse
@@ -27,7 +27,7 @@ W, H_, FPS = 1080, 1920, 30
 SR = A.SR
 BEAT = 60 / 118
 GAP, LEAD, TAIL = 0.35, 0.4, 1.8
-CARD_W, CARD_H = 1000, 560
+CARD_W, CARD_H = 1000, 960
 
 
 def esc(s):
@@ -158,7 +158,7 @@ def build(name):
         val = row["value"]
         num = row.get("count")
         inner = (f'<span class="rm">RM</span><span id="rv{r}">{num:,}</span>' if num else esc(val))
-        rows.append(f'<div id="row{r}" class="row" style="top:{1108 + r * 118}px"><div class="rl">{esc(row["label"])}</div>'
+        rows.append(f'<div id="row{r}" class="row" style="top:{1292 + r * 118}px"><div class="rl">{esc(row["label"])}</div>'
                     f'<div id="rb{r}" class="rbox">{inner}</div></div>')
         js += [f'tl.fromTo("#row{r}",{{opacity:0,y:30}},{{opacity:1,y:0,duration:0.4,ease:"power3.out",immediateRender:false}},{t0:.3f});',
                f'tl.fromTo("#rb{r}",{{boxShadow:"0 0 0px 0px rgba(61,220,132,0)"}},{{boxShadow:"0 0 34px 6px rgba(61,220,132,.75)",duration:0.3,yoyo:true,repeat:1,immediateRender:false}},{t0 + 0.2:.3f});']
@@ -176,7 +176,7 @@ def build(name):
         for k, (txt, w) in enumerate(ov):
             oid = f"ov{s['i']}_{k}"
             t0 = cue(s, w, s["start"] + 0.5 + k)
-            top = 290 - (len(ov) - 1) * 46 + k * 92
+            top = CARD_H // 2 - 40 - (len(ov) - 1) * 46 + k * 92
             tagsov.append(f'<div id="{oid}" class="ovp" style="top:{top}px">{esc(txt)}</div>')
             js.append(f'tl.fromTo("#{oid}",{{opacity:0,scale:0.6}},{{opacity:1,scale:1,duration:0.35,ease:"back.out(2.2)",immediateRender:false}},{t0:.3f});')
             js.append(f'tl.to("#{oid}",{{opacity:0,duration:0.2}},{s["end"] - 0.1:.3f});')
@@ -189,7 +189,7 @@ def build(name):
         for k, c in enumerate(cs):
             cid = f"cp{s['i']}_{k}"
             t0 = c[0]["t0"]
-            t1 = cs[k + 1][0]["t0"] if k + 1 < len(cs) else c[-1]["t1"] + 0.3
+            t1 = cs[k + 1][0]["t0"] if k + 1 < len(cs) else max(c[-1]["t1"] + 0.3, t0 + 0.6 + 0.3 * len(c))
             body = " ".join(f'<span class="{"hi" if w["style"] else ""}">{esc(w["display"])}</span>' for w in c)
             caps.append(f'<div id="{cid}" class="cap">{body}</div>')
             js.append(f'tl.fromTo("#{cid}",{{opacity:0,y:14}},{{opacity:1,y:0,duration:0.14,ease:"power2.out",immediateRender:false}},{t0:.3f});')
@@ -268,16 +268,16 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 #vig { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(20,60,130,.35) 0%, rgba(5,14,32,.0) 45%, rgba(4,10,24,.75) 100%); }
 #ui { position: absolute; inset: 0; }
 #corner i { position: absolute; width: 56px; height: 56px; border-color: #3fa9ff; border-style: solid; border-width: 0; }
-#corner .c1 { left: 30px; top: 300px; border-left-width: 4px; border-top-width: 4px; }
-#corner .c2 { right: 30px; top: 300px; border-right-width: 4px; border-top-width: 4px; }
-#corner .c3 { left: 30px; top: 1564px; border-left-width: 4px; border-bottom-width: 4px; }
-#corner .c4 { right: 30px; top: 1564px; border-right-width: 4px; border-bottom-width: 4px; }
-#brand { position: absolute; left: 70px; top: 322px; width: 940px; height: 64px; }
+#corner .c1 { left: 30px; top: 60px; border-left-width: 4px; border-top-width: 4px; }
+#corner .c2 { right: 30px; top: 60px; border-right-width: 4px; border-top-width: 4px; }
+#corner .c3 { left: 30px; top: 1804px; border-left-width: 4px; border-bottom-width: 4px; }
+#corner .c4 { right: 30px; top: 1804px; border-right-width: 4px; border-bottom-width: 4px; }
+#brand { position: absolute; left: 70px; top: 82px; width: 940px; height: 64px; }
 #brand .bn { position: absolute; left: 0; top: 0; font-weight: 800; font-style: italic; font-size: 50px; line-height: 1.2; letter-spacing: 1px;
   background: linear-gradient(180deg, #ffffff 0%, #c9d3e0 55%, #ff4a4a 56%, #c81e1e 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(0 3px 0 rgba(0,0,0,.5)); }
 #brand .bt { position: absolute; right: 0; top: 16px; font-family: "Montserrat"; font-weight: 700; font-size: 26px; letter-spacing: 1px; color: #e8eef8; }
-#hd { position: absolute; left: 0; top: 410px; width: 1080px; height: 96px; }
+#hd { position: absolute; left: 0; top: 168px; width: 1080px; height: 96px; }
 #ttl { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; gap: 30px; }
 #ttl .a { font-weight: 800; font-size: 54px; color: #e8eef8; }
 #ttl .vs { font-weight: 800; font-size: 54px; color: var(--yel); }
@@ -285,23 +285,23 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 .hpill { position: absolute; left: 50%; top: 8px; transform: translateX(-50%); white-space: nowrap; opacity: 0;
   border: 4px solid var(--yel); background: rgba(10,20,40,.85); color: var(--yel); border-radius: 18px;
   padding: 6px 40px 10px; font-weight: 800; font-size: 50px; letter-spacing: 1px; }
-#card { position: absolute; left: 40px; top: 530px; width: 1000px; height: 560px; border-radius: 28px; overflow: hidden;
+#card { position: absolute; left: 40px; top: 280px; width: 1000px; height: 960px; border-radius: 28px; overflow: hidden;
   border: 4px solid rgba(220,232,255,.85); box-shadow: 0 18px 50px rgba(0,0,0,.55); background: #000; }
 #photos { position: absolute; inset: 0; }
-.ph { position: absolute; left: -60px; top: -34px; width: 1120px; height: 627px; object-fit: cover; }
+.ph { position: absolute; left: -60px; top: -58px; width: 1120px; height: 1075px; object-fit: cover; }
 .tag { position: absolute; left: 24px; top: 22px; z-index: 50; }
 .tagt { position: absolute; left: 0; top: 0; white-space: nowrap; opacity: 0; background: rgba(6,14,28,.88); border: 3px solid #fff;
   border-radius: 14px; padding: 4px 18px 6px; font-family: "Montserrat"; font-weight: 800; font-size: 26px; letter-spacing: 1px; }
 .ovp { position: absolute; left: 50%; transform: translateX(-50%); z-index: 60; white-space: nowrap; opacity: 0;
   background: rgba(8,30,22,.9); border: 4px solid var(--grn); border-radius: 18px; padding: 6px 28px 10px;
   font-weight: 800; font-size: 38px; color: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.5); }
-#credit { position: absolute; right: 50px; top: 1098px; font-family: "Montserrat"; font-weight: 700; font-size: 20px; color: rgba(220,232,255,.7); }
+#credit { position: absolute; right: 50px; top: 1250px; font-family: "Montserrat"; font-weight: 700; font-size: 26px; color: rgba(220,232,255,.75); }
 .row { position: absolute; left: 90px; width: 900px; height: 110px; opacity: 0; }
 .rl { height: 30px; text-align: center; font-family: "Montserrat"; font-weight: 800; font-size: 24px; letter-spacing: 3px; color: #b9c7dd; }
 .rbox { margin-top: 4px; height: 74px; border-radius: 16px; border: 4px solid var(--grn); background: rgba(8,26,40,.85);
   text-align: center; font-weight: 800; font-size: 48px; line-height: 64px; color: var(--grn); }
 .rbox .rm { font-size: 30px; margin-right: 6px; color: #fff; }
-#caps { position: absolute; left: 0; top: 1474px; width: 1080px; height: 96px; }
+#caps { position: absolute; left: 0; top: 1680px; width: 1080px; height: 96px; }
 .cap { position: absolute; left: 50%; top: 0; transform: translateX(-50%); white-space: nowrap; opacity: 0;
   background: rgba(6,12,24,.9); border-radius: 18px; padding: 8px 34px 12px; font-weight: 800; font-size: 52px; color: #fff; }
 .cap .hi { color: var(--yel); font-style: italic; }
