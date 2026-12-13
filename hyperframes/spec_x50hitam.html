@@ -10,55 +10,55 @@
 @font-face { font-family: "Poppins"; src: url("assets/fonts/Poppins-Bold.ttf"); font-weight: 700; }
 @font-face { font-family: "Poppins"; src: url("assets/fonts/Poppins-ExtraBold.ttf"); font-weight: 800; }
 @font-face { font-family: "Montserrat"; src: url("assets/fonts/Montserrat.ttf"); font-weight: 100 900; }
-:root { --navy: #0a1f3f; --line: rgba(120,170,255,.16); --yel: #ffc928; --grn: #3ddc84; --red: #ff3b3b; }
+:root { --navy: #07080b; --line: rgba(255,255,255,.07); --yel: #ff2a2a; --grn: #e2232d; --red: #ff2a2a; }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--navy); }
 #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--navy); font-family: "Poppins"; color: #fff; }
 #bgl { position: absolute; inset: 0; }
 #grid { position: absolute; inset: 0;
   background-image: linear-gradient(var(--line) 2px, transparent 2px), linear-gradient(90deg, var(--line) 2px, transparent 2px),
-                    linear-gradient(rgba(120,170,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(120,170,255,.06) 1px, transparent 1px);
+                    linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
   background-size: 120px 120px, 120px 120px, 30px 30px, 30px 30px; }
-#vig { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(20,60,130,.35) 0%, rgba(5,14,32,.0) 45%, rgba(4,10,24,.75) 100%); }
+#vig { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, rgba(226,35,45,.16) 0%, rgba(0,0,0,0) 45%, rgba(0,0,0,.8) 100%); }
 #ui { position: absolute; inset: 0; }
-#corner i { position: absolute; width: 56px; height: 56px; border-color: #3fa9ff; border-style: solid; border-width: 0; }
-#corner .c1 { left: 30px; top: 60px; border-left-width: 4px; border-top-width: 4px; }
-#corner .c2 { right: 30px; top: 60px; border-right-width: 4px; border-top-width: 4px; }
-#corner .c3 { left: 30px; top: 1804px; border-left-width: 4px; border-bottom-width: 4px; }
-#corner .c4 { right: 30px; top: 1804px; border-right-width: 4px; border-bottom-width: 4px; }
-#brand { position: absolute; left: 70px; top: 82px; width: 940px; height: 64px; }
-#brand .bn { position: absolute; left: 0; top: 0; font-weight: 800; font-style: italic; font-size: 50px; line-height: 1.2; letter-spacing: 1px;
-  background: linear-gradient(180deg, #ffffff 0%, #c9d3e0 55%, #ff4a4a 56%, #c81e1e 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+#corner i { position: absolute; width: 56px; height: 56px; border-color: #e2232d; border-style: solid; border-width: 0; }
+#corner .c1 { left: 24px; top: 36px; border-left-width: 4px; border-top-width: 4px; }
+#corner .c2 { right: 24px; top: 36px; border-right-width: 4px; border-top-width: 4px; }
+#corner .c3 { left: 24px; top: 1840px; border-left-width: 4px; border-bottom-width: 4px; }
+#corner .c4 { right: 24px; top: 1840px; border-right-width: 4px; border-bottom-width: 4px; }
+#brand { position: absolute; left: 60px; top: 62px; width: 960px; height: 76px; }
+#brand .bn { position: absolute; left: 0; top: 0; font-weight: 800; font-style: italic; font-size: 60px; line-height: 1.2; letter-spacing: 1px;
+  background: linear-gradient(180deg, #ffffff 0%, #d6d6d6 55%, #ff3a3a 56%, #c81e1e 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(0 3px 0 rgba(0,0,0,.5)); }
-#brand .bt { position: absolute; right: 0; top: 16px; font-family: "Montserrat"; font-weight: 700; font-size: 26px; letter-spacing: 1px; color: #e8eef8; }
-#hd { position: absolute; left: 0; top: 168px; width: 1080px; height: 96px; }
-#ttl { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; gap: 30px; }
-#ttl .a { font-weight: 800; font-size: 54px; color: #e8eef8; }
-#ttl .vs { font-weight: 800; font-size: 54px; color: var(--yel); }
-#ttl .b { font-weight: 800; font-size: 54px; color: var(--red); }
+#brand .bt { position: absolute; right: 0; top: 18px; font-family: "Montserrat"; font-weight: 800; font-size: 32px; letter-spacing: 1px; color: #fff; }
+#hd { position: absolute; left: 0; top: 160px; width: 1080px; height: 110px; }
+#ttl { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; gap: 16px; }
+#ttl .a { white-space: nowrap; font-weight: 800; font-size: 54px; color: #fff; }
+#ttl .vs { font-weight: 800; font-size: 54px; color: var(--red); }
+#ttl .b { white-space: nowrap; font-weight: 800; font-size: 54px; color: var(--red); }
 .hpill { position: absolute; left: 50%; top: 8px; transform: translateX(-50%); white-space: nowrap; opacity: 0;
-  border: 4px solid var(--yel); background: rgba(10,20,40,.85); color: var(--yel); border-radius: 18px;
-  padding: 6px 40px 10px; font-weight: 800; font-size: 50px; letter-spacing: 1px; }
+  border: none; background: #e2232d; color: #fff; border-radius: 16px; box-shadow: 0 8px 30px rgba(226,35,45,.45);
+  padding: 4px 44px 10px; font-weight: 800; font-size: 62px; letter-spacing: 1px; }
 #card { position: absolute; left: 40px; top: 280px; width: 1000px; height: 960px; border-radius: 28px; overflow: hidden;
-  border: 4px solid rgba(220,232,255,.85); box-shadow: 0 18px 50px rgba(0,0,0,.55); background: #000; }
+  border: 4px solid rgba(255,255,255,.9); box-shadow: 0 18px 50px rgba(0,0,0,.7); background: #000; }
 #photos { position: absolute; inset: 0; }
 .ph { position: absolute; left: -60px; top: -58px; width: 1120px; height: 1075px; object-fit: cover; }
 .tag { position: absolute; left: 24px; top: 22px; z-index: 50; }
-.tagt { position: absolute; left: 0; top: 0; white-space: nowrap; opacity: 0; background: rgba(6,14,28,.88); border: 3px solid #fff;
-  border-radius: 14px; padding: 4px 18px 6px; font-family: "Montserrat"; font-weight: 800; font-size: 26px; letter-spacing: 1px; }
+.tagt { position: absolute; left: 0; top: 0; white-space: nowrap; opacity: 0; background: #e2232d; border: 3px solid #fff;
+  border-radius: 14px; padding: 4px 20px 6px; font-family: "Montserrat"; font-weight: 800; font-size: 32px; letter-spacing: 1px; }
 .ovp { position: absolute; left: 50%; transform: translateX(-50%); z-index: 60; white-space: nowrap; opacity: 0;
-  background: rgba(8,30,22,.9); border: 4px solid var(--grn); border-radius: 18px; padding: 6px 28px 10px;
-  font-weight: 800; font-size: 38px; color: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.5); }
-#credit { position: absolute; right: 50px; top: 1250px; font-family: "Montserrat"; font-weight: 700; font-size: 26px; color: rgba(220,232,255,.75); }
-.row { position: absolute; left: 90px; width: 900px; height: 110px; opacity: 0; }
-.rl { height: 30px; text-align: center; font-family: "Montserrat"; font-weight: 800; font-size: 24px; letter-spacing: 3px; color: #b9c7dd; }
-.rbox { margin-top: 4px; height: 74px; border-radius: 16px; border: 4px solid var(--grn); background: rgba(8,26,40,.85);
-  text-align: center; font-weight: 800; font-size: 48px; line-height: 64px; color: var(--grn); }
-.rbox .rm { font-size: 30px; margin-right: 6px; color: #fff; }
-#caps { position: absolute; left: 0; top: 1680px; width: 1080px; height: 96px; }
+  background: rgba(0,0,0,.82); border: 4px solid #e2232d; border-radius: 18px; padding: 6px 30px 10px;
+  font-weight: 800; font-size: 48px; color: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.5); }
+#credit { position: absolute; right: 50px; top: 1248px; font-family: "Montserrat"; font-weight: 700; font-size: 28px; color: rgba(255,255,255,.7); }
+.row { position: absolute; left: 70px; width: 940px; height: 134px; opacity: 0; }
+.rl { height: 40px; text-align: center; font-family: "Montserrat"; font-weight: 800; font-size: 32px; letter-spacing: 4px; color: #fff; }
+.rbox { margin-top: 2px; height: 90px; border-radius: 16px; border: 4px solid #e2232d; background: rgba(20,4,6,.85);
+  text-align: center; font-weight: 800; font-size: 64px; line-height: 80px; color: #fff; }
+.rbox .rm { font-size: 38px; margin-right: 8px; color: #ff3a3a; }
+#caps { position: absolute; left: 0; top: 1722px; width: 1080px; height: 110px; }
 .cap { position: absolute; left: 50%; top: 0; transform: translateX(-50%); white-space: nowrap; opacity: 0;
-  background: rgba(6,12,24,.9); border-radius: 18px; padding: 8px 34px 12px; font-weight: 800; font-size: 52px; color: #fff; }
-.cap .hi { color: var(--yel); font-style: italic; }
+  background: rgba(255,255,255,.96); border-radius: 18px; padding: 6px 34px 12px; font-weight: 800; font-size: 62px; color: #0b0b0b; }
+.cap .hi { color: #e2232d; font-style: italic; }
 </style>
   </head>
   <body>
@@ -68,9 +68,9 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
         <div id="corner" data-layout-ignore><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i></div>
         <div id="brand"><span class="bn">KL AUTO SB</span><span class="bt">PROTON X50 EXECUTIVE</span></div>
         <div id="hd"><div id="ttl"><span class="a">X50 EXECUTIVE</span><span class="vs">·</span><span class="b">SAMBUNG BAYAR</span></div><div id="hp3" class="hpill">BUKAN SUBMIT LOAN BARU</div><div id="hp4" class="hpill">PROSES 1 JAM</div><div id="hp5" class="hpill">PM UNTUK LOKASI</div></div>
-        <div id="card"><div id="photos"><img id="ph0" class="ph clip" src="assets/photos/spec_x50hitam/h2_02_depan34.jpg" alt="" data-start="0.000" data-duration="2.902" data-track-index="10" data-layout-allow-overflow style="z-index:1" /><img id="ph1" class="ph clip" src="assets/photos/spec_x50hitam/h2_01_depan.jpg" alt="" data-start="2.402" data-duration="3.173" data-track-index="11" data-layout-allow-overflow style="z-index:2" /><img id="ph2" class="ph clip" src="assets/photos/spec_x50hitam/h2_03_belakang34.jpg" alt="" data-start="5.075" data-duration="2.910" data-track-index="10" data-layout-allow-overflow style="z-index:3" /><img id="ph3" class="ph clip" src="assets/photos/spec_x50hitam/h2_07_dashboard.jpg" alt="" data-start="7.485" data-duration="4.368" data-track-index="11" data-layout-allow-overflow style="z-index:4" /><img id="ph4" class="ph clip" src="assets/photos/spec_x50hitam/h2_06_kerusi_depan.jpg" alt="" data-start="11.353" data-duration="3.235" data-track-index="10" data-layout-allow-overflow style="z-index:5" /><img id="ph5" class="ph clip" src="assets/photos/spec_x50hitam/h2_04_belakang.jpg" alt="" data-start="14.088" data-duration="4.249" data-track-index="11" data-layout-allow-overflow style="z-index:6" /><img id="ph6" class="ph clip" src="assets/photos/spec_x50hitam/h2_05_kerusi_belakang.jpg" alt="" data-start="17.837" data-duration="6.120" data-track-index="10" data-layout-allow-overflow style="z-index:7" /><img id="ph7" class="ph clip" src="assets/photos/spec_x50hitam/h2_03_belakang34.jpg" alt="" data-start="23.457" data-duration="1.736" data-track-index="11" data-layout-allow-overflow style="z-index:8" /><img id="ph8" class="ph clip" src="assets/photos/spec_x50hitam/h2_02_depan34.jpg" alt="" data-start="24.693" data-duration="6.407" data-track-index="10" data-layout-allow-overflow style="z-index:9" /></div><div class="tag"><span id="tg0" class="tagt">QUARTZ BLACK</span><span id="tg1" class="tagt">DEPOSIT</span><span id="tg2" class="tagt">KERETA BARU</span><span id="tg3" class="tagt">DIRECT OWNER</span><span id="tg4" class="tagt">PROSES</span><span id="tg5" class="tagt">QUARTZ BLACK</span></div><div id="ov2_0" class="ovp" style="top:394px">KERETA BARU</div><div id="ov2_1" class="ovp" style="top:486px">KOYAK PLASTIK</div><div id="ov3_0" class="ovp" style="top:440px">AGREEMENT DIRECT OWNER</div><div id="ov4_0" class="ovp" style="top:348px">1 · SIGN AGREEMENT</div><div id="ov4_1" class="ovp" style="top:440px">2 · BAYAR DEPOSIT</div><div id="ov4_2" class="ovp" style="top:532px">3 · BAWA BALIK KERETA</div><div id="ov5_0" class="ovp" style="top:440px">SERIUS &amp; ADA DEPOSIT SAHAJA</div></div>
+        <div id="card"><div id="photos"><img id="ph0" class="ph clip" src="assets/photos/spec_x50hitam/h2_02_depan34.jpg" alt="" data-start="0.000" data-duration="2.902" data-track-index="10" data-layout-allow-overflow style="z-index:1"><img id="ph1" class="ph clip" src="assets/photos/spec_x50hitam/h2_01_depan.jpg" alt="" data-start="2.402" data-duration="3.173" data-track-index="11" data-layout-allow-overflow style="z-index:2"><img id="ph2" class="ph clip" src="assets/photos/spec_x50hitam/h2_03_belakang34.jpg" alt="" data-start="5.075" data-duration="2.910" data-track-index="10" data-layout-allow-overflow style="z-index:3"><img id="ph3" class="ph clip" src="assets/photos/spec_x50hitam/h2_07_dashboard.jpg" alt="" data-start="7.485" data-duration="4.368" data-track-index="11" data-layout-allow-overflow style="z-index:4"><img id="ph4" class="ph clip" src="assets/photos/spec_x50hitam/h2_06_kerusi_depan.jpg" alt="" data-start="11.353" data-duration="3.235" data-track-index="10" data-layout-allow-overflow style="z-index:5"><img id="ph5" class="ph clip" src="assets/photos/spec_x50hitam/h2_04_belakang.jpg" alt="" data-start="14.088" data-duration="4.249" data-track-index="11" data-layout-allow-overflow style="z-index:6"><img id="ph6" class="ph clip" src="assets/photos/spec_x50hitam/h2_05_kerusi_belakang.jpg" alt="" data-start="17.837" data-duration="6.120" data-track-index="10" data-layout-allow-overflow style="z-index:7"><img id="ph7" class="ph clip" src="assets/photos/spec_x50hitam/h2_03_belakang34.jpg" alt="" data-start="23.457" data-duration="1.736" data-track-index="11" data-layout-allow-overflow style="z-index:8"><img id="ph8" class="ph clip" src="assets/photos/spec_x50hitam/h2_02_depan34.jpg" alt="" data-start="24.693" data-duration="6.407" data-track-index="10" data-layout-allow-overflow style="z-index:9"></div><div class="tag"><span id="tg0" class="tagt">QUARTZ BLACK</span><span id="tg1" class="tagt">DEPOSIT</span><span id="tg2" class="tagt">KERETA BARU</span><span id="tg3" class="tagt">DIRECT OWNER</span><span id="tg4" class="tagt">PROSES</span><span id="tg5" class="tagt">QUARTZ BLACK</span></div><div id="ov2_0" class="ovp" style="top:380px">KERETA BARU</div><div id="ov2_1" class="ovp" style="top:488px">KOYAK PLASTIK</div><div id="ov3_0" class="ovp" style="top:434px">AGREEMENT DIRECT OWNER</div><div id="ov4_0" class="ovp" style="top:326px">1 · SIGN AGREEMENT</div><div id="ov4_1" class="ovp" style="top:434px">2 · BAYAR DEPOSIT</div><div id="ov4_2" class="ovp" style="top:542px">3 · BAWA BALIK KERETA</div><div id="ov5_0" class="ovp" style="top:434px">SERIUS &amp; ADA DEPOSIT SAHAJA</div></div>
         <div id="credit">UNIT SEBENAR</div>
-        <div id="row0" class="row" style="top:1292px"><div class="rl">DEPOSIT</div><div id="rb0" class="rbox"><span class="rm">RM</span><span id="rv0">13,000</span></div></div><div id="row1" class="row" style="top:1410px"><div class="rl">BULANAN</div><div id="rb1" class="rbox"><span class="rm">RM</span><span id="rv1">1,300</span></div></div><div id="row2" class="row" style="top:1528px"><div class="rl">BAKI LOAN</div><div id="rb2" class="rbox">9 TAHUN</div></div>
+        <div id="row0" class="row" style="top:1286px"><div class="rl">DEPOSIT</div><div id="rb0" class="rbox"><span class="rm">RM</span><span id="rv0">13,000</span></div></div><div id="row1" class="row" style="top:1426px"><div class="rl">BULANAN</div><div id="rb1" class="rbox"><span class="rm">RM</span><span id="rv1">1,300</span></div></div><div id="row2" class="row" style="top:1566px"><div class="rl">BAKI LOAN</div><div id="rb2" class="rbox">9 TAHUN</div></div>
         <div id="caps"><div id="cp0_0" class="cap"><span class="">Ini</span> <span class="">dia</span> <span class="hi">Proton</span> <span class="hi">X50</span></div><div id="cp0_1" class="cap"><span class="hi">Executive,</span></div><div id="cp0_2" class="cap"><span class="">untuk</span> <span class="">dijual</span> <span class="">secara</span></div><div id="cp0_3" class="cap"><span class="hi">sambung</span> <span class="hi">bayar.</span></div><div id="cp1_0" class="cap"><span class="hi">Deposit?</span></div><div id="cp1_1" class="cap"><span class="hi">RM13,000.</span></div><div id="cp2_0" class="cap"><span class="hi">Bulanan</span> <span class="">pula,</span></div><div id="cp2_1" class="cap"><span class="hi">RM1,300.</span></div><div id="cp2_2" class="cap"><span class="hi">Loan</span> <span class="hi">9</span> <span class="hi">tahun.</span></div><div id="cp2_3" class="cap"><span class="">Kereta</span> <span class="hi">baru,</span></div><div id="cp2_4" class="cap"><span class="">jualan</span> <span class="">koyak</span> <span class="">plastik.</span></div><div id="cp3_0" class="cap"><span class="hi">Bukan</span> <span class="">submit</span> <span class="hi">loan</span></div><div id="cp3_1" class="cap"><span class="hi">baru.</span></div><div id="cp3_2" class="cap"><span class="hi">Agreement</span> <span class="hi">terus</span> <span class="">dengan</span></div><div id="cp3_3" class="cap"><span class="hi">owner.</span></div><div id="cp4_0" class="cap"><span class="">Prosesnya</span> <span class="hi">mudah.</span></div><div id="cp4_1" class="cap"><span class="">Dalam</span> <span class="">masa</span> <span class="hi">satu</span> <span class="hi">jam,</span></div><div id="cp4_2" class="cap"><span class="hi">tandatangan</span></div><div id="cp4_3" class="cap"><span class="">perjanjian,</span></div><div id="cp4_4" class="cap"><span class="hi">bayar</span> <span class="">deposit,</span></div><div id="cp4_5" class="cap"><span class="">dan</span> <span class="">terus</span> <span class="">boleh</span> <span class="hi">bawa</span></div><div id="cp4_6" class="cap"><span class="">balik</span> <span class="">kereta!</span></div><div id="cp5_0" class="cap"><span class="hi">Berminat</span> <span class="">dengan</span> <span class="">kereta</span></div><div id="cp5_1" class="cap"><span class="">ni?</span></div><div id="cp5_2" class="cap"><span class="">Yang</span> <span class="hi">serius</span> <span class="">dan</span> <span class="">dah</span></div><div id="cp5_3" class="cap"><span class="">ada</span> <span class="hi">deposit,</span></div><div id="cp5_4" class="cap"><span class="">baru</span> <span class="hi">PM</span> <span class="">ya.</span></div></div>
       </div>
       <audio id="mix" class="clip" src="assets/audio/spec_x50hitam/mix.wav" data-start="0" data-duration="31.100" data-track-index="8"></audio>
@@ -128,15 +128,15 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
       tl.to("#hp4",{opacity:0,y:-20,duration:0.25,ease:"power2.in"},24.643);
       tl.fromTo("#hp5",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.4,ease:"back.out(2)",immediateRender:false},24.843);
       tl.fromTo("#row0",{opacity:0,y:30},{opacity:1,y:0,duration:0.4,ease:"power3.out",immediateRender:false},5.708);
-      tl.fromTo("#rb0",{boxShadow:"0 0 0px 0px rgba(61,220,132,0)"},{boxShadow:"0 0 34px 6px rgba(61,220,132,.75)",duration:0.3,yoyo:true,repeat:1,immediateRender:false},5.908);
+      tl.fromTo("#rb0",{boxShadow:"0 0 0px 0px rgba(226,35,45,0)"},{boxShadow:"0 0 34px 6px rgba(226,35,45,.85)",duration:0.3,yoyo:true,repeat:1,immediateRender:false},5.908);
       (()=>{const el=document.getElementById("rv0"),o={v:0};tl.fromTo(o,{v:0},{v:13000,duration:0.8,ease:"power2.out",immediateRender:false,onUpdate:()=>{el.textContent=Math.round(o.v).toLocaleString("en-US");}},5.708);})();
       tl.fromTo("#rb0",{scale:1},{scale:1.04,duration:0.2,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false},25.293);
       tl.fromTo("#row1",{opacity:0,y:30},{opacity:1,y:0,duration:0.4,ease:"power3.out",immediateRender:false},8.626);
-      tl.fromTo("#rb1",{boxShadow:"0 0 0px 0px rgba(61,220,132,0)"},{boxShadow:"0 0 34px 6px rgba(61,220,132,.75)",duration:0.3,yoyo:true,repeat:1,immediateRender:false},8.826);
+      tl.fromTo("#rb1",{boxShadow:"0 0 0px 0px rgba(226,35,45,0)"},{boxShadow:"0 0 34px 6px rgba(226,35,45,.85)",duration:0.3,yoyo:true,repeat:1,immediateRender:false},8.826);
       (()=>{const el=document.getElementById("rv1"),o={v:0};tl.fromTo(o,{v:0},{v:1300,duration:0.8,ease:"power2.out",immediateRender:false,onUpdate:()=>{el.textContent=Math.round(o.v).toLocaleString("en-US");}},8.626);})();
       tl.fromTo("#rb1",{scale:1},{scale:1.04,duration:0.2,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false},25.443);
       tl.fromTo("#row2",{opacity:0,y:30},{opacity:1,y:0,duration:0.4,ease:"power3.out",immediateRender:false},9.901);
-      tl.fromTo("#rb2",{boxShadow:"0 0 0px 0px rgba(61,220,132,0)"},{boxShadow:"0 0 34px 6px rgba(61,220,132,.75)",duration:0.3,yoyo:true,repeat:1,immediateRender:false},10.101);
+      tl.fromTo("#rb2",{boxShadow:"0 0 0px 0px rgba(226,35,45,0)"},{boxShadow:"0 0 34px 6px rgba(226,35,45,.85)",duration:0.3,yoyo:true,repeat:1,immediateRender:false},10.101);
       tl.fromTo("#rb2",{scale:1},{scale:1.04,duration:0.2,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false},25.593);
       tl.fromTo("#ov2_0",{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.35,ease:"back.out(2.2)",immediateRender:false},11.503);
       tl.to("#ov2_0",{opacity:0,duration:0.2},14.238);

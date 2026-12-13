@@ -39,6 +39,10 @@ def prep_photos(cfg, name):
     out.mkdir(parents=True, exist_ok=True)
     pw, ph = int(CARD_W * 1.12), int(CARD_H * 1.12)
     for p in {p for s in cfg["scenes"] for p in s["photos"]}:
+        if p.endswith(".mp4"):
+            import shutil
+            shutil.copy(ROOT / "photos" / cfg["src"] / p, out / p)
+            continue
         im = ImageOps.exif_transpose(Image.open(ROOT / "photos" / cfg["src"] / p)).convert("RGB")
         ImageOps.fit(im, (pw, ph), Image.LANCZOS, centering=(0.5, cfg.get("focus", {}).get(p, 0.5))).save(out / p, quality=88)
 
@@ -112,8 +116,10 @@ def build(name):
     imgs = []
     for k, (p, t0) in enumerate(shots):
         t1 = shots[k + 1][1] + 0.5 if k + 1 < len(shots) else total
-        imgs.append(f'<img id="ph{k}" class="ph clip" src="assets/photos/{name}/{p}" alt="" data-start="{t0:.3f}" '
-                    f'data-duration="{t1 - t0:.3f}" data-track-index="{10 + k % 2}" data-layout-allow-overflow style="z-index:{k + 1}" />')
+        tagn, extra = ("video", ' muted playsinline') if p.endswith(".mp4") else ("img", ' alt=""')
+        imgs.append(f'<{tagn} id="ph{k}" class="ph clip" src="assets/photos/{name}/{p}"{extra} data-start="{t0:.3f}" '
+                    f'data-duration="{t1 - t0:.3f}" data-track-index="{10 + k % 2}" data-layout-allow-overflow style="z-index:{k + 1}">'
+                    + ('</video>' if tagn == "video" else ''))
         z0, z1 = (1.0, 1.08) if k % 2 == 0 else (1.08, 1.0)
         js.append(f'tl.fromTo("#ph{k}",{{scale:{z0}}},{{scale:{z1},duration:{t1 - t0:.3f},ease:"none"}},{t0:.3f});')
         if k:
@@ -158,10 +164,10 @@ def build(name):
         val = row["value"]
         num = row.get("count")
         inner = (f'<span class="rm">RM</span><span id="rv{r}">{num:,}</span>' if num else esc(val))
-        rows.append(f'<div id="row{r}" class="row" style="top:{1292 + r * 118}px"><div class="rl">{esc(row["label"])}</div>'
+        rows.append(f'<div id="row{r}" class="row" style="top:{1286 + r * 140}px"><div class="rl">{esc(row["label"])}</div>'
                     f'<div id="rb{r}" class="rbox">{inner}</div></div>')
         js += [f'tl.fromTo("#row{r}",{{opacity:0,y:30}},{{opacity:1,y:0,duration:0.4,ease:"power3.out",immediateRender:false}},{t0:.3f});',
-               f'tl.fromTo("#rb{r}",{{boxShadow:"0 0 0px 0px rgba(61,220,132,0)"}},{{boxShadow:"0 0 34px 6px rgba(61,220,132,.75)",duration:0.3,yoyo:true,repeat:1,immediateRender:false}},{t0 + 0.2:.3f});']
+               f'tl.fromTo("#rb{r}",{{boxShadow:"0 0 0px 0px rgba(226,35,45,0)"}},{{boxShadow:"0 0 34px 6px rgba(226,35,45,.85)",duration:0.3,yoyo:true,repeat:1,immediateRender:false}},{t0 + 0.2:.3f});']
         if num:
             js.append(f'(()=>{{const el=document.getElementById("rv{r}"),o={{v:0}};tl.fromTo(o,{{v:0}},{{v:{num},duration:0.8,ease:"power2.out",immediateRender:false,onUpdate:()=>{{el.textContent=Math.round(o.v).toLocaleString("en-US");}}}},{t0:.3f});}})();')
         A.place(fx, A.impact(False), t0, 0.35)
@@ -176,7 +182,7 @@ def build(name):
         for k, (txt, w) in enumerate(ov):
             oid = f"ov{s['i']}_{k}"
             t0 = cue(s, w, s["start"] + 0.5 + k)
-            top = CARD_H // 2 - 40 - (len(ov) - 1) * 46 + k * 92
+            top = CARD_H // 2 - 46 - (len(ov) - 1) * 54 + k * 108
             tagsov.append(f'<div id="{oid}" class="ovp" style="top:{top}px">{esc(txt)}</div>')
             js.append(f'tl.fromTo("#{oid}",{{opacity:0,scale:0.6}},{{opacity:1,scale:1,duration:0.35,ease:"back.out(2.2)",immediateRender:false}},{t0:.3f});')
             js.append(f'tl.to("#{oid}",{{opacity:0,duration:0.2}},{s["end"] - 0.1:.3f});')
@@ -256,55 +262,55 @@ CSS = """
 @font-face { font-family: "Poppins"; src: url("assets/fonts/Poppins-Bold.ttf"); font-weight: 700; }
 @font-face { font-family: "Poppins"; src: url("assets/fonts/Poppins-ExtraBold.ttf"); font-weight: 800; }
 @font-face { font-family: "Montserrat"; src: url("assets/fonts/Montserrat.ttf"); font-weight: 100 900; }
-:root { --navy: #0a1f3f; --line: rgba(120,170,255,.16); --yel: #ffc928; --grn: #3ddc84; --red: #ff3b3b; }
+:root { --navy: #07080b; --line: rgba(255,255,255,.07); --yel: #ff2a2a; --grn: #e2232d; --red: #ff2a2a; }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--navy); }
 #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--navy); font-family: "Poppins"; color: #fff; }
 #bgl { position: absolute; inset: 0; }
 #grid { position: absolute; inset: 0;
   background-image: linear-gradient(var(--line) 2px, transparent 2px), linear-gradient(90deg, var(--line) 2px, transparent 2px),
-                    linear-gradient(rgba(120,170,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(120,170,255,.06) 1px, transparent 1px);
+                    linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
   background-size: 120px 120px, 120px 120px, 30px 30px, 30px 30px; }
-#vig { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(20,60,130,.35) 0%, rgba(5,14,32,.0) 45%, rgba(4,10,24,.75) 100%); }
+#vig { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, rgba(226,35,45,.16) 0%, rgba(0,0,0,0) 45%, rgba(0,0,0,.8) 100%); }
 #ui { position: absolute; inset: 0; }
-#corner i { position: absolute; width: 56px; height: 56px; border-color: #3fa9ff; border-style: solid; border-width: 0; }
-#corner .c1 { left: 30px; top: 60px; border-left-width: 4px; border-top-width: 4px; }
-#corner .c2 { right: 30px; top: 60px; border-right-width: 4px; border-top-width: 4px; }
-#corner .c3 { left: 30px; top: 1804px; border-left-width: 4px; border-bottom-width: 4px; }
-#corner .c4 { right: 30px; top: 1804px; border-right-width: 4px; border-bottom-width: 4px; }
-#brand { position: absolute; left: 70px; top: 82px; width: 940px; height: 64px; }
-#brand .bn { position: absolute; left: 0; top: 0; font-weight: 800; font-style: italic; font-size: 50px; line-height: 1.2; letter-spacing: 1px;
-  background: linear-gradient(180deg, #ffffff 0%, #c9d3e0 55%, #ff4a4a 56%, #c81e1e 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+#corner i { position: absolute; width: 56px; height: 56px; border-color: #e2232d; border-style: solid; border-width: 0; }
+#corner .c1 { left: 24px; top: 36px; border-left-width: 4px; border-top-width: 4px; }
+#corner .c2 { right: 24px; top: 36px; border-right-width: 4px; border-top-width: 4px; }
+#corner .c3 { left: 24px; top: 1840px; border-left-width: 4px; border-bottom-width: 4px; }
+#corner .c4 { right: 24px; top: 1840px; border-right-width: 4px; border-bottom-width: 4px; }
+#brand { position: absolute; left: 60px; top: 62px; width: 960px; height: 76px; }
+#brand .bn { position: absolute; left: 0; top: 0; font-weight: 800; font-style: italic; font-size: 60px; line-height: 1.2; letter-spacing: 1px;
+  background: linear-gradient(180deg, #ffffff 0%, #d6d6d6 55%, #ff3a3a 56%, #c81e1e 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(0 3px 0 rgba(0,0,0,.5)); }
-#brand .bt { position: absolute; right: 0; top: 16px; font-family: "Montserrat"; font-weight: 700; font-size: 26px; letter-spacing: 1px; color: #e8eef8; }
-#hd { position: absolute; left: 0; top: 168px; width: 1080px; height: 96px; }
-#ttl { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; gap: 30px; }
-#ttl .a { font-weight: 800; font-size: 54px; color: #e8eef8; }
-#ttl .vs { font-weight: 800; font-size: 54px; color: var(--yel); }
-#ttl .b { font-weight: 800; font-size: 54px; color: var(--red); }
+#brand .bt { position: absolute; right: 0; top: 18px; font-family: "Montserrat"; font-weight: 800; font-size: 32px; letter-spacing: 1px; color: #fff; }
+#hd { position: absolute; left: 0; top: 160px; width: 1080px; height: 110px; }
+#ttl { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; gap: 16px; }
+#ttl .a { white-space: nowrap; font-weight: 800; font-size: 54px; color: #fff; }
+#ttl .vs { font-weight: 800; font-size: 54px; color: var(--red); }
+#ttl .b { white-space: nowrap; font-weight: 800; font-size: 54px; color: var(--red); }
 .hpill { position: absolute; left: 50%; top: 8px; transform: translateX(-50%); white-space: nowrap; opacity: 0;
-  border: 4px solid var(--yel); background: rgba(10,20,40,.85); color: var(--yel); border-radius: 18px;
-  padding: 6px 40px 10px; font-weight: 800; font-size: 50px; letter-spacing: 1px; }
+  border: none; background: #e2232d; color: #fff; border-radius: 16px; box-shadow: 0 8px 30px rgba(226,35,45,.45);
+  padding: 4px 44px 10px; font-weight: 800; font-size: 62px; letter-spacing: 1px; }
 #card { position: absolute; left: 40px; top: 280px; width: 1000px; height: 960px; border-radius: 28px; overflow: hidden;
-  border: 4px solid rgba(220,232,255,.85); box-shadow: 0 18px 50px rgba(0,0,0,.55); background: #000; }
+  border: 4px solid rgba(255,255,255,.9); box-shadow: 0 18px 50px rgba(0,0,0,.7); background: #000; }
 #photos { position: absolute; inset: 0; }
 .ph { position: absolute; left: -60px; top: -58px; width: 1120px; height: 1075px; object-fit: cover; }
 .tag { position: absolute; left: 24px; top: 22px; z-index: 50; }
-.tagt { position: absolute; left: 0; top: 0; white-space: nowrap; opacity: 0; background: rgba(6,14,28,.88); border: 3px solid #fff;
-  border-radius: 14px; padding: 4px 18px 6px; font-family: "Montserrat"; font-weight: 800; font-size: 26px; letter-spacing: 1px; }
+.tagt { position: absolute; left: 0; top: 0; white-space: nowrap; opacity: 0; background: #e2232d; border: 3px solid #fff;
+  border-radius: 14px; padding: 4px 20px 6px; font-family: "Montserrat"; font-weight: 800; font-size: 32px; letter-spacing: 1px; }
 .ovp { position: absolute; left: 50%; transform: translateX(-50%); z-index: 60; white-space: nowrap; opacity: 0;
-  background: rgba(8,30,22,.9); border: 4px solid var(--grn); border-radius: 18px; padding: 6px 28px 10px;
-  font-weight: 800; font-size: 38px; color: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.5); }
-#credit { position: absolute; right: 50px; top: 1250px; font-family: "Montserrat"; font-weight: 700; font-size: 26px; color: rgba(220,232,255,.75); }
-.row { position: absolute; left: 90px; width: 900px; height: 110px; opacity: 0; }
-.rl { height: 30px; text-align: center; font-family: "Montserrat"; font-weight: 800; font-size: 24px; letter-spacing: 3px; color: #b9c7dd; }
-.rbox { margin-top: 4px; height: 74px; border-radius: 16px; border: 4px solid var(--grn); background: rgba(8,26,40,.85);
-  text-align: center; font-weight: 800; font-size: 48px; line-height: 64px; color: var(--grn); }
-.rbox .rm { font-size: 30px; margin-right: 6px; color: #fff; }
-#caps { position: absolute; left: 0; top: 1680px; width: 1080px; height: 96px; }
+  background: rgba(0,0,0,.82); border: 4px solid #e2232d; border-radius: 18px; padding: 6px 30px 10px;
+  font-weight: 800; font-size: 48px; color: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.5); }
+#credit { position: absolute; right: 50px; top: 1248px; font-family: "Montserrat"; font-weight: 700; font-size: 28px; color: rgba(255,255,255,.7); }
+.row { position: absolute; left: 70px; width: 940px; height: 134px; opacity: 0; }
+.rl { height: 40px; text-align: center; font-family: "Montserrat"; font-weight: 800; font-size: 32px; letter-spacing: 4px; color: #fff; }
+.rbox { margin-top: 2px; height: 90px; border-radius: 16px; border: 4px solid #e2232d; background: rgba(20,4,6,.85);
+  text-align: center; font-weight: 800; font-size: 64px; line-height: 80px; color: #fff; }
+.rbox .rm { font-size: 38px; margin-right: 8px; color: #ff3a3a; }
+#caps { position: absolute; left: 0; top: 1722px; width: 1080px; height: 110px; }
 .cap { position: absolute; left: 50%; top: 0; transform: translateX(-50%); white-space: nowrap; opacity: 0;
-  background: rgba(6,12,24,.9); border-radius: 18px; padding: 8px 34px 12px; font-weight: 800; font-size: 52px; color: #fff; }
-.cap .hi { color: var(--yel); font-style: italic; }
+  background: rgba(255,255,255,.96); border-radius: 18px; padding: 6px 34px 12px; font-weight: 800; font-size: 62px; color: #0b0b0b; }
+.cap .hi { color: #e2232d; font-style: italic; }
 """
 
 if __name__ == "__main__":
