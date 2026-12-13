@@ -155,7 +155,30 @@ def build(name):
 
     # ---------------------------------------------------------------- spec rows (build up, then stay)
     rows = []
-    for r, row in enumerate(cfg["rows"]):
+    if cfg.get("info_mode") == "single":
+        # one big info at a time under the card, swapped on its voice cue
+        items = []
+        for row in cfg["rows"]:
+            s = scenes[row["scene"]]
+            items.append((cue(s, row["cue"], s["start"] + 0.4) - 0.05, row))
+        items.sort(key=lambda x: x[0])
+        for r, (t0, row) in enumerate(items):
+            t1 = items[r + 1][0] - 0.1 if r + 1 < len(items) else None
+            num = row.get("count")
+            val = row["value"]
+            size = row.get("size", 150 if len(val) <= 9 else 112)
+            inner = (f'<span class="rm">RM</span><span id="rv{r}">{num:,}</span>' if num else esc(val))
+            rows.append(f'<div id="info{r}" class="info"><div class="il">{esc(row["label"])}</div>'
+                        f'<div id="rb{r}" class="iv" style="font-size:{size}px">{inner}</div><div class="ibar"></div></div>')
+            js += [f'tl.fromTo("#info{r}",{{opacity:0,y:50,scale:0.92}},{{opacity:1,y:0,scale:1,duration:0.4,ease:"back.out(1.6)",immediateRender:false}},{t0:.3f});',
+                   f'tl.fromTo("#info{r} .ibar",{{scaleX:0}},{{scaleX:1,duration:0.45,ease:"power3.out",immediateRender:false}},{t0 + 0.1:.3f});',
+                   f'tl.fromTo("#rb{r}",{{textShadow:"0 0 0px rgba(226,35,45,0)"}},{{textShadow:"0 0 40px rgba(226,35,45,.95)",duration:0.3,yoyo:true,repeat:1,immediateRender:false}},{t0 + 0.25:.3f});']
+            if t1 is not None:
+                js.append(f'tl.to("#info{r}",{{opacity:0,y:-40,duration:0.22,ease:"power2.in"}},{t1 - 0.22:.3f});')
+            if num:
+                js.append(f'(()=>{{const el=document.getElementById("rv{r}"),o={{v:0}};tl.fromTo(o,{{v:0}},{{v:{num},duration:0.8,ease:"power2.out",immediateRender:false,onUpdate:()=>{{el.textContent=Math.round(o.v).toLocaleString("en-US");}}}},{t0:.3f});}})();')
+            A.place(fx, A.impact(False), t0, 0.35)
+    for r, row in enumerate([] if cfg.get("info_mode") == "single" else cfg["rows"]):
         s = scenes[row["scene"]]
         t0 = cue(s, row["cue"], s["start"] + 0.4) - 0.05
         val = row["value"]
@@ -307,6 +330,11 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 .rbox { font-weight: 800; font-size: 76px; line-height: 1; color: #fff; white-space: nowrap;
   text-shadow: 0 4px 16px rgba(0,0,0,.8); }
 .rbox .rm { font-size: 42px; margin-right: 8px; color: #fff; }
+.info { position: absolute; left: 40px; top: 1350px; width: 1000px; height: 330px; opacity: 0; text-align: center; }
+.il { font-family: "Montserrat"; font-weight: 800; font-size: 46px; letter-spacing: 10px; color: rgba(255,255,255,.78); padding-left: 10px; }
+.iv { font-weight: 800; line-height: 1.05; color: #fff; white-space: nowrap; margin-top: 6px; text-shadow: 0 6px 20px rgba(0,0,0,.8); }
+.iv .rm { font-size: .45em; margin-right: 12px; vertical-align: .55em; }
+.ibar { width: 360px; height: 10px; margin: 18px auto 0; background: #e2232d; border-radius: 5px; transform-origin: 50% 50%; }
 #caps { position: absolute; left: 0; top: 1722px; width: 1080px; height: 110px; }
 .cap { position: absolute; left: 50%; top: 0; transform: translateX(-50%); white-space: nowrap; opacity: 0;
   background: rgba(255,255,255,.96); border-radius: 18px; padding: 6px 34px 12px; font-weight: 800; font-size: 62px; color: #0b0b0b; }

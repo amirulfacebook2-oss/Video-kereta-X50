@@ -12,33 +12,56 @@
   "focus": {},
   "rows": [
     {
+      "label": "MODEL",
+      "value": "FACELIFT 2026",
+      "scene": 0,
+      "cue": "proton"
+    },
+    {
       "label": "DEPOSIT",
       "value": "RM13,000",
       "count": 13000,
       "scene": 1,
-      "cue": "rm13",
-      "pulse_scenes": [
-        5
-      ]
+      "cue": "rm13"
     },
     {
       "label": "BULANAN",
       "value": "RM1,300",
       "count": 1300,
       "scene": 2,
-      "cue": "rm1",
-      "pulse_scenes": [
-        5
-      ]
+      "cue": "rm1"
     },
     {
       "label": "BAKI LOAN",
       "value": "9 TAHUN",
       "scene": 2,
-      "cue": "loan",
-      "pulse_scenes": [
-        5
-      ]
+      "cue": "loan"
+    },
+    {
+      "label": "AGREEMENT",
+      "value": "DIRECT OWNER",
+      "scene": 3,
+      "cue": "agreement"
+    },
+    {
+      "label": "PROSES",
+      "value": "1 JAM",
+      "scene": 4,
+      "cue": "dalam"
+    },
+    {
+      "label": "DEPOSIT",
+      "value": "RM13,000",
+      "count": 13000,
+      "scene": 5,
+      "cue": "berminat"
+    },
+    {
+      "label": "BULANAN",
+      "value": "RM1,300",
+      "count": 1300,
+      "scene": 5,
+      "cue": "serius"
     }
   ],
   "scenes": [
@@ -124,5 +147,6 @@
         ]
       ]
     }
-  ]
+  ],
+  "info_mode": "single"
 }
