@@ -280,7 +280,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 #corner .c4 { right: 24px; top: 1840px; border-right-width: 4px; border-bottom-width: 4px; }
 #brand { position: absolute; left: 60px; top: 62px; width: 960px; height: 76px; }
 #brand .bn { position: absolute; left: 0; top: 0; font-weight: 800; font-style: italic; font-size: 60px; line-height: 1.2; letter-spacing: 1px;
-  background: linear-gradient(180deg, #ffffff 0%, #d6d6d6 55%, #ff3a3a 56%, #c81e1e 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  color: #fff;
   filter: drop-shadow(0 3px 0 rgba(0,0,0,.5)); }
 #brand .bt { position: absolute; right: 0; top: 18px; font-family: "Montserrat"; font-weight: 800; font-size: 32px; letter-spacing: 1px; color: #fff; }
 #hd { position: absolute; left: 0; top: 160px; width: 1080px; height: 110px; }

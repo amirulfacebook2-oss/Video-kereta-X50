@@ -1,5 +1,5 @@
 {
-  "_unit": "Proton X50 Executive Facelift 2026 Quartz Black - gaya kad spesifikasi (latar grid biru, kad gambar, baris spec, pil kuning). Suara guna semula x50p7. Deposit RM13,000, bulanan RM1,300, loan 9 tahun",
+  "_unit": "Proton X50 Executive Facelift 2026 Quartz Black - gaya kad spesifikasi (latar grid biru, kad gambar, baris spec, pil kuning). Suara guna semula x50p7. Deposit RM13,000, bulanan RM1,300, loan 9 tahun + 3 klip AI kereta berjalan (Kling, dari gambar unit)",
   "src": "x50hitam2",
   "voice_from": "x50p7",
   "meta": "Proton X50 Executive",
@@ -44,16 +44,12 @@
   "scenes": [
     {
       "photos": [
-        "h2_02_depan34.jpg",
-        "h2_01_depan.jpg"
-      ],
-      "photo_cues": [
-        "untuk"
+        "ai_01_depan34_jalan.mp4"
       ]
     },
     {
       "photos": [
-        "h2_03_belakang34.jpg"
+        "ai_02_belakang34_jalan.mp4"
       ],
       "tag": "DEPOSIT"
     },
@@ -117,7 +113,7 @@
     },
     {
       "photos": [
-        "h2_02_depan34.jpg"
+        "ai_03_depan_jalan.mp4"
       ],
       "pill": "PM UNTUK LOKASI",
       "tag": "QUARTZ BLACK",
