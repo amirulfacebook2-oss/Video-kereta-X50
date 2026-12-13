@@ -43,7 +43,7 @@ def main(cfg_path):
     parts = []
     for i, c in enumerate(clips):
         out = tmp / f"p{i:02d}.mp4"
-        vf = (f"setpts=PTS/{speed},fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase,"
+        vf = (f"setpts=PTS/{speed},fps={FPS},scale={round(W*1.06)}:{round(H*1.06)}:force_original_aspect_ratio=increase,"
               f"crop={W}:{H},eq=contrast=1.04:saturation=1.06,"
               f"tpad=stop_mode=clone:stop_duration=1")
         run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src / c), "-an", "-vf", vf,
