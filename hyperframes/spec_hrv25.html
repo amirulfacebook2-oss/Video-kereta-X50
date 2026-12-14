@@ -81,7 +81,32 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 
 #card { height: 860px; } .ph { height: 963px; top: -51px; }
 #credit { top: 1148px; }
-video.ph { object-position: 50% 58%; }</style>
+
+#grid, #vig, #corner { display: none; }
+#root, html, body { background: #0b0c0f; }
+#bgl { background: linear-gradient(180deg, #121318 0%, #0b0c0f 60%); }
+#brand .bn { font-style: normal; font-size: 44px; letter-spacing: 6px; font-weight: 700; filter: none; top: 10px; }
+#brand .bt { font-weight: 600; font-size: 26px; letter-spacing: 3px; color: rgba(255,255,255,.6); top: 22px; }
+#ttl .a, #ttl .b { font-weight: 700; font-size: 50px; color: #fff; }
+#ttl .b { color: rgba(255,255,255,.72); font-weight: 600; letter-spacing: 2px; }
+#ttl .vs { color: rgba(255,255,255,.35); font-size: 44px; }
+#card { border: 2px solid rgba(255,255,255,.18); border-radius: 22px; box-shadow: 0 20px 50px rgba(0,0,0,.6); }
+.ph { left: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important; object-fit: fill; }
+.tagt { background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.3); border-radius: 10px; font-weight: 700; font-size: 26px; letter-spacing: 3px; padding: 4px 16px 6px; }
+.ovp { background: rgba(10,10,12,.72); border: 1px solid rgba(255,255,255,.28); border-radius: 12px; font-weight: 700; font-size: 38px;
+  letter-spacing: 1px; padding: 6px 26px 9px; box-shadow: none; }
+#credit { color: rgba(255,255,255,.4); font-weight: 600; font-size: 24px; letter-spacing: 2px; }
+.pl { font-weight: 600; font-size: 28px; letter-spacing: 5px; color: rgba(255,255,255,.55); }
+.pv { font-weight: 700; font-size: 86px; text-shadow: none; }
+.prc.r .pv { color: #fff; }
+.pv .rm { font-size: 38px; color: rgba(255,255,255,.6); font-weight: 600; }
+#chip { border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.05); border-radius: 12px; font-weight: 600; font-size: 40px; letter-spacing: 2px; }
+.sl { font-weight: 600; font-size: 24px; letter-spacing: 4px; color: rgba(255,255,255,.5); }
+.sv { border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.04); font-weight: 600; font-size: 40px; }
+.capbox .cap { background: rgba(0,0,0,.72); border: none; border-radius: 14px; color: #fff; font-weight: 600; font-size: 50px; padding: 8px 30px 12px; }
+.capbox .cap .hi { color: #fff; font-style: normal; }
+
+</style>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="37.933" data-width="1080" data-height="1920" data-fps="30">
@@ -90,7 +115,7 @@ video.ph { object-position: 50% 58%; }</style>
         <div id="corner" data-layout-ignore><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i></div>
         <div id="brand"><span class="bn">KL AUTO SB</span><span class="bt">HONDA HR-V RS E:HEV</span></div>
         <div id="hd"><div id="ttl"><span class="a">HR-V RS e:HEV</span><span class="vs">·</span><span class="b">SAMBUNG BAYAR</span></div></div>
-        <div id="card"><div id="photos"><video id="ph0" class="ph clip" src="assets/photos/spec_hrv25/v1_depan_jalan.mp4" muted playsinline data-start="0.000" data-duration="5.292" data-track-index="10" data-layout-allow-overflow style="z-index:1"></video><img id="ph1" class="ph clip" src="assets/photos/spec_hrv25/hb_02_depan34.jpg" alt="" data-start="4.792" data-duration="3.271" data-track-index="11" data-layout-allow-overflow style="z-index:2"><video id="ph2" class="ph clip" src="assets/photos/spec_hrv25/v2_depan_dekat.mp4" muted playsinline data-start="7.563" data-duration="2.866" data-track-index="10" data-layout-allow-overflow style="z-index:3"></video><img id="ph3" class="ph clip" src="assets/photos/spec_hrv25/hb_03_belakang34.jpg" alt="" data-start="9.929" data-duration="4.804" data-track-index="11" data-layout-allow-overflow style="z-index:4"><img id="ph4" class="ph clip" src="assets/photos/spec_hrv25/hb_08_meter.jpg" alt="" data-start="14.233" data-duration="3.526" data-track-index="10" data-layout-allow-overflow style="z-index:5"><img id="ph5" class="ph clip" src="assets/photos/spec_hrv25/hb_06_kerusi_depan.jpg" alt="" data-start="17.259" data-duration="4.163" data-track-index="11" data-layout-allow-overflow style="z-index:6"><img id="ph6" class="ph clip" src="assets/photos/spec_hrv25/hb_04_belakang.jpg" alt="" data-start="20.922" data-duration="4.249" data-track-index="10" data-layout-allow-overflow style="z-index:7"><img id="ph7" class="ph clip" src="assets/photos/spec_hrv25/hb_07_dashboard.jpg" alt="" data-start="24.671" data-duration="6.120" data-track-index="11" data-layout-allow-overflow style="z-index:8"><img id="ph8" class="ph clip" src="assets/photos/spec_hrv25/hb_05_kerusi_belakang.jpg" alt="" data-start="30.291" data-duration="1.735" data-track-index="10" data-layout-allow-overflow style="z-index:9"><video id="ph9" class="ph clip" src="assets/photos/spec_hrv25/v3_belakang_jalan.mp4" muted playsinline data-start="31.526" data-duration="6.407" data-track-index="11" data-layout-allow-overflow style="z-index:10"></video></div><div class="tag"><span id="tg0" class="tagt">HONDA HR-V 2025</span><span id="tg1" class="tagt">DEPOSIT</span><span id="tg2" class="tagt">LOW MILEAGE</span><span id="tg3" class="tagt">DIRECT OWNER</span><span id="tg4" class="tagt">PROSES</span><span id="tg5" class="tagt">HONDA HR-V 2025</span></div><div id="ov3_0" class="ovp" style="top:330px">BUKAN SUBMIT LOAN BARU</div><div id="ov3_1" class="ovp" style="top:438px">AGREEMENT DIRECT OWNER</div><div id="ov4_0" class="ovp" style="top:222px">PROSES 1 JAM</div><div id="ov4_1" class="ovp" style="top:330px">1 · SIGN AGREEMENT</div><div id="ov4_2" class="ovp" style="top:438px">2 · BAYAR DEPOSIT</div><div id="ov4_3" class="ovp" style="top:546px">3 · BAWA BALIK KERETA</div><div id="ov5_0" class="ovp" style="top:330px">PM UNTUK LOKASI</div><div id="ov5_1" class="ovp" style="top:438px">SERIUS &amp; ADA DEPOSIT SAHAJA</div></div>
+        <div id="card"><div id="photos"><video id="ph0" class="ph clip" src="assets/photos/spec_hrv25/v1_depan_jalan.mp4" muted playsinline data-start="0.000" data-duration="5.292" data-track-index="10" data-layout-allow-overflow style="z-index:1"></video><img id="ph1" class="ph clip" src="assets/photos/spec_hrv25/hb_02_depan34.jpg" alt="" data-start="4.792" data-duration="3.271" data-track-index="11" data-layout-allow-overflow style="z-index:2"><video id="ph2" class="ph clip" src="assets/photos/spec_hrv25/v2_depan_dekat.mp4" muted playsinline data-start="7.563" data-duration="2.866" data-track-index="10" data-layout-allow-overflow style="z-index:3"></video><img id="ph3" class="ph clip" src="assets/photos/spec_hrv25/hb_03_belakang34.jpg" alt="" data-start="9.929" data-duration="4.804" data-track-index="11" data-layout-allow-overflow style="z-index:4"><img id="ph4" class="ph clip" src="assets/photos/spec_hrv25/hb_08_meter.jpg" alt="" data-start="14.233" data-duration="3.526" data-track-index="10" data-layout-allow-overflow style="z-index:5"><img id="ph5" class="ph clip" src="assets/photos/spec_hrv25/hb_06_kerusi_depan.jpg" alt="" data-start="17.259" data-duration="4.163" data-track-index="11" data-layout-allow-overflow style="z-index:6"><img id="ph6" class="ph clip" src="assets/photos/spec_hrv25/hb_04_belakang.jpg" alt="" data-start="20.922" data-duration="4.249" data-track-index="10" data-layout-allow-overflow style="z-index:7"><img id="ph7" class="ph clip" src="assets/photos/spec_hrv25/hb_07_dashboard.jpg" alt="" data-start="24.671" data-duration="6.120" data-track-index="11" data-layout-allow-overflow style="z-index:8"><img id="ph8" class="ph clip" src="assets/photos/spec_hrv25/hb_05_kerusi_belakang.jpg" alt="" data-start="30.291" data-duration="1.735" data-track-index="10" data-layout-allow-overflow style="z-index:9"><video id="ph9" class="ph clip" src="assets/photos/spec_hrv25/v3_belakang_jalan.mp4" muted playsinline data-start="31.526" data-duration="6.407" data-track-index="11" data-layout-allow-overflow style="z-index:10"></video></div><div class="tag"><span id="tg0" class="tagt">HONDA HR-V 2025</span><span id="tg1" class="tagt">DEPOSIT</span><span id="tg2" class="tagt">LOW MILEAGE</span><span id="tg3" class="tagt">DIRECT OWNER</span><span id="tg4" class="tagt">PROSES</span><span id="tg5" class="tagt">HONDA HR-V 2025</span></div><div id="ov3_0" class="ovp" style="top:670px">BUKAN SUBMIT LOAN BARU</div><div id="ov3_1" class="ovp" style="top:748px">AGREEMENT DIRECT OWNER</div><div id="ov4_0" class="ovp" style="top:514px">PROSES 1 JAM</div><div id="ov4_1" class="ovp" style="top:592px">1 · SIGN AGREEMENT</div><div id="ov4_2" class="ovp" style="top:670px">2 · BAYAR DEPOSIT</div><div id="ov4_3" class="ovp" style="top:748px">3 · BAWA BALIK KERETA</div><div id="ov5_0" class="ovp" style="top:670px">PM UNTUK LOKASI</div><div id="ov5_1" class="ovp" style="top:748px">SERIUS &amp; ADA DEPOSIT SAHAJA</div></div>
         <div id="credit">UNIT SEBENAR</div>
         <div id="pr0" class="prc " style="top:1184px;left:40px"><div class="pl">DEPOSIT</div><div class="pv"><span class="rm">RM</span><span id="pv0">17,000</span></div></div><div id="pr1" class="prc r" style="top:1184px;left:540px"><div class="pl">BULANAN</div><div class="pv"><span class="rm">RM</span><span id="pv1">1,600</span></div></div><div id="chip" style="top:1334px">BAKI LOAN 7 TAHUN 5 BULAN</div><div id="sp0" class="spi" style="top:1432px;left:40px;width:480px"><div class="sl">MILEAGE</div><div class="sv">40K KM</div></div><div id="sp1" class="spi" style="top:1432px;left:560px;width:480px"><div class="sl">DUE DATE</div><div class="sv">11HB</div></div><div id="sp2" class="spi" style="top:1560px;left:40px;width:1000px"><div class="sl">INSURANS &amp; ROADTAX</div><div class="sv">MEI 2027</div></div>
         <div id="caps" class="capbox" style="top:1716px"><div id="cp0_0" class="cap"><span class="">Ini</span> <span class="">dia</span> <span class="hi">Honda</span> <span class="hi">HR-V</span></div><div id="cp0_1" class="cap"><span class="hi">1.5</span> <span class="hi">RS</span> <span class="hi">Hybrid</span> <span class="hi">2025,</span></div><div id="cp0_2" class="cap"><span class="">untuk</span> <span class="">dijual</span> <span class="">secara</span></div><div id="cp0_3" class="cap"><span class="hi">sambung</span> <span class="hi">bayar.</span></div><div id="cp1_0" class="cap"><span class="hi">Deposit?</span></div><div id="cp1_1" class="cap"><span class="hi">RM17,000.</span></div><div id="cp2_0" class="cap"><span class="hi">Bulanan</span> <span class="">pula,</span></div><div id="cp2_1" class="cap"><span class="hi">RM1,600.</span></div><div id="cp2_2" class="cap"><span class="">Baki</span> <span class="hi">7</span> <span class="hi">tahun</span> <span class="hi">5</span></div><div id="cp2_3" class="cap"><span class="hi">bulan.</span></div><div id="cp2_4" class="cap"><span class="hi">Mileage</span> <span class="hi">rendah,</span></div><div id="cp2_5" class="cap"><span class="">baru</span> <span class="hi">40,000</span> <span class="hi">kilometer.</span></div><div id="cp2_6" class="cap"><span class="hi">Insurans</span> <span class="">dan</span> <span class="hi">roadtax</span></div><div id="cp2_7" class="cap"><span class="">sampai</span> <span class="hi">Mei</span> <span class="hi">2027.</span></div><div id="cp3_0" class="cap"><span class="hi">Bukan</span> <span class="">submit</span> <span class="hi">loan</span></div><div id="cp3_1" class="cap"><span class="hi">baru.</span></div><div id="cp3_2" class="cap"><span class="hi">Agreement</span> <span class="hi">terus</span> <span class="">dengan</span></div><div id="cp3_3" class="cap"><span class="hi">owner.</span></div><div id="cp4_0" class="cap"><span class="">Prosesnya</span> <span class="hi">mudah.</span></div><div id="cp4_1" class="cap"><span class="">Dalam</span> <span class="">masa</span> <span class="hi">satu</span> <span class="hi">jam,</span></div><div id="cp4_2" class="cap"><span class="hi">tandatangan</span></div><div id="cp4_3" class="cap"><span class="">perjanjian,</span></div><div id="cp4_4" class="cap"><span class="hi">bayar</span> <span class="">deposit,</span></div><div id="cp4_5" class="cap"><span class="">dan</span> <span class="">terus</span> <span class="">boleh</span> <span class="hi">bawa</span></div><div id="cp4_6" class="cap"><span class="">balik</span> <span class="">kereta!</span></div><div id="cp5_0" class="cap"><span class="hi">Berminat</span> <span class="">dengan</span> <span class="">kereta</span></div><div id="cp5_1" class="cap"><span class="">ni?</span></div><div id="cp5_2" class="cap"><span class="">Yang</span> <span class="hi">serius</span> <span class="">dan</span> <span class="">dah</span></div><div id="cp5_3" class="cap"><span class="">ada</span> <span class="hi">deposit,</span></div><div id="cp5_4" class="cap"><span class="">baru</span> <span class="hi">PM</span> <span class="">ya.</span></div></div>
@@ -100,34 +125,25 @@ video.ph { object-position: 50% 58%; }</style>
     <script>
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo("#ph0",{scale:1.0},{scale:1.08,duration:5.292,ease:"none"},0.000);
-      tl.fromTo("#ph1",{scale:1.08},{scale:1.0,duration:3.271,ease:"none"},4.792);
-      tl.fromTo("#ph1",{opacity:0,x:60},{opacity:1,x:0,duration:0.45,ease:"power3.out",immediateRender:false},4.792);
-      tl.fromTo("#card",{scale:1},{scale:1.02,duration:0.15,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false},4.792);
-      tl.fromTo("#ph2",{scale:1.0},{scale:1.08,duration:2.866,ease:"none"},7.563);
-      tl.fromTo("#ph2",{opacity:0,x:60},{opacity:1,x:0,duration:0.45,ease:"power3.out",immediateRender:false},7.563);
-      tl.fromTo("#card",{scale:1},{scale:1.02,duration:0.15,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false},7.563);
-      tl.fromTo("#ph3",{scale:1.08},{scale:1.0,duration:4.804,ease:"none"},9.929);
-      tl.fromTo("#ph3",{opacity:0,x:60},{opacity:1,x:0,duration:0.45,ease:"power3.out",immediateRender:false},9.929);
-      tl.fromTo("#card",{scale:1},{scale:1.02,duration:0.15,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false},9.929);
-      tl.fromTo("#ph4",{scale:1.0},{scale:1.08,duration:3.526,ease:"none"},14.233);
-      tl.fromTo("#ph4",{opacity:0,x:60},{opacity:1,x:0,duration:0.45,ease:"power3.out",immediateRender:false},14.233);
-      tl.fromTo("#card",{scale:1},{scale:1.02,duration:0.15,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false},14.233);
-      tl.fromTo("#ph5",{scale:1.08},{scale:1.0,duration:4.163,ease:"none"},17.259);
-      tl.fromTo("#ph5",{opacity:0,x:60},{opacity:1,x:0,duration:0.45,ease:"power3.out",immediateRender:false},17.259);
-      tl.fromTo("#card",{scale:1},{scale:1.02,duration:0.15,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false},17.259);
-      tl.fromTo("#ph6",{scale:1.0},{scale:1.08,duration:4.249,ease:"none"},20.922);
-      tl.fromTo("#ph6",{opacity:0,x:60},{opacity:1,x:0,duration:0.45,ease:"power3.out",immediateRender:false},20.922);
-      tl.fromTo("#card",{scale:1},{scale:1.02,duration:0.15,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false},20.922);
-      tl.fromTo("#ph7",{scale:1.08},{scale:1.0,duration:6.120,ease:"none"},24.671);
-      tl.fromTo("#ph7",{opacity:0,x:60},{opacity:1,x:0,duration:0.45,ease:"power3.out",immediateRender:false},24.671);
-      tl.fromTo("#card",{scale:1},{scale:1.02,duration:0.15,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false},24.671);
-      tl.fromTo("#ph8",{scale:1.0},{scale:1.08,duration:1.735,ease:"none"},30.291);
-      tl.fromTo("#ph8",{opacity:0,x:60},{opacity:1,x:0,duration:0.45,ease:"power3.out",immediateRender:false},30.291);
-      tl.fromTo("#card",{scale:1},{scale:1.02,duration:0.15,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false},30.291);
-      tl.fromTo("#ph9",{scale:1.08},{scale:1.0,duration:6.407,ease:"none"},31.526);
-      tl.fromTo("#ph9",{opacity:0,x:60},{opacity:1,x:0,duration:0.45,ease:"power3.out",immediateRender:false},31.526);
-      tl.fromTo("#card",{scale:1},{scale:1.02,duration:0.15,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false},31.526);
+      tl.fromTo("#ph0",{scale:1.0},{scale:1.0,duration:5.292,ease:"none"},0.000);
+      tl.fromTo("#ph1",{scale:1.0},{scale:1.0,duration:3.271,ease:"none"},4.792);
+      tl.fromTo("#ph1",{opacity:0},{opacity:1,duration:0.4,ease:"power1.out",immediateRender:false},4.792);
+      tl.fromTo("#ph2",{scale:1.0},{scale:1.0,duration:2.866,ease:"none"},7.563);
+      tl.fromTo("#ph2",{opacity:0},{opacity:1,duration:0.4,ease:"power1.out",immediateRender:false},7.563);
+      tl.fromTo("#ph3",{scale:1.0},{scale:1.0,duration:4.804,ease:"none"},9.929);
+      tl.fromTo("#ph3",{opacity:0},{opacity:1,duration:0.4,ease:"power1.out",immediateRender:false},9.929);
+      tl.fromTo("#ph4",{scale:1.0},{scale:1.0,duration:3.526,ease:"none"},14.233);
+      tl.fromTo("#ph4",{opacity:0},{opacity:1,duration:0.4,ease:"power1.out",immediateRender:false},14.233);
+      tl.fromTo("#ph5",{scale:1.0},{scale:1.0,duration:4.163,ease:"none"},17.259);
+      tl.fromTo("#ph5",{opacity:0},{opacity:1,duration:0.4,ease:"power1.out",immediateRender:false},17.259);
+      tl.fromTo("#ph6",{scale:1.0},{scale:1.0,duration:4.249,ease:"none"},20.922);
+      tl.fromTo("#ph6",{opacity:0},{opacity:1,duration:0.4,ease:"power1.out",immediateRender:false},20.922);
+      tl.fromTo("#ph7",{scale:1.0},{scale:1.0,duration:6.120,ease:"none"},24.671);
+      tl.fromTo("#ph7",{opacity:0},{opacity:1,duration:0.4,ease:"power1.out",immediateRender:false},24.671);
+      tl.fromTo("#ph8",{scale:1.0},{scale:1.0,duration:1.735,ease:"none"},30.291);
+      tl.fromTo("#ph8",{opacity:0},{opacity:1,duration:0.4,ease:"power1.out",immediateRender:false},30.291);
+      tl.fromTo("#ph9",{scale:1.0},{scale:1.0,duration:6.407,ease:"none"},31.526);
+      tl.fromTo("#ph9",{opacity:0},{opacity:1,duration:0.4,ease:"power1.out",immediateRender:false},31.526);
       tl.set("#tg0",{opacity:1},0);
       tl.set("#tg0",{opacity:0},7.563);
       tl.fromTo("#tg1",{opacity:0},{opacity:1,duration:0.2,immediateRender:false},7.563);
@@ -151,11 +167,8 @@ video.ph { object-position: 50% 58%; }</style>
       tl.fromTo("#pr1 .pv",{scale:1},{scale:1.12,duration:0.18,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false},11.737);
       tl.fromTo("#chip",{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.35,ease:"back.out(2)",immediateRender:false},12.256);
       tl.fromTo("#sp0",{opacity:0,x:-40},{opacity:1,x:0,duration:0.35,ease:"power3.out",immediateRender:false},14.333);
-      tl.fromTo("#sp0 .sv",{borderColor:"#e2232d",boxShadow:"0 0 30px rgba(226,35,45,.9)"},{borderColor:"rgba(255,255,255,.85)",boxShadow:"0 0 0px rgba(226,35,45,0)",duration:0.9,immediateRender:false},14.533);
       tl.fromTo("#sp1",{opacity:0,x:40},{opacity:1,x:0,duration:0.35,ease:"power3.out",immediateRender:false},14.933);
-      tl.fromTo("#sp1 .sv",{borderColor:"#e2232d",boxShadow:"0 0 30px rgba(226,35,45,.9)"},{borderColor:"rgba(255,255,255,.85)",boxShadow:"0 0 0px rgba(226,35,45,0)",duration:0.9,immediateRender:false},15.133);
       tl.fromTo("#sp2",{opacity:0,x:-40},{opacity:1,x:0,duration:0.35,ease:"power3.out",immediateRender:false},17.359);
-      tl.fromTo("#sp2 .sv",{borderColor:"#e2232d",boxShadow:"0 0 30px rgba(226,35,45,.9)"},{borderColor:"rgba(255,255,255,.85)",boxShadow:"0 0 0px rgba(226,35,45,0)",duration:0.9,immediateRender:false},17.559);
       tl.fromTo("#ov3_0",{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.35,ease:"back.out(2.2)",immediateRender:false},21.192);
       tl.to("#ov3_0",{opacity:0,duration:0.2},24.821);
       tl.fromTo("#ov3_1",{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.35,ease:"back.out(2.2)",immediateRender:false},22.443);
@@ -232,7 +245,6 @@ video.ph { object-position: 50% 58%; }</style>
       tl.set("#cp5_3",{opacity:0},35.439);
       tl.fromTo("#cp5_4",{opacity:0,y:14},{opacity:1,y:0,duration:0.14,ease:"power2.out",immediateRender:false},35.439);
       tl.set("#cp5_4",{opacity:0},36.939);
-      tl.fromTo("#card",{scale:1},{scale:1.03,duration:0.3,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false},36.246);
       window.__timelines["main"] = tl;
       tl.seek(0);
     </script>

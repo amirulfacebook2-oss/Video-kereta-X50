@@ -38,6 +38,25 @@ def prep_photos(cfg, name):
     out = HF / "assets" / "photos" / name
     out.mkdir(parents=True, exist_ok=True)
     pw, ph = int(CARD_W * 1.12), int(CARD_H * 1.12)
+    if cfg.get("fit") == "contain":
+        # whole car visible, no crop: media fitted inside the card, empty sides filled with a dark blurred copy
+        from PIL import ImageEnhance, ImageFilter
+        for p in {p for s in cfg["scenes"] for p in s["photos"]}:
+            src = ROOT / "photos" / cfg["src"] / p
+            if p.endswith(".mp4"):
+                fc = (f"[0:v]crop=iw:min(ih\\,iw*4/3):0:(ih-min(ih\\,iw*4/3))*0.55,split[a][b];[a]scale={CARD_W}:{CARD_H}:force_original_aspect_ratio=increase,crop={CARD_W}:{CARD_H},"
+                      f"boxblur=30:3,eq=brightness=-0.28:saturation=0.7[bg];[b]scale={CARD_W}:{CARD_H}:force_original_aspect_ratio=decrease[fg];"
+                      f"[bg][fg]overlay=(W-w)/2:(H-h)/2,format=yuv420p")
+                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-an", "-filter_complex", fc,
+                                "-c:v", "libx264", "-crf", "17", str(out / p)], check=True)
+                continue
+            im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
+            bg = ImageOps.fit(im, (CARD_W, CARD_H), Image.LANCZOS).filter(ImageFilter.GaussianBlur(40))
+            bg = ImageEnhance.Brightness(ImageEnhance.Color(bg).enhance(0.7)).enhance(0.55)
+            fg = ImageOps.contain(im, (CARD_W, CARD_H), Image.LANCZOS)
+            bg.paste(fg, ((CARD_W - fg.width) // 2, (CARD_H - fg.height) // 2))
+            bg.save(out / p, quality=90)
+        return
     for p in {p for s in cfg["scenes"] for p in s["photos"]}:
         if p.endswith(".mp4"):
             import shutil
@@ -122,11 +141,14 @@ def build(name):
         imgs.append(f'<{tagn} id="ph{k}" class="ph clip" src="assets/photos/{name}/{p}"{extra} data-start="{t0:.3f}" '
                     f'data-duration="{t1 - t0:.3f}" data-track-index="{10 + k % 2}" data-layout-allow-overflow style="z-index:{k + 1}">'
                     + ('</video>' if tagn == "video" else ''))
-        z0, z1 = (1.0, 1.08) if k % 2 == 0 else (1.08, 1.0)
+        z0, z1 = ((1.0, 1.0) if cfg.get("fit") == "contain" else (1.0, 1.08) if k % 2 == 0 else (1.08, 1.0))
         js.append(f'tl.fromTo("#ph{k}",{{scale:{z0}}},{{scale:{z1},duration:{t1 - t0:.3f},ease:"none"}},{t0:.3f});')
         if k:
-            js.append(f'tl.fromTo("#ph{k}",{{opacity:0,x:60}},{{opacity:1,x:0,duration:0.45,ease:"power3.out",immediateRender:false}},{t0:.3f});')
-            js.append(f'tl.fromTo("#card",{{scale:1}},{{scale:1.02,duration:0.15,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false}},{t0:.3f});')
+            if cfg.get("theme") == "minimal":
+                js.append(f'tl.fromTo("#ph{k}",{{opacity:0}},{{opacity:1,duration:0.4,ease:"power1.out",immediateRender:false}},{t0:.3f});')
+            else:
+                js.append(f'tl.fromTo("#ph{k}",{{opacity:0,x:60}},{{opacity:1,x:0,duration:0.45,ease:"power3.out",immediateRender:false}},{t0:.3f});')
+                js.append(f'tl.fromTo("#card",{{scale:1}},{{scale:1.02,duration:0.15,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false}},{t0:.3f});')
             A.place(fx, A.whoosh(0.4, True), t0 - 0.15, 0.22)
 
     # card tag text per scene
@@ -212,7 +234,7 @@ def build(name):
             rows.append(f'<div id="sp{r}" class="spi" style="top:{top}px;left:{left}px;width:{wdt}px">'
                         f'<div class="sl">{esc(it["label"])}</div><div class="sv">{esc(it["value"])}</div></div>')
             js.append(f'tl.fromTo("#sp{r}",{{opacity:0,x:{-40 if col == 0 else 40}}},{{opacity:1,x:0,duration:0.35,ease:"power3.out",immediateRender:false}},{t0:.3f});')
-            js.append(f'tl.fromTo("#sp{r} .sv",{{borderColor:"#e2232d",boxShadow:"0 0 30px rgba(226,35,45,.9)"}},{{borderColor:"rgba(255,255,255,.85)",boxShadow:"0 0 0px rgba(226,35,45,0)",duration:0.9,immediateRender:false}},{t0 + 0.2:.3f});')
+            if cfg.get("theme") != "minimal": js.append(f'tl.fromTo("#sp{r} .sv",{{borderColor:"#e2232d",boxShadow:"0 0 30px rgba(226,35,45,.9)"}},{{borderColor:"rgba(255,255,255,.85)",boxShadow:"0 0 0px rgba(226,35,45,0)",duration:0.9,immediateRender:false}},{t0 + 0.2:.3f});')
             A.place(fx, A.hat(True), t0, 0.15)
     for r, row in enumerate([] if cfg.get("info_mode") in ("single", "ref") else cfg["rows"]):
         s = scenes[row["scene"]]
@@ -240,7 +262,7 @@ def build(name):
         for k, (txt, w) in enumerate(ov):
             oid = f"ov{s['i']}_{k}"
             t0 = cue(s, w, s["start"] + 0.5 + k)
-            top = CARD_H // 2 - 46 - (len(ov) - 1) * 54 + k * 108
+            top = (CARD_H - 34 - (len(ov) - k) * 78) if cfg.get("theme") == "minimal" else (CARD_H // 2 - 46 - (len(ov) - 1) * 54 + k * 108)
             tagsov.append(f'<div id="{oid}" class="ovp" style="top:{top}px">{esc(txt)}</div>')
             js.append(f'tl.fromTo("#{oid}",{{opacity:0,scale:0.6}},{{opacity:1,scale:1,duration:0.35,ease:"back.out(2.2)",immediateRender:false}},{t0:.3f});')
             js.append(f'tl.to("#{oid}",{{opacity:0,duration:0.2}},{s["end"] - 0.1:.3f});')
@@ -262,7 +284,8 @@ def build(name):
     # ---------------------------------------------------------------- end
     last = scenes[-1]
     tend = last["words"][-1]["t1"] + 0.2
-    js.append(f'tl.fromTo("#card",{{scale:1}},{{scale:1.03,duration:0.3,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false}},{tend:.3f});')
+    if cfg.get("theme") != "minimal":
+        js.append(f'tl.fromTo("#card",{{scale:1}},{{scale:1.03,duration:0.3,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false}},{tend:.3f});')
 
     # ---------------------------------------------------------------- mix
     mix = mus * 0.30 + np.stack([fx, fx]) * 0.4 + np.stack([vo, vo]) * 0.62
@@ -288,6 +311,7 @@ def build(name):
     <style>{CSS}
 #card {{ height: {CARD_H}px; }} .ph {{ height: {int(CARD_H * 1.12)}px; top: {-int(CARD_H * 0.06)}px; }}
 #credit {{ top: {280 + CARD_H + 8}px; }}
+{MINIMAL if cfg.get("theme") == "minimal" else ""}
 {cfg.get("css", "")}</style>
   </head>
   <body>
@@ -391,6 +415,32 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 .cap { position: absolute; left: 50%; top: 0; transform: translateX(-50%); white-space: nowrap; opacity: 0;
   background: rgba(255,255,255,.96); border-radius: 18px; padding: 6px 34px 12px; font-weight: 800; font-size: 62px; color: #0b0b0b; }
 .cap .hi { color: #e2232d; font-style: italic; }
+"""
+
+MINIMAL = """
+#grid, #vig, #corner { display: none; }
+#root, html, body { background: #0b0c0f; }
+#bgl { background: linear-gradient(180deg, #121318 0%, #0b0c0f 60%); }
+#brand .bn { font-style: normal; font-size: 44px; letter-spacing: 6px; font-weight: 700; filter: none; top: 10px; }
+#brand .bt { font-weight: 600; font-size: 26px; letter-spacing: 3px; color: rgba(255,255,255,.6); top: 22px; }
+#ttl .a, #ttl .b { font-weight: 700; font-size: 50px; color: #fff; }
+#ttl .b { color: rgba(255,255,255,.72); font-weight: 600; letter-spacing: 2px; }
+#ttl .vs { color: rgba(255,255,255,.35); font-size: 44px; }
+#card { border: 2px solid rgba(255,255,255,.18); border-radius: 22px; box-shadow: 0 20px 50px rgba(0,0,0,.6); }
+.ph { left: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important; object-fit: fill; }
+.tagt { background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.3); border-radius: 10px; font-weight: 700; font-size: 26px; letter-spacing: 3px; padding: 4px 16px 6px; }
+.ovp { background: rgba(10,10,12,.72); border: 1px solid rgba(255,255,255,.28); border-radius: 12px; font-weight: 700; font-size: 38px;
+  letter-spacing: 1px; padding: 6px 26px 9px; box-shadow: none; }
+#credit { color: rgba(255,255,255,.4); font-weight: 600; font-size: 24px; letter-spacing: 2px; }
+.pl { font-weight: 600; font-size: 28px; letter-spacing: 5px; color: rgba(255,255,255,.55); }
+.pv { font-weight: 700; font-size: 86px; text-shadow: none; }
+.prc.r .pv { color: #fff; }
+.pv .rm { font-size: 38px; color: rgba(255,255,255,.6); font-weight: 600; }
+#chip { border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.05); border-radius: 12px; font-weight: 600; font-size: 40px; letter-spacing: 2px; }
+.sl { font-weight: 600; font-size: 24px; letter-spacing: 4px; color: rgba(255,255,255,.5); }
+.sv { border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.04); font-weight: 600; font-size: 40px; }
+.capbox .cap { background: rgba(0,0,0,.72); border: none; border-radius: 14px; color: #fff; font-weight: 600; font-size: 50px; padding: 8px 30px 12px; }
+.capbox .cap .hi { color: #fff; font-style: normal; }
 """
 
 if __name__ == "__main__":
