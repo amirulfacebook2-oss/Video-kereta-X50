@@ -1,0 +1,37 @@
+{
+  "_unit": "Honda HR-V 1.5 RS e:HEV 2025 merah - gaya kad spec (ikut contoh TikTok City RS vs S70 RS). Deposit RM17,000, bulanan RM1,600, baki 7 thn 5 bln, due 11hb, mileage 40K, insurans & roadtax Mei 2027. Suara guna semula hrv25 (Ashraf).",
+  "src": "hrv25b",
+  "voice_from": "hrv25",
+  "meta": "Honda HR-V RS e:HEV",
+  "title": ["HR-V RS e:HEV", "SAMBUNG BAYAR"],
+  "tag": "HONDA HR-V 2025",
+  "credit": "UNIT SEBENAR",
+  "card_h": 860,
+  "info_mode": "ref",
+  "cap_style": "box",
+  "caps_top": 1716,
+  "css": "video.ph { object-position: 50% 58%; }",
+  "focus": {},
+  "prices": [
+    {"label": "DEPOSIT", "count": 17000, "scene": 1, "cue": "rm17"},
+    {"label": "BULANAN", "count": 1600, "scene": 2, "cue": "rm1"}
+  ],
+  "chip": {"text": "BAKI LOAN 7 TAHUN 5 BULAN", "scene": 2, "cue": "baki"},
+  "specs": [
+    {"label": "MILEAGE", "value": "40K KM", "scene": 2, "cue": "mileage"},
+    {"label": "DUE DATE", "value": "11HB", "scene": 2, "cue": "mileage", "delay": 0.6},
+    {"label": "INSURANS & ROADTAX", "value": "MEI 2027", "scene": 2, "cue": "insurans"}
+  ],
+  "rows": [],
+  "scenes": [
+    {"photos": ["v1_depan_jalan.mp4", "hb_02_depan34.jpg"], "photo_cues": ["untuk"]},
+    {"photos": ["v2_depan_dekat.mp4"], "tag": "DEPOSIT"},
+    {"photos": ["hb_03_belakang34.jpg", "hb_08_meter.jpg", "hb_06_kerusi_depan.jpg"], "photo_cues": ["mileage", "insurans"], "tag": "LOW MILEAGE"},
+    {"photos": ["hb_04_belakang.jpg"], "pill": "BUKAN SUBMIT LOAN BARU", "tag": "DIRECT OWNER",
+     "over": [["AGREEMENT DIRECT OWNER", "agreement"]]},
+    {"photos": ["hb_07_dashboard.jpg", "hb_05_kerusi_belakang.jpg"], "photo_cues": ["bawa"], "pill": "PROSES 1 JAM", "tag": "PROSES",
+     "over": [["1 · SIGN AGREEMENT", "tandatangan"], ["2 · BAYAR DEPOSIT", "bayar"], ["3 · BAWA BALIK KERETA", "bawa"]]},
+    {"photos": ["v3_belakang_jalan.mp4"], "pill": "PM UNTUK LOKASI", "tag": "HONDA HR-V 2025",
+     "over": [["SERIUS & ADA DEPOSIT SAHAJA", "serius"]]}
+  ]
+}
