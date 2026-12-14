@@ -90,9 +90,13 @@ def chunks(words, max_n=4, max_chars=22):
 
 
 def build(name):
-    global CARD_H
+    global CARD_H, CARD_W, H_
     cfg = json.loads((HF / "videos" / f"{name}.json").read_text())
     CARD_H = cfg.get("card_h", 960)
+    CARD_W = cfg.get("card_w", 1000)
+    H_ = cfg.get("height", 1920)
+    feed = cfg.get("layout") == "feed"
+    CT = cfg.get("card_top", 280)
     vdir = HF / "assets" / "audio" / cfg["voice_from"]
     tim = json.loads((vdir / "vo_timings.json").read_text())
     prep_photos(cfg, name)
@@ -167,7 +171,7 @@ def build(name):
         if s.get("pill") and cfg.get("pill_in_header", False):
             heads.append((s["start"], f'<div id="hp{s["i"]}" class="hpill">{esc(s["pill"])}</div>', f'#hp{s["i"]}'))
     js += ['tl.fromTo("#card",{y:60,opacity:0},{y:0,opacity:1,duration:0.6,ease:"power3.out"},0.05);',
-           'tl.fromTo("#brand",{x:-40,opacity:0},{x:0,opacity:1,duration:0.5,ease:"power3.out"},0.1);',
+           ('tl.fromTo("#hd",{y:-20,opacity:0},{y:0,opacity:1,duration:0.5,ease:"power3.out"},0.1);' if feed else 'tl.fromTo("#brand",{x:-40,opacity:0},{x:0,opacity:1,duration:0.5,ease:"power3.out"},0.1);'),
            'tl.fromTo("#corner",{opacity:0},{opacity:1,duration:0.6},0);',
            'tl.fromTo("#grid",{backgroundPosition:"0px 0px"},{backgroundPosition:"0px 120px",duration:%.3f,ease:"none"},0);' % total]
     prev = "#ttl"
@@ -204,15 +208,27 @@ def build(name):
             A.place(fx, A.impact(False), t0, 0.35)
     if cfg.get("info_mode") == "ref":
         # like the reference: two price columns, a highlight chip, then small labelled spec pills that build up
-        y0 = 280 + CARD_H + 44
+        y0 = CT + CARD_H + 44
+        CX, CW = CARD_W + 40 + 34, 1040 - (CARD_W + 40 + 34)   # feed: info column right of the card
+        fy = CT + 6   # feed: running top of the info column
         def at(item):
             s = scenes[item["scene"]]
             return cue(s, item["cue"], s["start"] + 0.4) - 0.05 + item.get("delay", 0)
         for r, pr in enumerate(cfg["prices"]):
             t0 = at(pr)
             num = pr["count"]
-            rows.append(f'<div id="pr{r}" class="prc {"r" if r else ""}" style="top:{y0}px;left:{40 + r * 500}px">'
+            pos = f"top:{fy}px;left:{CX}px;width:{CW}px" if feed else f"top:{y0}px;left:{40 + r * 500}px"
+            if feed:
+                fy += 128
+            rows.append(f'<div id="pr{r}" class="prc {"r" if r else ""}" style="{pos}">'
                         f'<div class="pl">{esc(pr["label"])}</div><div class="pv"><span class="rm">RM</span><span id="pv{r}">{num:,}</span></div></div>')
+            if cfg.get("prices_static"):
+                # always on screen; only a short highlight when the voice says it
+                js += [f'tl.fromTo("#pr{r}",{{opacity:0}},{{opacity:1,duration:0.5,ease:"power1.out"}},{0.2 + r * 0.1:.3f});',
+                       f'tl.fromTo("#pr{r} .pv",{{scale:1}},{{scale:1.12,duration:0.22,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false}},{t0:.3f});',
+                       f'tl.fromTo("#pr{r} .pl",{{color:"rgba(255,255,255,0.55)"}},{{color:"rgba(255,255,255,1)",duration:0.22,yoyo:true,repeat:3,immediateRender:false}},{t0:.3f});']
+                A.place(fx, A.impact(False), t0, 0.3)
+                continue
             js += [f'tl.fromTo("#pr{r}",{{opacity:0,y:30}},{{opacity:1,y:0,duration:0.35,ease:"power3.out",immediateRender:false}},{t0:.3f});',
                    f'(()=>{{const el=document.getElementById("pv{r}"),o={{v:0}};tl.fromTo(o,{{v:0}},{{v:{num},duration:0.8,ease:"power2.out",immediateRender:false,onUpdate:()=>{{el.textContent=Math.round(o.v).toLocaleString("en-US");}}}},{t0:.3f});}})();',
                    f'tl.fromTo("#pr{r} .pv",{{scale:1}},{{scale:1.12,duration:0.18,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false}},{t0 + 0.8:.3f});']
@@ -220,7 +236,11 @@ def build(name):
         ch = cfg.get("chip")
         if ch:
             t0 = at(ch)
-            rows.append(f'<div id="chip" style="top:{y0 + 150}px">{esc(ch["text"])}</div>')
+            if feed:
+                rows.append(f'<div id="chip" class="fchip" style="top:{fy + 4}px;left:{CX}px;width:{CW}px">{esc(ch["text"]).replace(chr(10), "<br>")}</div>')
+                fy += 136
+            else:
+                rows.append(f'<div id="chip" style="top:{y0 + 150}px">{esc(ch["text"])}</div>')
             js.append(f'tl.fromTo("#chip",{{opacity:0,scale:0.6}},{{opacity:1,scale:1,duration:0.35,ease:"back.out(2)",immediateRender:false}},{t0:.3f});')
             A.place(fx, A.impact(False), t0, 0.25)
         sp = cfg.get("specs", [])
@@ -230,6 +250,9 @@ def build(name):
             left = 40 if full or col == 0 else 560
             wdt = 1000 if full else 480
             top = y0 + 248 + row_i * 128
+            if feed:
+                left, wdt, top, col = CX, CW, fy, 1
+                fy += 118
             t0 = at(it)
             rows.append(f'<div id="sp{r}" class="spi" style="top:{top}px;left:{left}px;width:{wdt}px">'
                         f'<div class="sl">{esc(it["label"])}</div><div class="sv">{esc(it["value"])}</div></div>')
@@ -262,7 +285,7 @@ def build(name):
         for k, (txt, w) in enumerate(ov):
             oid = f"ov{s['i']}_{k}"
             t0 = cue(s, w, s["start"] + 0.5 + k)
-            top = (CARD_H - 34 - (len(ov) - k) * 78) if cfg.get("theme") == "minimal" else (CARD_H // 2 - 46 - (len(ov) - 1) * 54 + k * 108)
+            top = (CARD_H - 30 - (len(ov) - k) * 66) if feed else (CARD_H - 34 - (len(ov) - k) * 78) if cfg.get("theme") == "minimal" else (CARD_H // 2 - 46 - (len(ov) - 1) * 54 + k * 108)
             tagsov.append(f'<div id="{oid}" class="ovp" style="top:{top}px">{esc(txt)}</div>')
             js.append(f'tl.fromTo("#{oid}",{{opacity:0,scale:0.6}},{{opacity:1,scale:1,duration:0.35,ease:"back.out(2.2)",immediateRender:false}},{t0:.3f});')
             js.append(f'tl.to("#{oid}",{{opacity:0,duration:0.2}},{s["end"] - 0.1:.3f});')
@@ -308,10 +331,11 @@ def build(name):
     <meta name="viewport" content="width={W}, height={H_}" />
     <title>KL AUTO SB - {esc(cfg['meta'])} (gaya kad spesifikasi)</title>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
-    <style>{CSS}
-#card {{ height: {CARD_H}px; }} .ph {{ height: {int(CARD_H * 1.12)}px; top: {-int(CARD_H * 0.06)}px; }}
-#credit {{ top: {280 + CARD_H + 8}px; }}
+    <style>{CSS.replace("height: 1920px", f"height: {H_}px")}
+#card {{ height: {CARD_H}px; width: {CARD_W}px; top: {CT}px; }} .ph {{ height: {int(CARD_H * 1.12)}px; top: {-int(CARD_H * 0.06)}px; }}
+#credit {{ top: {CT + CARD_H + 8}px; }}
 {MINIMAL if cfg.get("theme") == "minimal" else ""}
+{FEED.replace("{H}", str(H_)).replace("{CREDIT_R}", str(1080 - 40 - CARD_W)) if feed else ""}
 {cfg.get("css", "")}</style>
   </head>
   <body>
@@ -319,8 +343,7 @@ def build(name):
       <div id="bgl" class="clip" data-start="0" data-duration="{total:.3f}" data-track-index="1" style="z-index:1"><div id="grid"></div><div id="vig"></div></div>
       <div id="ui" data-layout-allow-safe-zone style="z-index:10">
         <div id="corner" data-layout-ignore><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i></div>
-        <div id="brand"><span class="bn">KL AUTO SB</span><span class="bt">{esc(cfg['meta'].upper())}</span></div>
-        <div id="hd"><div id="ttl"><span class="a">{esc(a)}</span><span class="vs">·</span><span class="b">{esc(b)}</span></div>{''.join(h for _, h, _ in heads)}</div>
+        {f'<div id="hd" class="fhd"><div class="fb">{esc(b)}</div><div class="fa">{esc(a)}</div></div>' if feed else f'<div id="brand"><span class="bn">KL AUTO SB</span><span class="bt">{esc(cfg["meta"].upper())}</span></div><div id="hd"><div id="ttl"><span class="a">{esc(a)}</span><span class="vs">·</span><span class="b">{esc(b)}</span></div>{"".join(h for _, h, _ in heads)}</div>'}
         <div id="card"><div id="photos">{''.join(imgs)}</div><div class="tag">{''.join(tags)}</div>{''.join(tagsov)}</div>
         <div id="credit">{esc(cfg.get('credit', ''))}</div>
         {''.join(rows)}
@@ -441,6 +464,23 @@ MINIMAL = """
 .sv { border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.04); font-weight: 600; font-size: 40px; }
 .capbox .cap { background: rgba(0,0,0,.72); border: none; border-radius: 14px; color: #fff; font-weight: 600; font-size: 50px; padding: 8px 30px 12px; }
 .capbox .cap .hi { color: #fff; font-style: normal; }
+"""
+
+FEED = """
+#hd.fhd { top: 40px; height: 170px; text-align: center; }
+.fhd .fb { font-family: "Montserrat"; font-weight: 700; font-size: 40px; letter-spacing: 14px; padding-left: 14px; color: rgba(255,255,255,.62); line-height: 1.2; }
+.fhd .fa { font-weight: 700; font-size: 84px; line-height: 1.15; color: #fff; white-space: nowrap; letter-spacing: 1px; }
+#credit { left: 44px; right: auto; font-size: 22px; color: rgba(255,255,255,.55); }
+.prc { text-align: left; }
+.pl { font-size: 24px; letter-spacing: 4px; }
+.pv { font-size: 70px; }
+.pv .rm { font-size: 30px; margin-right: 6px; }
+#chip.fchip { transform: none; white-space: normal; text-align: left; font-size: 30px; line-height: 1.3; padding: 12px 18px 14px; letter-spacing: 1px; }
+.spi { text-align: left; }
+.sl { font-size: 20px; letter-spacing: 3px; margin-bottom: 4px; }
+.sv { font-size: 34px; text-align: left; padding: 6px 18px 9px; }
+.ovp { font-size: 30px; padding: 5px 20px 8px; }
+.tagt { font-size: 22px; }
 """
 
 if __name__ == "__main__":

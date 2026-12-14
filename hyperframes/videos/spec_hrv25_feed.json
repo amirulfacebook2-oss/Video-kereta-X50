@@ -1,0 +1,146 @@
+{
+  "_unit": "Feed 4:5 (1080x1350) versi spec_hrv25: tajuk SAMBUNG BAYAR + model sahaja, kad kiri, info lajur kanan, deposit & bulanan statik (sorot bila disebut).",
+  "src": "hrv25b",
+  "voice_from": "hrv25",
+  "meta": "Honda HR-V RS e:HEV",
+  "title": [
+    "HONDA HR-V RS e:HEV",
+    "SAMBUNG BAYAR"
+  ],
+  "tag": "HONDA HR-V 2025",
+  "credit": "UNIT SEBENAR",
+  "card_h": 820,
+  "info_mode": "ref",
+  "cap_style": "box",
+  "caps_top": 1128,
+  "css": "",
+  "focus": {},
+  "prices": [
+    {
+      "label": "DEPOSIT",
+      "count": 17000,
+      "scene": 1,
+      "cue": "rm17"
+    },
+    {
+      "label": "BULANAN",
+      "count": 1600,
+      "scene": 2,
+      "cue": "rm1"
+    }
+  ],
+  "chip": {
+    "text": "BAKI LOAN\n7 TAHUN 5 BULAN",
+    "scene": 2,
+    "cue": "baki"
+  },
+  "specs": [
+    {
+      "label": "MILEAGE",
+      "value": "40K KM",
+      "scene": 2,
+      "cue": "mileage"
+    },
+    {
+      "label": "DUE DATE",
+      "value": "11HB",
+      "scene": 2,
+      "cue": "mileage",
+      "delay": 0.6
+    },
+    {
+      "label": "INSURANS & ROADTAX",
+      "value": "MEI 2027",
+      "scene": 2,
+      "cue": "insurans"
+    }
+  ],
+  "rows": [],
+  "scenes": [
+    {
+      "photos": [
+        "v1_depan_jalan.mp4",
+        "hb_02_depan34.jpg"
+      ],
+      "photo_cues": [
+        "untuk"
+      ]
+    },
+    {
+      "photos": [
+        "v2_depan_dekat.mp4"
+      ],
+      "tag": "DEPOSIT"
+    },
+    {
+      "photos": [
+        "hb_03_belakang34.jpg",
+        "hb_08_meter.jpg",
+        "hb_06_kerusi_depan.jpg"
+      ],
+      "photo_cues": [
+        "mileage",
+        "insurans"
+      ],
+      "tag": "LOW MILEAGE"
+    },
+    {
+      "photos": [
+        "hb_04_belakang.jpg"
+      ],
+      "pill": "BUKAN SUBMIT LOAN BARU",
+      "tag": "DIRECT OWNER",
+      "over": [
+        [
+          "AGREEMENT DIRECT OWNER",
+          "agreement"
+        ]
+      ]
+    },
+    {
+      "photos": [
+        "hb_07_dashboard.jpg",
+        "hb_05_kerusi_belakang.jpg"
+      ],
+      "photo_cues": [
+        "bawa"
+      ],
+      "pill": "PROSES 1 JAM",
+      "tag": "PROSES",
+      "over": [
+        [
+          "1 · SIGN AGREEMENT",
+          "tandatangan"
+        ],
+        [
+          "2 · BAYAR DEPOSIT",
+          "bayar"
+        ],
+        [
+          "3 · BAWA BALIK KERETA",
+          "bawa"
+        ]
+      ]
+    },
+    {
+      "photos": [
+        "v3_belakang_jalan.mp4"
+      ],
+      "pill": "PM UNTUK LOKASI",
+      "tag": "HONDA HR-V 2025",
+      "over": [
+        [
+          "SERIUS & ADA DEPOSIT SAHAJA",
+          "serius"
+        ]
+      ]
+    }
+  ],
+  "fit": "contain",
+  "theme": "minimal",
+  "layout": "feed",
+  "height": 1350,
+  "card_w": 600,
+  "card_top": 236,
+  "prices_static": true
+}
