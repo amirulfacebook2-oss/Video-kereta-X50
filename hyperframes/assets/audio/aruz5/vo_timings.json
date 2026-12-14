@@ -120,144 +120,130 @@
     "display": "Bulanan",
     "spoken": "Bulanan",
     "style": "red",
-    "t0": 0.01,
-    "t1": 0.406
+    "t0": 0.02,
+    "t1": 0.43
    },
    {
     "display": "pula,",
     "spoken": "pula,",
     "style": null,
-    "t0": 0.406,
-    "t1": 0.708
+    "t0": 0.43,
+    "t1": 0.743
    },
    {
-    "display": "dari",
-    "spoken": "dari",
-    "style": null,
-    "t0": 0.708,
-    "t1": 1.224
-   },
-   {
-    "display": "RM990",
-    "spoken": "sembilan ratus sembilan puluh ringgit",
+    "display": "RM1,085.",
+    "spoken": "seribu lapan puluh lima ringgit.",
     "style": "red",
-    "t0": 1.224,
-    "t1": 2.83
-   },
-   {
-    "display": "sahaja.",
-    "spoken": "sahaja.",
-    "style": null,
-    "t0": 2.83,
-    "t1": 3.226
+    "t0": 0.743,
+    "t1": 2.355
    },
    {
     "display": "Baki",
     "spoken": "Baki",
     "style": null,
-    "t0": 3.226,
-    "t1": 3.852
+    "t0": 2.355,
+    "t1": 2.95
    },
    {
     "display": "loan",
     "spoken": "loan",
     "style": "red",
-    "t0": 3.852,
-    "t1": 4.108
+    "t0": 2.95,
+    "t1": 3.215
    },
    {
     "display": "8",
     "spoken": "lapan",
     "style": "red",
-    "t0": 4.108,
-    "t1": 4.41
+    "t0": 3.215,
+    "t1": 3.529
    },
    {
     "display": "tahun",
     "spoken": "tahun",
     "style": "red",
-    "t0": 4.41,
-    "t1": 4.713
+    "t0": 3.529,
+    "t1": 3.842
    },
    {
     "display": "lebih.",
     "spoken": "lebih.",
     "style": null,
-    "t0": 4.713,
-    "t1": 5.062
+    "t0": 3.842,
+    "t1": 4.203
    },
    {
     "display": "Tahun",
     "spoken": "Tahun",
     "style": null,
-    "t0": 5.062,
-    "t1": 5.735
+    "t0": 4.203,
+    "t1": 5.037
    },
    {
     "display": "2019",
     "spoken": "dua ribu sembilan belas",
     "style": "red",
-    "t0": 5.735,
-    "t1": 6.735
+    "t0": 5.037,
+    "t1": 6.073
    },
    {
     "display": "hingga",
     "spoken": "hingga",
     "style": null,
-    "t0": 6.735,
-    "t1": 7.085
+    "t0": 6.073,
+    "t1": 6.435
    },
    {
     "display": "2022,",
     "spoken": "dua ribu dua puluh dua,",
     "style": "red",
-    "t0": 7.085,
-    "t1": 8.039
+    "t0": 6.435,
+    "t1": 7.423
    },
    {
     "display": "7",
     "spoken": "tujuh",
     "style": "red",
-    "t0": 8.039,
-    "t1": 8.641
+    "t0": 7.423,
+    "t1": 8.086
    },
    {
     "display": "tempat",
     "spoken": "tempat",
     "style": null,
-    "t0": 8.641,
-    "t1": 8.99
+    "t0": 8.086,
+    "t1": 8.448
    },
    {
     "display": "duduk,",
     "spoken": "duduk,",
     "style": null,
-    "t0": 8.99,
-    "t1": 9.55
+    "t0": 8.448,
+    "t1": 8.809
    },
    {
     "display": "sesuai",
     "spoken": "sesuai",
     "style": null,
-    "t0": 9.55,
-    "t1": 9.899
+    "t0": 8.809,
+    "t1": 9.371
    },
    {
     "display": "untuk",
     "spoken": "untuk",
     "style": null,
-    "t0": 9.899,
-    "t1": 10.201
+    "t0": 9.371,
+    "t1": 9.684
    },
    {
     "display": "keluarga.",
     "spoken": "keluarga.",
     "style": "red",
-    "t0": 10.201,
-    "t1": 10.69
+    "t0": 9.684,
+    "t1": 10.19
    }
   ],
-  "duration": 10.858625
+  "duration": 10.3598125
  },
  {
   "tokens": [

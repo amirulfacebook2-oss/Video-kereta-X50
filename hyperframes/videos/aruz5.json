@@ -1,5 +1,5 @@
 {
-  "_unit": "Perodua Aruz Advance - 5 unit (2019, 2020, 2022), biru & silver. Style 1. Deposit RM6,500, bulanan RM990-RM1,085, baki 8 tahun lebih",
+  "_unit": "Perodua Aruz Advance - 5 unit (2019, 2020, 2022), biru & silver. Style 1. Deposit RM6,500, bulanan RM1,085 (paling tinggi), baki 8 tahun lebih",
   "src": "aruz5",
   "style": "v2",
   "voice": "elevenlabs",
@@ -71,7 +71,7 @@
       "hud_drop_hold": 1.75
     },
     {
-      "vo": "*Bulanan pula, dari *RM990|sembilan-ratus-sembilan-puluh-ringgit sahaja. Baki *loan *8|lapan *tahun lebih. Tahun *2019|dua-ribu-sembilan-belas hingga *2022,|dua-ribu-dua-puluh-dua, *7|tujuh tempat duduk, sesuai untuk *keluarga.",
+      "vo": "*Bulanan pula, *RM1,085.|seribu-lapan-puluh-lima-ringgit. Baki *loan *8|lapan *tahun lebih. Tahun *2019|dua-ribu-sembilan-belas hingga *2022,|dua-ribu-dua-puluh-dua, *7|tujuh tempat duduk, sesuai untuk *keluarga.",
       "head": [],
       "move": "push",
       "trans": "whip-up",
@@ -163,8 +163,8 @@
         "RM6,500"
       ],
       [
-        "BULANAN DARI · 8 THN+",
-        "RM990"
+        "BULANAN · 8 THN+",
+        "RM1,085"
       ]
     ],
     "pill_big": true,
