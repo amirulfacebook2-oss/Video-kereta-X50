@@ -120,3 +120,5 @@ tajuk HUD kekal (PROTON kecil / model besar / FACELIFT 2026 kecil / pil SAMBUNG 
 tiada nombor telefon, suara Ashraf 1.12x, saiz utama Feed 4:5 (Marketplace 1:1 gambar penuh hanya bila diminta); sebut V = "Vee". Templat: `videos/contoh.json` + `videos/contoh_sq.json` (rujukan `videos/x50p7.json` + `videos/x50p7sq.json`).
 Bina: `python3 tools/build.py --video NAMA`, kemudian `./hf.sh check` dan `./hf.sh render --quality delivery -o renders/NAMA.mp4` (render sebagai tugas latar belakang).
 Ikut jadual "Sebutan tetap" dalam GAYA.md semasa menulis skrip.
+
+**STYLE 2 = Kad Spec Minimal (Feed 4:5)** - tema putih/kelabu, tiada zoom, tajuk SAMBUNG BAYAR + model sahaja, deposit & bulanan statik. Lihat bahagian STYLE 2 dalam `GAYA.md`; templat `videos/contoh_kadspec.json`, bina dengan `python3 tools/specs.py --video NAMA`.

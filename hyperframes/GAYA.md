@@ -36,6 +36,23 @@ Contoh unit terkini: Honda City 2024 (`renders/KLAUTOSB_HondaCity2024_Feed_4x5.m
 
 ---
 
+# STYLE 2 - Kad Spec Minimal (Feed 4:5, disimpan 14 Dis 2026)
+
+**Rujukan:** `renders/KLAUTOSB_HondaHRV2025_KadSpec_Feed_4x5.mp4` (`videos/spec_hrv25_feed.json`). Templat: `videos/contoh_kadspec.json`.
+Bina dengan `python3 tools/specs.py --video NAMA` (bukan build.py) -> `NAMA.html` 1080x1350 terus (tiada crop).
+
+### Rupa
+- **Minimalist & formal:** hanya putih dan kelabu (`"theme": "minimal"`). **Tiada merah**, tiada grid/vignette/bucu, tiada glow.
+- **Tajuk atas (satu sahaja):** "SAMBUNG BAYAR" kelabu jarak huruf lebar, bawahnya **model besar** (cth HONDA HR-V RS e:HEV). **Tiada "KL AUTO SB"**, tiada tulisan model berganda.
+- **Kad gambar di kiri** (600x820, `card_top` 236), bingkai nipis. **Jangan zoom:** `"fit": "contain"` - kereta nampak penuh, ruang lebih diisi latar kabur gelap.
+  Video jalan dipotong ke 3:4 sahaja. Tukar gambar = fade biasa. Tag kecil gelap di bucu atas kad, pil info (BUKAN SUBMIT LOAN BARU, PROSES 1 JAM, PM UNTUK LOKASI) gelap di bawah kad.
+- **Lajur info di kanan:** DEPOSIT dan BULANAN **statik dari awal** (`"prices_static": true`), hanya membesar sekejap bila disebut.
+  Bawahnya chip BAKI LOAN (2 baris, guna `\n`), kemudian pil MILEAGE / DUE DATE / INSURANS & ROADTAX yang muncul bila disebut.
+- **Sarikata:** kotak gelap biasa, tulisan putih (`"cap_style": "box"`), di bawah kad (`caps_top` 1128).
+- Suara Ashraf (`voice_from`: folder suara sedia ada dengan `vo_N.wav` + `vo_timings.json`), muzik cinema, 6 babak seperti Style 1.
+
+---
+
 # Style 1 versi awal (v3, arkib)
 
 
