@@ -1,0 +1,152 @@
+{
+  "_unit": "Mitsubishi Xpander 2022 merah - STYLE 2 Feed 4:5. Deposit RM9,500, bulanan RM1,010, baki 5 thn, mileage 220K, roadtax & insurans Mac 2027. Suara: assets/audio/xpander22.",
+  "src": "xpander22",
+  "voice_from": "xpander22",
+  "meta": "Mitsubishi Xpander",
+  "title": [
+    "MITSUBISHI XPANDER",
+    "SAMBUNG BAYAR"
+  ],
+  "tag": "XPANDER 2022",
+  "credit": "",
+  "card_h": 820,
+  "info_mode": "ref",
+  "cap_style": "box",
+  "caps_top": 1128,
+  "css": "",
+  "focus": {},
+  "prices": [
+    {
+      "label": "DEPOSIT",
+      "count": 9500,
+      "scene": 1,
+      "cue": "rm9"
+    },
+    {
+      "label": "BULANAN",
+      "count": 1010,
+      "scene": 2,
+      "cue": "rm1"
+    }
+  ],
+  "chip": {
+    "text": "BAKI LOAN\n5 TAHUN",
+    "scene": 2,
+    "cue": "baki"
+  },
+  "specs": [
+    {
+      "label": "MILEAGE",
+      "value": "220K KM",
+      "scene": 2,
+      "cue": "loan",
+      "delay": 0.8
+    },
+    {
+      "label": "TEMPAT DUDUK",
+      "value": "7 SEATER",
+      "scene": 2,
+      "cue": "tempat"
+    },
+    {
+      "label": "ROADTAX & INSURANS",
+      "value": "MAC 2027",
+      "scene": 2,
+      "cue": "roadtax"
+    }
+  ],
+  "rows": [],
+  "scenes": [
+    {
+      "photos": [
+        "v1_depan.mp4",
+        "xp_02_depan34.jpg"
+      ],
+      "photo_cues": [
+        "untuk"
+      ]
+    },
+    {
+      "photos": [
+        "v2_depan_dekat.mp4",
+        "xp_01_depan.jpg"
+      ],
+      "tag": "DEPOSIT",
+      "photo_cues": [
+        "rm9"
+      ]
+    },
+    {
+      "photos": [
+        "xp_03_belakang34.jpg",
+        "xp_08_meter.jpg",
+        "xp_05_baris3.jpg",
+        "xp_04_belakang.jpg"
+      ],
+      "photo_cues": [
+        "baki",
+        "tempat",
+        "roadtax"
+      ],
+      "tag": "7 SEATER"
+    },
+    {
+      "photos": [
+        "xp_06_baris2.jpg"
+      ],
+      "pill": "BUKAN SUBMIT LOAN BARU",
+      "tag": "DIRECT OWNER",
+      "over": [
+        [
+          "AGREEMENT DIRECT OWNER",
+          "agreement"
+        ]
+      ]
+    },
+    {
+      "photos": [
+        "xp_07_dashboard.jpg",
+        "xp_06_baris2.jpg"
+      ],
+      "photo_cues": [
+        "bawa"
+      ],
+      "pill": "PROSES 1 JAM",
+      "tag": "PROSES",
+      "over": [
+        [
+          "1 · SIGN AGREEMENT",
+          "tandatangan"
+        ],
+        [
+          "2 · BAYAR DEPOSIT",
+          "bayar"
+        ],
+        [
+          "3 · BAWA BALIK KERETA",
+          "bawa"
+        ]
+      ]
+    },
+    {
+      "photos": [
+        "v3_belakang.mp4"
+      ],
+      "pill": "PM UNTUK LOKASI",
+      "tag": "XPANDER 2022",
+      "over": [
+        [
+          "SERIUS & ADA DEPOSIT SAHAJA",
+          "serius"
+        ]
+      ]
+    }
+  ],
+  "fit": "contain",
+  "theme": "minimal",
+  "layout": "feed",
+  "height": 1350,
+  "card_w": 600,
+  "card_top": 236,
+  "prices_static": true
+}
