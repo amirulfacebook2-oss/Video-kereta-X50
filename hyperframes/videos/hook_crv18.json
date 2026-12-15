@@ -1,0 +1,14 @@
+{
+  "_unit": "Honda CR-V 1.5 Turbo 2018 putih - gaya hook (malam -> terang -> ayat hentak), tanpa orang, muzik + sfx. Deposit RM12,000, bulanan RM1,387, baki 7 thn, first payment 23hb, roadtax & insurans Dis 2027, lokasi Cheras.",
+  "src": "crv18",
+  "model": "HONDA CR-V 1.5 TURBO 2018",
+  "night_photo": "c08_meter.jpg",
+  "night_lines": ["Nak kereta untuk kerja.", "Loan bank reject lagi."],
+  "bar_text": "Semakan loan bank...",
+  "sol_lines": ["Sambung bayar.", "Bukan submit loan baru."],
+  "hero": ["c02_depan34.jpg", "c03_belakang34.jpg"],
+  "loc": "LOKASI: CHERAS",
+  "slam": [["DEPOSIT RM12,000.", ""], ["BULANAN RM1,387.", ""], ["BAKI LOAN 7 TAHUN.", "y"], ["BAWA BALIK!", "big"]],
+  "tiles": [["c01_depan.jpg", "1ST PAYMENT 23HB"], ["c06_kerusi_depan.jpg", "ROADTAX DIS 2027"], ["c04_belakang.jpg", "CR-V TURBO"]],
+  "pm": "PM UNTUK LOKASI"
+}
